@@ -1,3 +1,4 @@
+import C7
 import Standard.Transport
 import Statements
 import BranchTheorem
@@ -27,3 +28,80 @@ example (h : Ordinary.Associative) (cw : CWApprox)
 #print axioms R6.Statements.mainA
 #print axioms R6.BranchTheorem.tame
 #print axioms R6.Statements.mainB
+
+namespace ExplicitC7
+open R6 MvPolynomial
+variable {k σ : Type} [Field k] [Fintype σ] {p : ℕ} [Fact p.Prime] [CharP k p]
+local notation "S" => MvPolynomial σ k
+variable {O : List σ} {w d : σ → ℕ} {f : σ → MvPolynomial σ k}
+local notation "L" => (Module.finrank k (MvPolynomial σ k ⧸ Ideal.span (Set.range f)))
+
+-- Independent statement of the numerical case, with the pairing and divisibility expanded.
+theorem numericCase (hom : ∀ i, IsWeightedHomogeneous w (f i) (d i))
+    (wp : ∀ i, 0 < w i) (pos : ∀ i, 0 < d i) (all : ∀ i, i ∈ O)
+    (hd : O.Nodup) (fin : Module.Finite k (S ⧸ Ideal.span (Set.range f)))
+    (order : O.Pairwise (fun i j => d i ≤ d j))
+    (geo : BranchTheorem.Branches hom wp pos all hd fin)
+    (m r : ℕ) (_hr : 1 ≤ r)
+    (hm : L * (match (generalizing := false) O with
+      | _::i::_::_ => L * (∑ j, ((d j : ℤ) - (w j : ℤ))).toNat / (2*d i)
+      | _ => 0) ≤ p^m) (hn : L ≤ p^r)
+    (G : ℕ → Set S)
+    (gen : ∀ P i l, O = P ++ i::l → Ideal.span (G P.length) = (Ideal.ofList (P.map f)).radical)
+    (last : G O.length = Set.range X)
+    (P : List σ) (i : σ) (l : List σ) (e : O = P ++ i :: l)
+    (u : σ → S ⧸ Ideal.ofList (P.map f)) :
+    let π := Ideal.Quotient.mk (Ideal.ofList (P.map f))
+    let pair := fun b : S => ∑ j, (π (pderiv j b))^(p^(m+r)) * u j
+    pair (f i) = 0 → (∀ g ∈ G P.length, pair g = 0) →
+      ∀ b ∈ G (P.length+1), π (f i) ∣ pair b := by
+  rw [← C7.socleInt hom wp pos fin,Int.toNat_natCast] at hm
+  have hh : L * C7.height O w d L ≤ p^m := by
+    unfold C7.height
+    exact hm
+  exact C7.propositionC7 hom wp pos all hd fin order geo (.inl hh) (.inl hn) G gen last P i l e u
+#print axioms numericCase
+end ExplicitC7
+#check R6.C7.propositionC7
+#check R6.C7.simultaneous
+#print R6.C7.NormalStages
+#print R6.C7.NilTest
+#print R6.C7.Conductor
+#print R6.C7.height
+#print R6.C7.socle
+#print R6.Transition.Pass
+#print R6.Concrete.pairing
+#print axioms R6.C7.propositionC7
+
+namespace NormalC7
+open R6 MvPolynomial
+variable {k σ : Type} [Field k] [Fintype σ] {p : ℕ} [Fact p.Prime] [CharP k p]
+local notation "S" => MvPolynomial σ k
+variable {O : List σ} {w d : σ → ℕ} {f : σ → MvPolynomial σ k}
+-- With normality and the two adjacent nilpotence tests, no numerical bound is passed.
+theorem normalCase (hom : ∀ i, IsWeightedHomogeneous w (f i) (d i))
+    (wp : ∀ i, 0 < w i) (pos : ∀ i, 0 < d i) (all : ∀ i, i ∈ O)
+    (hd : O.Nodup) (fin : Module.Finite k (MvPolynomial σ k ⧸ Ideal.span (Set.range f)))
+    (order : O.Pairwise (fun i j => d i ≤ d j))
+    (geo : BranchTheorem.Branches hom wp pos all hd fin)
+    (r : ℕ) (_hr : 1 ≤ r)
+    (norm : ∀ P i l (e : O = P ++ i::l), l ≠ [] →
+      ∀ z ∈ ReducedFibre.closure ((StageChoice.chosen hom pos
+  (HomogeneousRegular.regular hom wp pos all hd fin) (Terminal.coordinateNil hom wp all fin)) P i l e),
+        ∃ y ∈ ((StageChoice.chosen hom pos
+  (HomogeneousRegular.regular hom wp pos all hd fin) (Terminal.coordinateNil hom wp all fin)) P i l e).R, z = TwoStep.red ((StageChoice.chosen hom pos
+  (HomogeneousRegular.regular hom wp pos all hd fin) (Terminal.coordinateNil hom wp all fin)) P i l e) y)
+    (kill : ∀ P i l (e : O = P ++ i::l), ∀ z : ((StageChoice.chosen hom pos
+  (HomogeneousRegular.regular hom wp pos all hd fin) (Terminal.coordinateNil hom wp all fin)) P i l e).T, IsNilpotent z → z^(p^r) = 0)
+    (G : ℕ → Set S) (gen : LocalPass.Generators O f G) (last : G O.length = Set.range X) :
+    ∀ P i l, O = P ++ i::l →
+      Transition.Pass (P.map f) (p^r) (f i) (G P.length) (G (P.length+1)) := by
+  have v := C7.propositionC7 hom wp pos all hd fin order geo
+    (p:=p) (m:=0) (r:=r) (.inr norm) (.inr kill) G gen last
+  rw [Nat.zero_add] at v
+  exact v
+#print axioms normalCase
+end NormalC7
+#print R6.LocalPass.Criterion
+#print R6.LocalBasis.Separable
+#print R6.LocalPass.Generators

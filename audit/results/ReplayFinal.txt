@@ -1,4 +1,4 @@
-Modules 174, external imports 49, declarations 16050, unsafe/partial entries 12618
+Modules 191, external imports 53, declarations 17337, unsafe/partial entries 13744
 External environment contains no project module
 REPLAY Division: 14
 REPLAY Bounds: 5
@@ -140,6 +140,23 @@ REPLAY SerreSpaces: 59
 REPLAY SerreInputs: 26
 REPLAY HalperinConditional: 6
 REPLAY Halperin: 0
+REPLAY C7Power: 7
+REPLAY C7Nil: 68
+REPLAY C7Row: 97
+REPLAY C7Stage: 99
+REPLAY C7All: 247
+REPLAY C7First: 2
+REPLAY C7Bound: 260
+REPLAY C7Weight: 3
+REPLAY C7Signed: 61
+REPLAY C7Projection: 25
+REPLAY C7Minor: 5
+REPLAY C7Solve: 6
+REPLAY C7Scale: 4
+REPLAY C7FrobBound: 3
+REPLAY C7Lift: 65
+REPLAY C7Conductor: 98
+REPLAY C7: 237
 REPLAY Endpoints: 4
 REPLAY FixedTail: 3
 REPLAY ReverseAudit: 111
@@ -178,6 +195,14 @@ REPLAY Standard.Simplex: 173
 REPLAY Standard.SingularRing: 127
 REPLAY Standard.Transport: 6
 Previously present entries with identical types: 3
+R6.C7.propositionC7: #[propext, Quot.sound, Classical.choice]
+  PASS explicit power and conductor paths
+R6.C7.simultaneous: #[propext, Quot.sound, Classical.choice]
+  PASS explicit power and conductor paths
+R6.C7.normal: #[propext, Quot.sound, Classical.choice]
+  PASS explicit power and conductor paths
+R6.C7.short: #[propext, Quot.sound, Classical.choice]
+  PASS explicit power and conductor paths
 Standard.halperinLiterature: #[propext, Quot.sound, Classical.choice]
   reaches Standard.Singular.weakTransfer
   reaches Standard.Singular.nnTransfer
@@ -424,5 +449,5 @@ Standard.directCollapse: #[propext, Quot.sound, Classical.choice]
 Standard.cupFiltered: #[propext, Quot.sound, Classical.choice]
 Standard.Filtration.pageSquared: #[propext, Quot.sound, Classical.choice]
 Standard.Filtration.liftCriterion: #[propext, Quot.sound, Classical.choice]
-PASS union of dependencies for 803 named theorems: #[propext, Classical.choice, Quot.sound]
+PASS union of dependencies for 849 named theorems: #[propext, Classical.choice, Quot.sound]
 PASS kernel replay and dependency checks

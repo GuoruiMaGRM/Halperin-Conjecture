@@ -44,7 +44,7 @@ def main (args : List String) : IO Unit := do
     if !ci.isUnsafe && !ci.isPartial then
       unless (checked.toKernelEnv.find? name).isSome do throw <| IO.userError s!"absent {name}"
   IO.println s!"Previously present entries with identical types: {duplicates}"
-  for n in [`Standard.halperinLiterature, `Standard.halperin26, `Standard.finalCollapse, `Standard.finalHalperin, `Standard.finalDifferentials, `Standard.finalSurjective, `Standard.leibniz, `Standard.Filtration.pageRule, `Standard.Filtration.backMul,
+  for n in [`R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperinLiterature, `Standard.halperin26, `Standard.finalCollapse, `Standard.finalHalperin, `Standard.finalDifferentials, `Standard.finalSurjective, `Standard.leibniz, `Standard.Filtration.pageRule, `Standard.Filtration.backMul,
             `R6.Statements.mainA, `R6.Statements.mainB, `R6.HalperinConditional.halperin,
             `R6.HalperinConditional.restriction, `R6.CochainMeier.fibreRestriction,
             `Standard.closedLift, `Standard.halperin, `Standard.allDifferentials, `Standard.correct,
@@ -55,6 +55,19 @@ def main (args : List String) : IO Unit := do
     for a in st.axioms do
       unless [`propext, `Classical.choice, `Quot.sound].contains a do
         throw <| IO.userError s!"nonstandard axiom {a}"
+    if [`R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short].contains n then
+      for dep in [`R6.C7.liftPower, `R6.C7.special, `R6.C7.nilLength, `R6.C7.nilStage,
+          `R6.C7.pass, `R6.C7.next, `R6.C7.stagePass, `R6.BranchLength.product,
+          `R6.Transition.Pass, `R6.C7.common] do
+        unless st.visited.contains dep do throw <| IO.userError s!"missing {dep}"
+      for dep in [`R6.C7.estimate, `R6.C7.stageEstimate, `R6.C7.frobBound,
+          `R6.C7.separate, `R6.C7.scaling, `R6.C7.minor, `R6.C7.weights, `R6.C7.solve] do
+        unless st.visited.contains dep == ([`R6.C7.propositionC7, `R6.C7.simultaneous].contains n) do
+          throw <| IO.userError s!"incorrect conductor dependency {dep}"
+      for dep in [`R6.BranchPass.common, `R6.PowerTransfer.eventuallySmall, `R6.ReducedRow.fromRow,
+          `R6.C7.GramExistence, `Standard.halperinLiterature] do
+        if st.visited.contains dep then throw <| IO.userError s!"unexpected dependency {dep}"
+      IO.println "  PASS explicit power and conductor paths"
     if n == `Standard.halperinLiterature then
       for dep in [`Standard.Singular.weakTransfer, `Standard.Singular.nnTransfer, `Standard.Singular.quotientTransfer, `Standard.Singular.totalMul, `Standard.Singular.aw, `Standard.Singular.mapS, `Standard.Singular.wholePut, `Standard.Singular.chiTransfer, `Standard.halperin26] do
         unless st.visited.contains dep do throw <| IO.userError s!"missing {dep}"
@@ -122,7 +135,7 @@ def main (args : List String) : IO Unit := do
                   `Standard.Positive, `Standard.SerreTheorem, `Standard.SerreWithEdge] do
         if st.visited.contains dep then throw <| IO.userError s!"conditional test depends on {dep}"
   let names := (← IO.FS.lines "audit/results/Names.txt").map String.toName
-  unless names.size == 803 do throw <| IO.userError "unexpected theorem count"
+  unless names.size == 849 do throw <| IO.userError "unexpected theorem count"
   let mut accum : Lean.CollectAxioms.State := {}
   for n in names do
     unless (checked.toKernelEnv.find? n).any (fun ci => ci.isTheorem) do

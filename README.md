@@ -29,6 +29,31 @@ flowchart TD
   class S,C,E cited
 ```
 
+## Proposition C.7
+
+[The explicit Frobenius bound](C7.lean) is a separate algebraic result. It uses no topological inputs. Write $\ell=\dim_k A$, $s_A=\sum_i(d_i-w_i)$ and order the relations by nondecreasing degree. Put $H=0$ for at most two variables and $H=\lfloor\ell s_A/(2d_2)\rfloor$ otherwise.
+
+Under the branch hypotheses, $p^m\ge\ell H$ and $p^r\ge\ell$ give the same exponent $q=p^{m+r}$ for every stage and every column. The second inequality can be replaced by the vanishing of the $p^r$-th power of every nilpotent in each generic fibre. If the reduced local rings already equal their normalizations at every stage with a nonempty tail, one can set $m=0$.
+
+* [propositionC7](C7.lean) works for every family generating the prefix radicals with the specified final variables.
+* [simultaneous](C7.lean) constructs a finite family before quantifying over both exponents.
+* [The reverse audit](AUDIT.md#proposition-c7) explains the proof using Frobenius and polynomial minors. The auxiliary power in the conductor estimate is independent of the power tested in the conclusion.
+
+```mermaid
+flowchart TD
+  Q["Specified power for every column"] --> R["Reduced differential rows"]
+  Q --> L["Lift and contract"]
+  R --> E["Branch degree and ramification"]
+  L --> N["Nilpotence at adjacent stages"]
+  L --> C["Conductor bound"]
+  C --> D["Degree of a nonzero minor"]
+  C --> W["Sum of basis weights"]
+  D --> F["Frobenius projections"]
+  D --> B["Homogeneous basis over the parameters"]
+  W --> B
+  W --> H["Hilbert polynomial identity"]
+```
+
 ## What to check
 
 See the [reverse audit](AUDIT.md) for the quantifiers, cochain conventions and verification boundary.
@@ -72,4 +97,4 @@ lake env python3 audit/verify26.py
 
 The last command also builds the auxiliary audit modules and runs four batches of axiom checks. On a memory-limited machine set `max_workers=1` in [verify26.py](audit/verify26.py). To check the downloaded files, run `sha256sum --check SHA256SUMS` before rebuilding.
 
-The audit covers 174 project modules and [803 named theorems](audit/results/Names.txt), including intermediate and historical results. The separate anonymous example in [Check.lean](audit/Check.lean) checks the public conclusion. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.
+The audit covers 191 project modules and [849 named theorems](audit/results/Names.txt), including intermediate and historical results. The independent tests in [Check.lean](audit/Check.lean) test collapse and the explicit Frobenius bound. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.

@@ -74,3 +74,114 @@ constructor:
 'R6.Statements.mainA' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R6.BranchTheorem.tame' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R6.Statements.mainB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitC7.numericCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+R6.C7.propositionC7 {k σ : Type} [Field k] [Fintype σ] {p : ℕ} [Fact (Nat.Prime p)] [CharP k p] {O : List σ}
+  {w d : σ → ℕ} {f : σ → MvPolynomial σ k} (hom : ∀ (i : σ), MvPolynomial.IsWeightedHomogeneous w (f i) (d i))
+  (wp : ∀ (i : σ), 0 < w i) (pos : ∀ (i : σ), 0 < d i) (all : ∀ (i : σ), i ∈ O) (hd : O.Nodup)
+  (fin : Module.Finite k (MvPolynomial σ k ⧸ Ideal.span (Set.range f))) (order : List.Pairwise (fun i j => d i ≤ d j) O)
+  (geo : R6.BranchTheorem.Branches hom wp pos all hd fin) {m r : ℕ}
+  (le :
+    Module.finrank k (MvPolynomial σ k ⧸ Ideal.span (Set.range f)) *
+          R6.C7.height O w d (Module.finrank k (MvPolynomial σ k ⧸ Ideal.span (Set.range f))) ≤
+        p ^ m ∨
+      R6.C7.NormalStages hom wp pos all hd fin)
+  (nil :
+    Module.finrank k (MvPolynomial σ k ⧸ Ideal.span (Set.range f)) ≤ p ^ r ∨
+      R6.C7.NilTest hom wp pos all hd fin (p ^ r))
+  (G : ℕ → Set (MvPolynomial σ k)) (gen : R6.LocalPass.Generators O f G) (last : G O.length = Set.range MvPolynomial.X)
+  (P : List σ) (i : σ) (l : List σ) :
+  O = P ++ i :: l → R6.Transition.Pass (List.map f P) (p ^ (m + r)) (f i) (G P.length) (G (P.length + 1))
+R6.C7.simultaneous {k σ : Type} [Field k] [Fintype σ] {p : ℕ} [Fact (Nat.Prime p)] [CharP k p] {O : List σ}
+  {w d : σ → ℕ} {f : σ → MvPolynomial σ k} (hom : ∀ (i : σ), MvPolynomial.IsWeightedHomogeneous w (f i) (d i))
+  (wp : ∀ (i : σ), 0 < w i) (pos : ∀ (i : σ), 0 < d i) (all : ∀ (i : σ), i ∈ O) (hd : O.Nodup)
+  (fin : Module.Finite k (MvPolynomial σ k ⧸ Ideal.span (Set.range f))) (order : List.Pairwise (fun i j => d i ≤ d j) O)
+  (geo : R6.BranchTheorem.Branches hom wp pos all hd fin) :
+  ∃ G,
+    G 0 = ∅ ∧
+      G O.length = Set.range MvPolynomial.X ∧
+        (∀ (j : ℕ), (G j).Finite) ∧
+          R6.LocalPass.Generators O f G ∧
+            (∀ (P : List σ) (i : σ) (l : List σ), O = P ++ i :: l → ∀ x ∈ G P.length, ∀ j ∈ x.vars, w j ≤ d i) ∧
+              ∀ (m r : ℕ),
+                Module.finrank k (MvPolynomial σ k ⧸ Ideal.span (Set.range f)) *
+                        R6.C7.height O w d (Module.finrank k (MvPolynomial σ k ⧸ Ideal.span (Set.range f))) ≤
+                      p ^ m ∨
+                    R6.C7.NormalStages hom wp pos all hd fin →
+                  Module.finrank k (MvPolynomial σ k ⧸ Ideal.span (Set.range f)) ≤ p ^ r ∨
+                      R6.C7.NilTest hom wp pos all hd fin (p ^ r) →
+                    ∀ (P : List σ) (i : σ) (l : List σ),
+                      O = P ++ i :: l →
+                        R6.Transition.Pass (List.map f P) (p ^ (m + r)) (f i) (G P.length) (G (P.length + 1))
+def R6.C7.NormalStages : {k σ : Type} →
+  [inst : Field k] →
+    [inst_1 : Fintype σ] →
+      {O : List σ} →
+        {w d : σ → ℕ} →
+          {f : σ → MvPolynomial σ k} →
+            (∀ (i : σ), MvPolynomial.IsWeightedHomogeneous w (f i) (d i)) →
+              (∀ (i : σ), 0 < w i) →
+                (∀ (i : σ), 0 < d i) →
+                  (∀ (i : σ), i ∈ O) → O.Nodup → Module.Finite k (MvPolynomial σ k ⧸ Ideal.span (Set.range f)) → Prop :=
+fun {k σ} [Field k] [Fintype σ] {O} {w d} {f} hom wp pos all hd fin =>
+  ∀ (P : List σ) (i : σ) (l : List σ) (e : O = P ++ i :: l),
+    l ≠ [] →
+      ∀ x ∈ R6.ReducedFibre.closure (R6.StageChoice.chosen hom pos ⋯ ⋯ P i l e),
+        ∃ y ∈ (R6.StageChoice.chosen hom pos ⋯ ⋯ P i l e).R,
+          x = (R6.TwoStep.red (R6.StageChoice.chosen hom pos ⋯ ⋯ P i l e)) y
+def R6.C7.NilTest : {k σ : Type} →
+  [inst : Field k] →
+    [inst_1 : Fintype σ] →
+      {O : List σ} →
+        {w d : σ → ℕ} →
+          {f : σ → MvPolynomial σ k} →
+            (∀ (i : σ), MvPolynomial.IsWeightedHomogeneous w (f i) (d i)) →
+              (∀ (i : σ), 0 < w i) →
+                (∀ (i : σ), 0 < d i) →
+                  (∀ (i : σ), i ∈ O) →
+                    O.Nodup → Module.Finite k (MvPolynomial σ k ⧸ Ideal.span (Set.range f)) → ℕ → Prop :=
+fun {k σ} [Field k] [Fintype σ] {O} {w d} {f} hom wp pos all hd fin q =>
+  ∀ (P : List σ) (i : σ) (l : List σ) (e : O = P ++ i :: l), R6.C7.Kill (R6.StageChoice.chosen hom pos ⋯ ⋯ P i l e).T q
+def R6.C7.Conductor : {B : Type} → [inst : CommRing B] → {h : B} → R6.TwoStep.Pair B h → ℕ → Prop :=
+fun {B} [CommRing B] {h} D M =>
+  ∀ x ∈ R6.ReducedFibre.closure D, ∃ y ∈ D.R, (R6.TwoStep.red D) ((R6.TwoStep.incl D) h) ^ M * x = (R6.TwoStep.red D) y
+def R6.C7.height : {σ : Type} → [inst : Fintype σ] → List σ → (σ → ℕ) → (σ → ℕ) → ℕ → ℕ :=
+fun {σ} [Fintype σ] O w d L =>
+  match O with
+  | head :: i :: head_1 :: tail => L * R6.C7.socle w d / (2 * d i)
+  | x => 0
+def R6.C7.socle : {σ : Type} → [inst : Fintype σ] → (σ → ℕ) → (σ → ℕ) → ℕ :=
+fun {σ} [Fintype σ] w d => ∑ i, d i - ∑ i, w i
+def R6.Transition.Pass : {k σ : Type} →
+  [inst : CommRing k] →
+    [inst_1 : Fintype σ] →
+      List (MvPolynomial σ k) → ℕ → MvPolynomial σ k → Set (MvPolynomial σ k) → Set (MvPolynomial σ k) → Prop :=
+fun {k σ} [CommRing k] [Fintype σ] P q a H K =>
+  ∀ (u : σ → MvPolynomial σ k ⧸ Ideal.ofList P),
+    R6.Concrete.pairing (Ideal.ofList P) q a u = 0 →
+      (∀ g ∈ H, R6.Concrete.pairing (Ideal.ofList P) q g u = 0) →
+        ∀ b ∈ K, ∃ z, R6.Concrete.pairing (Ideal.ofList P) q b u = (Ideal.Quotient.mk (Ideal.ofList P)) a * z
+def R6.Concrete.pairing : {k σ : Type} →
+  [inst : CommRing k] →
+    [inst_1 : Fintype σ] →
+      (J : Ideal (MvPolynomial σ k)) → ℕ → MvPolynomial σ k → (σ → MvPolynomial σ k ⧸ J) → MvPolynomial σ k ⧸ J :=
+fun {k σ} [CommRing k] [Fintype σ] J q f u => ∑ i, (Ideal.Quotient.mk J) ((MvPolynomial.pderiv i) f) ^ q * u i
+'R6.C7.propositionC7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalC7.normalCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+def R6.LocalPass.Criterion : {k σ : Type} →
+  [inst : Field k] →
+    {P : List (MvPolynomial σ k)} →
+      {a : MvPolynomial σ k} →
+        [inst_1 : Fintype σ] →
+          (l : List (MvPolynomial σ k)) →
+            (D : R6.TwoStep.Pair (MvPolynomial σ k ⧸ Ideal.ofList P) ((Ideal.Quotient.mk (Ideal.ofList P)) a)) →
+              R6.StageChoice.FromTail P a l D → Prop :=
+fun {k σ} [Field k] {P} {a} [Fintype σ] l D tail =>
+  ∀ (M : MaximalSpectrum ↥(R6.ReducedFibre.closure D)),
+    ¬ringChar k ∣ R6.Normalization.index tail M ∧ R6.LocalBasis.Separable ⋯
+def R6.LocalBasis.Separable : {R F : Type} →
+  [inst : CommRing R] → [inst_1 : IsDomain R] → [inst_2 : Field F] → {ρ : R →+* F} → Function.Injective ⇑ρ → Prop :=
+fun {R F} [CommRing R] [IsDomain R] [Field F] {ρ} inj => Algebra.IsSeparable (FractionRing R) F
+def R6.LocalPass.Generators : {k σ : Type} →
+  [inst : Field k] → List σ → (σ → MvPolynomial σ k) → (ℕ → Set (MvPolynomial σ k)) → Prop :=
+fun {k σ} [Field k] O f G =>
+  ∀ (P : List σ) (i : σ) (l : List σ), O = P ++ i :: l → Ideal.span (G P.length) = (Ideal.ofList (List.map f P)).radical

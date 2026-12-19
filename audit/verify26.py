@@ -10,7 +10,7 @@ base=Path('audit/modules.txt').read_text().split()
 extra=['Endpoints','FixedTail','ReverseAudit']
 new=['Standard.'+s for s in 'Cubes TestPoint Cup Filtration Differential Lifting CupFilter Structure Serre Consequences Nonvacuity Pullback Shuffle CubicalRule PageCup Advance Coordinates TensorPage SecondOnly EdgeSecond WeakPull Final Ordinary CohRing Signed WeakGroups ClassicalInputs VertexQuotient VertexSerre Simplex SingularRing Transport'.split()]
 mods=base+extra+new
-assert len(set(mods))==174
+assert len(set(mods))==191
 ev=dict(os.environ,LEAN_PATH=os.pathsep.join([str(temp),str(root),str(root/'Audit22/build'),os.environ['LEAN_PATH']]))
 def cmd(args,log):
  with log.open('w') as out:sp.run(['lean','-j2']+args,env=ev,stdout=out,stderr=sp.STDOUT,check=True)
@@ -23,7 +23,7 @@ for m in mods:
  src=path.read_text()
  assert not re.search(r'\b(sorry|admit|axiom|unsafe|sorryAx|implemented_by|native_decide)\b',src),m
  if m in base:
-  names+=['R6.'+m+'.'+a for a in re.findall(r'^theorem (\w+)',src,re.M)]
+  names+=['R6.'+('C7' if m.startswith('C7') else m)+'.'+a for a in re.findall(r'^theorem (\w+)',src,re.M)]
  else:
   ns=[]
   for line in src.splitlines():
@@ -34,7 +34,7 @@ for m in mods:
    dest=temp/(m.replace('.','/')+'.olean')
    dest.parent.mkdir(exist_ok=True)
    cmd(['-o',str(dest),str(path)],logs/(m+'.log'))
-assert len(set(names))==len(names)
+assert len(set(names))==len(names)==849
 (logs/'Names.txt').write_text('\n'.join(names)+'\n')
 q=temp/'Audit26.lean'
 q.write_text(''.join('import '+m+'\n' for m in mods)+''.join('#print axioms '+n+'\n' for n in names)+
