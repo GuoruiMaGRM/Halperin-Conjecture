@@ -1762,7 +1762,47 @@ Halperin conjecture &
 \end{tabular}
 
 \smallskip\noindent
-The last theorem uses the \href{https://github.com/GuoruiMaGRM/Halperin-Conjecture/blob/main/README.md\#the-seven-external-results}{\emph{seven classical topological results listed on GitHub}}.
+The Lean sources and verification records are available at
+\begin{center}
+\url{https://github.com/GuoruiMaGRM/Halperin-Conjecture}
+\end{center}
+
+\noindent
+\textit{Main Theorems A and B.} Both theorems are proved in Lean with no unproved external theorem as a hypothesis. In particular, neither proof uses any of the seven topological results below.
+
+\smallskip\noindent
+\textit{Halperin conjecture.} The collapse assertion for simply connected compactly generated Hausdorff spaces is formalized in Lean modulo the following seven classical topological results. We give the arguments of \texttt{Standard.halperinLiterature} in order, omitting the prefix \texttt{Standard.} All cohomology groups have rational coefficients.
+
+\begin{enumerate}
+\item \emph{Associativity of the cubical cup product}
+(\texttt{Ordinary.Associative}).
+The cup product on normalized singular cubical cochains is associative.
+Serre defines the product in \cite[Chap.~II, Section~1, pp.~440--441]{Serre} and states associativity in the discussion following Proposition~6 in \cite[Chap.~II, Section~8, p.~454]{Serre}, without a separate theorem number.
+
+\item \emph{CW approximation} (\texttt{CWApprox}).
+Every simply connected compactly generated Hausdorff space admits a weak homotopy equivalence from a connected CW complex. See Hatcher \cite[Proposition~4.13 and Example~4.14]{Hatcher}.
+
+\item \emph{Weak homotopy invariance} (\texttt{Singular.Hatcher}).
+A weak homotopy equivalence between path-connected spaces induces an isomorphism on ordinary singular cohomology in each degree by pullback. See Hatcher \cite[Proposition~4.21]{Hatcher}.
+
+\item \emph{Multiplicative comparison}
+(\texttt{Nonempty Singular.CartanSerre}).
+There is a natural graded algebra isomorphism from normalized cubical cohomology to ordinary singular cohomology with the Alexander--Whitney product. Serre states this in the unnumbered comparison with classical singular theory \cite[Chap.~II, Section~1, p.~442]{Serre}. For the comparison of normalized chains see Kaufmann and Medina-Mardones \cite[Corollary~17]{KMM}. The Lean hypothesis is the cohomological comparison itself, with all singular simplices on the simplicial side.
+
+\item \emph{Nonnegativity of the Euler characteristic} (\texttt{Singular.EulerLaw}).
+A simply connected rationally elliptic CW complex $X$ satisfies $\chi(X)\ge0$.
+See F\'elix, Oprea and Tanr\'e \cite[Theorem~2.75(2), p.~85]{FOT}.
+
+\item \emph{Structure in positive Euler characteristic} (\texttt{Singular.StructureLaw}).
+If $X$ is as in item~5 and $\chi(X)>0$, then $H^*(X;\Q)$ has a graded presentation with $m$ generators of positive even degrees and $m$ homogeneous relations of positive degrees. This is the part of Theorem~\ref{structure}, \textup{(i)} $\Rightarrow$ \textup{(iii)}, used here. For the cohomological statement see Amann and Kennard \cite[Remark~4.5, p.~2286]{AK}, Amann \cite[Section~1, immediately before (1.1)]{Amann} and Kennard and Wu \cite[Definition~2.1 and Example~2.3]{KW}. The underlying algebraic result is F\'elix, Halperin and Thomas \cite[Proposition~32.10, p.~444]{FHT}. Lean derives regularity from the presentation and finite dimensionality.
+
+\item \emph{The multiplicative second page} (\texttt{Vertex.Serre h}, where $h$ is item~1).
+For a Serre fibration with simply connected base $B$ and fibre $X$ and finite-dimensional total fibre cohomology, the second page is isomorphic as a bigraded algebra to
+\[
+ E_2^{a,b}\cong H^a(B;\Q)\otimes_{\Q}H^b(X;\Q),
+\]
+with sign $(-1)^{ba'}$ in multiplication by a class of bidegree $(a',b')$. Serre uses cubes whose vertices all lie at a fixed point of the fibre \cite[Chap.~II, Sections~3--4, pp.~444--446]{Serre}. In Chapter~II, Section~8, Proposition~6 identifies the second page with cohomology of the base with local coefficients \cite[p.~454]{Serre}. Formula~(5), Lemma~6 and Theorem~3 give the product and its sign \cite[pp.~454--456]{Serre}. Since $B$ is simply connected, the local system is constant. The tensor product description follows from \cite[Chap.~II, Section~10(b), Proposition~8, pp.~458--459]{Serre} using finiteness on the fibre side alone.
+\end{enumerate}
 
 \bigskip\noindent
 \textbf{AI use declaration.}
@@ -1819,10 +1859,17 @@ Graduate Texts in Mathematics \textbf{205}, Springer, New York, 2001.
 \bibitem{FOT} {Y. F\'elix, J. Oprea and D. Tanr\'e,
 \emph{Algebraic Models in Geometry}, Oxford University Press, Oxford, 2008.}
 
+\bibitem{Hatcher} {A. Hatcher,
+\emph{Algebraic Topology}, Cambridge University Press, Cambridge, 2002.}
+
 \bibitem{Hauschild} V. Hauschild,
 \emph{Discriminants, resultants and a conjecture of S. Halperin},
 Jahresber. Deutsch. Math.-Verein. \textbf{104} (2002), no.~1, 26--47.
 \href{https://www.math.uni-bielefeld.de/jb_dmv/JB_DMV_104_1.pdf\#page=30}{Scanned text}.
+
+\bibitem{KMM} {R. M. Kaufmann and A. M. Medina-Mardones,
+\emph{A combinatorial $E_\infty$-algebra structure on cubical cochains and the Cartan--Serre map},
+Cah. Topol. G\'eom. Diff\'er. Cat\'eg. \textbf{63} (2022), no.~4, 387--424.}
 
 \bibitem{KW} L. Kennard and Y. Wu,
 \emph{Halperin's conjecture in formal dimensions up to 20},
