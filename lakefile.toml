@@ -1,0 +1,16 @@
+name = "halperin"
+version = "0.26.0"
+defaultTargets = ["Halperin", "Standard"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "Halperin"
+roots = ["Division", "Bounds", "Transfer", "Tower", "Start", "Coordinates", "Basis", "Weighted", "Regular", "Concrete", "Leibniz", "Bridge", "Cancellation", "Sequence", "Grading", "Rows", "Ideals", "Transition", "Successive", "Splitting", "DivisionTheorem", "PowerTransfer", "ReducedRow", "LocalDifferential", "Conormal", "Tame", "FractionDeriv", "Nakayama", "GenericBasis", "Parameters", "LocalBasis", "Patch", "Components", "FreeStep", "FreeSpan", "FreeTower", "Denominator", "ParameterRing", "Stage", "GenericFinite", "Reduction", "Branch", "Fibre", "ProductSpan", "BranchPass", "TwoStep", "ReducedFibre", "Combined", "LocalDomain", "Canonical", "StageChoice", "BranchConstruction", "Normal", "ParameterLocal", "Valuation", "FrobeniusSplit", "DualFinite", "Separating", "FiniteClosure", "ClosureBase", "Normalization", "LocalPass", "SmallRing", "RadicalFamily", "Terminal", "Positive", "KoszulCube", "KoszulLift", "KoszulExact", "CoordinateSequence", "HomogeneousRegular", "BranchTheorem", "LengthSpan", "BranchRank", "BranchFrac", "RamificationRows", "ResidueDegree", "SmallDegree", "BranchDegree", "BranchLength", "MainB", "Jacobian", "LargePrime", "MultiplicationTable", "DualTransfer", "CoefficientRing", "TableModel", "CoordinateDescent", "MainA", "FibreBasis", "HilbertPiece", "HilbertExact", "HilbertBasis", "HilbertProduct", "LengthFormula", "Statements", "TensorSlice", "SerrePage", "MeierDifferential", "MeierCollapse", "EvenFibre", "Meier", "ConstantCochains", "ConstantCohomology", "FilteredEdge", "EdgeQuotient", "FilteredPage", "FilteredPassage", "CanonicalEdge", "EdgeCriterion", "FilteredColumns", "TotalPassage", "FilteredMeier", "FilteredDGA", "PageProduct", "PageRing", "PageOperator", "MultiplicativePage", "CycleGenerators", "ProductLaws", "GradedCutoff", "FibreColumn", "DGAMeier", "ConstantCup", "ScalarRows", "FirstCoefficients", "ColumnPassage", "SecondLinear", "SecondProduct", "SecondVertical", "VertexEdge", "FirstModel", "CochainMeier", "SplitFirst", "RationalProfile", "SerreSpaces", "SerreInputs", "HalperinConditional", "Halperin"]
+
+[[lean_lib]]
+name = "Standard"
+roots = ["Standard.Cubes", "Standard.TestPoint", "Standard.Cup", "Standard.Filtration", "Standard.Differential", "Standard.Lifting", "Standard.CupFilter", "Standard.Structure", "Standard.Serre", "Standard.Consequences", "Standard.Pullback", "Standard.Shuffle", "Standard.CubicalRule", "Standard.PageCup", "Standard.Advance", "Standard.Coordinates", "Standard.TensorPage", "Standard.SecondOnly", "Standard.EdgeSecond", "Standard.WeakPull", "Standard.Final", "Standard.Ordinary", "Standard.CohRing", "Standard.Signed", "Standard.WeakGroups", "Standard.ClassicalInputs", "Standard.VertexQuotient", "Standard.VertexSerre", "Standard.Simplex", "Standard.SingularRing", "Standard.Transport"]

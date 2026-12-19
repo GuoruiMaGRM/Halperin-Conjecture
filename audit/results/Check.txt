@@ -1,0 +1,76 @@
+theorem Standard.halperinLiterature : ∀ (h : Ordinary.Associative),
+  CWApprox →
+    Singular.Hatcher →
+      Nonempty Singular.CartanSerre → Singular.EulerLaw → Singular.StructureLaw → Vertex.Serre h → Conjecture :=
+fun h cw wi cs nn pos ss =>
+  Nonempty.casesOn cs fun t =>
+    halperin26 h cw (Singular.weakTransfer wi t.toComparison) (Singular.nnTransfer t.toComparison nn)
+      (Singular.quotientTransfer h t pos) ss
+def Standard.Conjecture : Prop :=
+∀ (f : Fibration) (x : ↑(fibre f)),
+  kSpace f.total →
+    kSpace f.base →
+      kSpace (fibre f) →
+        SimplyConnectedSpace ↑f.total →
+          SimplyConnectedSpace ↑f.base → elliptic (fibre f) → euler (fibre f) ≠ 0 → Collapse f.p ↑x
+structure Standard.Singular.Comparison : Type 1
+number of parameters: 0
+fields:
+  Standard.Singular.Comparison.e : (X : TopCat) → (n : ℕ) → H X n ≃ₗ[ℚ] Singular.S X n
+  Standard.Singular.Comparison.naturality : ∀ (X Y : TopCat) (c : C(↑Y, ↑X)) (n : ℕ) (a : H X n),
+      (self.e Y n) ((induced c n) a) = (Singular.mapS c n) ((self.e X n) a)
+constructor:
+  Standard.Singular.Comparison.mk (e : (X : TopCat) → (n : ℕ) → H X n ≃ₗ[ℚ] Singular.S X n)
+    (naturality :
+      ∀ (X Y : TopCat) (c : C(↑Y, ↑X)) (n : ℕ) (a : H X n),
+        (e Y n) ((induced c n) a) = (Singular.mapS c n) ((e X n) a)) :
+    Singular.Comparison
+structure Standard.Singular.CartanSerre : Type 1
+number of parameters: 0
+parents:
+  Standard.Singular.CartanSerre.toComparison : Singular.Comparison
+fields:
+  Standard.Singular.Comparison.e : (X : TopCat) → (n : ℕ) → H X n ≃ₗ[ℚ] Singular.S X n
+  Standard.Singular.Comparison.naturality : ∀ (X Y : TopCat) (c : C(↑Y, ↑X)) (n : ℕ) (a : H X n),
+      (self.e Y n) ((induced c n) a) = (Singular.mapS c n) ((self.e X n) a)
+  Standard.Singular.CartanSerre.cup_map : ∀ (X : TopCat) (m n : ℕ) (a : ↥(cycles X m)) (b : ↥(cycles X n)),
+      ∃ u v w,
+        Singular.putZ u = (Singular.whole self.toComparison X) (Ordinary.atom a) ∧
+          Singular.putZ v = (Singular.whole self.toComparison X) (Ordinary.atom b) ∧
+            ↑w = Singular.aw ↑u ↑v ∧
+              Singular.putZ w = (Singular.whole self.toComparison X) (Ordinary.atom (Ordinary.pair a b))
+constructor:
+  Standard.Singular.CartanSerre.mk (toComparison : Singular.Comparison)
+    (cup_map :
+      ∀ (X : TopCat) (m n : ℕ) (a : ↥(cycles X m)) (b : ↥(cycles X n)),
+        ∃ u v w,
+          Singular.putZ u = (Singular.whole toComparison X) (Ordinary.atom a) ∧
+            Singular.putZ v = (Singular.whole toComparison X) (Ordinary.atom b) ∧
+              ↑w = Singular.aw ↑u ↑v ∧
+                Singular.putZ w = (Singular.whole toComparison X) (Ordinary.atom (Ordinary.pair a b))) :
+    Singular.CartanSerre
+field notation resolution order:
+  Standard.Singular.CartanSerre, Standard.Singular.Comparison
+structure Standard.Vertex.Second (h : Ordinary.Associative) (f : Fibration) (y : ↑(fibre f)) : Type
+number of parameters: 3
+fields:
+  Standard.Vertex.Second.e : Vertex.sumV f.p (↑y) 2 ≃ₗ[ℚ]
+      TensorProduct ℚ (Ordinary.total h f.base).A (Ordinary.total h (fibre f)).A
+  Standard.Vertex.Second.graded : ∀ (i n : ℕ),
+      LinearMap.range (↑self.e ∘ₗ Vertex.put f.p (↑y) 2 i n) = Signed.component h f i n
+  Standard.Vertex.Second.prod : ∀ (i j m n : ℕ) (a : Vertex.page f.p (↑y) 2 i m) (b : Vertex.page f.p (↑y) 2 j n),
+      self.e ((Vertex.put f.p (↑y) 2 (i + j) (m + n)) (Vertex.product f.p (↑y) 2 i j m n a b)) =
+        (-1) ^ ((m - i) * j) • (self.e ((Vertex.put f.p (↑y) 2 i m) a) * self.e ((Vertex.put f.p (↑y) 2 j n) b))
+constructor:
+  Standard.Vertex.Second.mk {h : Ordinary.Associative} {f : Fibration} {y : ↑(fibre f)}
+    (e : Vertex.sumV f.p (↑y) 2 ≃ₗ[ℚ] TensorProduct ℚ (Ordinary.total h f.base).A (Ordinary.total h (fibre f)).A)
+    (graded : ∀ (i n : ℕ), LinearMap.range (↑e ∘ₗ Vertex.put f.p (↑y) 2 i n) = Signed.component h f i n)
+    (prod :
+      ∀ (i j m n : ℕ) (a : Vertex.page f.p (↑y) 2 i m) (b : Vertex.page f.p (↑y) 2 j n),
+        e ((Vertex.put f.p (↑y) 2 (i + j) (m + n)) (Vertex.product f.p (↑y) 2 i j m n a b)) =
+          (-1) ^ ((m - i) * j) • (e ((Vertex.put f.p (↑y) 2 i m) a) * e ((Vertex.put f.p (↑y) 2 j n) b))) :
+    Vertex.Second h f y
+'Standard.halperinLiterature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Statements.mainA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchTheorem.tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Statements.mainB' depends on axioms: [propext, Classical.choice, Quot.sound]

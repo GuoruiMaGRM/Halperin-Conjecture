@@ -1,0 +1,9 @@
+.lake/
+*.olean
+*.ilean
+audit/generated/
+audit/results/*.log
+*.aux
+*.log
+*.out
+*.synctex.gz

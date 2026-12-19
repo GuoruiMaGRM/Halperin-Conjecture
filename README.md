@@ -1,1 +1,75 @@
-# Halperin-Conjecture
+# The Halperin conjecture and negative derivations
+
+**Guorui Ma** · Lean 4.19.0 · mathlib v4.19.0
+
+Let $X \to E \to B$ be a Serre fibration of simply connected spaces. If $X$ is rationally elliptic and $\chi(X) \ne 0$, the rational cohomology Serre spectral sequence collapses at $E_2$.
+
+The forward proof of collapse is **formalized in Lean modulo explicitly stated classical topological results**. The [final theorem](Standard/Transport.lean) takes seven propositions as arguments. They are listed below. The vanishing theorems for weighted Artinian complete intersections are proved independently of these topological inputs.
+
+## Proof tree
+
+Read from the conclusion down to its ingredients. The numbers in blue refer to the external results in the table below. The tree shows mathematical dependencies. The [kernel replay log](audit/results/ReplayFinal.txt) records checks on the Lean dependencies.
+
+```mermaid
+flowchart TD
+  H["Halperin conjecture<br/>Every differential from page 2 vanishes"]
+  H --> M["A first nonzero differential would<br/>induce a negative derivation"]
+  H --> R["The fibre has no<br/>negative derivations"]
+  M --> T["Identify page 2 and<br/>remove the tensor sign"]
+  M --> P["Descend the cup product and<br/>advance across zero differentials"]
+  T --> S["7 · Multiplicative Serre theorem"]
+  P --> L["Cubical Leibniz rule and<br/>quotients of filtered cochains"]
+  R --> A["Main Theorem A<br/>Characteristic zero"]
+  R --> F["Present the fibre algebra<br/>on positive even generators"]
+  A --> B["Specialization and Main Theorem B<br/>Characteristic larger than length"]
+  B --> D["Ramification bounds, Frobenius<br/>and successive division"]
+  F --> C["1–4 · Cup product, CW approximation,<br/>weak invariance and comparison"]
+  F --> E["5–6 · Euler inequality and<br/>complete intersection structure"]
+  classDef cited fill:#dbedff,stroke:#397bb5,color:#132942
+  class S,C,E cited
+```
+
+## What to check
+
+See the [reverse audit](AUDIT.md) for the quantifiers, cochain conventions and verification boundary.
+
+| Statement | Lean declaration | What it proves |
+| --- | --- | --- |
+| Main Theorem A | [`R6.Statements.mainA`](Statements.lean) | A derivation of strictly negative weight vanishes in characteristic zero. |
+| Main Theorem B | [`R6.Statements.mainB`](Statements.lean) | The same conclusion holds in characteristic $p$ above the ratio of the products of relation degrees and variable weights. [The length formula](LengthFormula.lean) identifies that ratio with the dimension. |
+| Ramification criterion | [`R6.BranchTheorem.tame`](BranchTheorem.lean) | A separate sufficient condition using an admissible order of the equations. |
+| Collapse | [`Standard.halperinLiterature`](Standard/Transport.lean) | The seven inputs imply [`Standard.Conjecture`](Standard/Serre.lean). [Check.lean](audit/Check.lean) spells out the hypotheses and asks Lean for the actual zero maps. |
+
+The topological statement uses small compactly generated Hausdorff spaces, with [cube lifting and the actual fibre](SerreSpaces.lean). Rational ellipticity means finite total rational cohomology and finite total rational homotopy in degrees at least two. No finite-type assumption is imposed on the base. In [the filtration](Standard/Filtration.lean), column $i$ and total degree $n$ index bidegree $(i,n-i)$. The conclusion concerns every $r \ge 2$. It asserts neither a splitting of the cohomology ring of the total space nor the converse implication in Appendix A. The separate historical endpoint for surjectivity of restriction has additional hypotheses.
+
+## The seven external results
+
+These are the arguments of `Standard.halperinLiterature` in order. Some results are stated in the cited text without a separate theorem number. The references distinguish those passages from numbered theorems.
+
+| No. | Exact input | Mathematical content and source |
+| --- | --- | --- |
+| 1 | [`Ordinary.Associative`](Standard/CohRing.lean) | Associativity of the normalized cubical cochain cup product. [Serre (1951)](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre.pdf), Ch. II, §1, pp. 440–441 and §8, p. 454, unnumbered assertion. |
+| 2 | [`CWApprox`](Standard/Structure.lean) | Existence of a connected CW approximation. [Hatcher, Algebraic Topology](https://math.uchicago.edu/~farb/algtop2023/Hatcher.pdf), Proposition 4.13 and Example 4.14. |
+| 3 | [`Singular.Hatcher`](Standard/Simplex.lean) | A weak homotopy equivalence induces degreewise bijections on rational singular cohomology. Hatcher, Proposition 4.21. |
+| 4 | [`Nonempty Singular.CartanSerre`](Standard/SingularRing.lean) | Natural multiplicative comparison of normalized cubical and ordinary singular cohomology. Serre, Ch. II, §1, p. 442, comparison paragraph. [Kaufmann–Medina-Mardones (2022)](https://www.medina-mardones.com/wp-content/uploads/2022/11/cube_einfty.pdf), Corollary 17, gives a normalized chain-level comparison. |
+| 5 | [`Singular.EulerLaw`](Standard/SingularRing.lean) | Nonnegative Euler characteristic of a rationally elliptic CW complex. [Félix–Oprea–Tanré, Algebraic Models in Geometry](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/tanre.pdf), Theorem 2.75(2), p. 85. |
+| 6 | [`Singular.StructureLaw`](Standard/SingularRing.lean) | The positive Euler characteristic case has a graded complete intersection presentation. [Amann (2022)](https://ems.press/content/serial-article-files/39025), §1 immediately before (1.1), [Amann–Kennard (2015)](https://ltkennar.expressions.syr.edu/wp-content/uploads/2021/04/AmannKennard15.pdf), Remark 4.5, and [Kennard–Wu (2023)](https://doi.org/10.1080/00927872.2023.2186705), Definition 2.1 and Example 2.3. The latter sources cite Félix–Halperin–Thomas, Proposition 32.10, for the underlying algebraic result. |
+| 7 | [`Vertex.Serre h`](Standard/VertexSerre.lean) | Bigraded multiplicative identification of the second page for the vertex-based cubical filtration. Serre, Ch. II, §§3–4, pp. 444–446, §8, Proposition 6, equation (5) and Theorem 3, pp. 454–456, §10(b), Proposition 8, pp. 458–459. |
+
+Input 4 is the cohomology comparison as stated by Serre. Its simplicial side uses **all** singular simplices. Deriving it from Corollary 17 alone would additionally require the normalization comparison. Input 6 is the space-level structure theorem. Lean uses only the graded presentation with equally many generators and relations. Input 7 includes the Koszul sign. Lean [eliminates that sign](Standard/Signed.lean) using fibre parity and [constructs the subsequent page identifications](Standard/Advance.lean) by induction. The proof requires no general collapse criterion as an external result.
+
+## Reproduce the checks
+
+With elan, Git, Python 3 and access to the dependencies, run the following from the repository root.
+
+```sh
+lake update
+lake exe cache get
+lake build
+lake env lean audit/Check.lean
+lake env python3 audit/verify26.py
+```
+
+The last command also builds the auxiliary audit modules and runs four batches of axiom checks. On a memory-limited machine set `max_workers=1` in [verify26.py](audit/verify26.py). To check the downloaded files, run `sha256sum --check SHA256SUMS` before rebuilding.
+
+The audit covers 174 project modules and [803 named theorems](audit/results/Names.txt), including intermediate and historical results. The separate anonymous example in [Check.lean](audit/Check.lean) checks the public conclusion. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.

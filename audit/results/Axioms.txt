@@ -1,0 +1,1190 @@
+'R6.Division.join' does not depend on any axioms
+'R6.Division.cancel' does not depend on any axioms
+'R6.Division.ann' depends on axioms: [propext]
+'R6.Division.ann_image' depends on axioms: [propext]
+'R6.Division.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Division.divideRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Bounds.branch' depends on axioms: [propext]
+'R6.Bounds.insep' depends on axioms: [propext]
+'R6.Bounds.low' depends on axioms: [propext]
+'R6.Bounds.growth' does not depend on any axioms
+'R6.Bounds.uniform' does not depend on any axioms
+'R6.Transfer.contract' does not depend on any axioms
+'R6.Transfer.coordinates' depends on axioms: [Classical.choice]
+'R6.Tower.evalIter' does not depend on any axioms
+'R6.Tower.commute' does not depend on any axioms
+'R6.Tower.fixedZero' does not depend on any axioms
+'R6.Tower.nil' does not depend on any axioms
+'R6.Tower.annihilator' depends on axioms: [propext]
+'R6.Tower.regularByCoefficients' does not depend on any axioms
+'R6.Tower.projectIter' depends on axioms: [propext, Quot.sound]
+'R6.Tower.gradeIter' depends on axioms: [propext, Quot.sound]
+'R6.Tower.maxPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Tower.gradedPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Tower.firstInvariant' depends on axioms: [propext]
+'R6.Tower.secondInvariant' depends on axioms: [propext, Quot.sound]
+'R6.Tower.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Tower.terminal' does not depend on any axioms
+'R6.Tower.noStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Start.projectSum' depends on axioms: [propext]
+'R6.Start.contractIdeal' depends on axioms: [propext]
+'R6.Start.mapSum' depends on axioms: [propext]
+'R6.Start.extendIdeal' depends on axioms: [propext]
+'R6.Start.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Start.columnVanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Coordinates.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Coordinates.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Coordinates.annQuotient' depends on axioms: [propext]
+'R6.Coordinates.chartAnn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Coordinates.lowInjective' depends on axioms: [propext, Quot.sound]
+'R6.Basis.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Basis.idealTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Basis.exponentSplit' depends on axioms: [propext, Quot.sound]
+'R6.Weighted.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Weighted.project_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Weighted.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Regular.iterMul' depends on axioms: [propext]
+'R6.Regular.annPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Regular.xRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Regular.basisRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Regular.freeRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Regular.freeAnn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Concrete.stableTrunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Concrete.projMk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Concrete.idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Concrete.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Concrete.stageLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Concrete.variableRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Leibniz.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Leibniz.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Leibniz.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Leibniz.nonzeroColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Bridge.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Bridge.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Bridge.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Cancellation.memPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Cancellation.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Cancellation.thicken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Cancellation.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Cancellation.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Sequence.fromMathlib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Sequence.liftTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Sequence.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Sequence.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Sequence.afterPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Sequence.regularTrunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Grading.gradeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Grading.gradeMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Grading.gradeMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Grading.projMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Grading.componentMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Grading.projMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Grading.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Rows.gradeAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Rows.pairGrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Rows.pairMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Rows.pairMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Rows.pairSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Ideals.spanPow' depends on axioms: [propext, Quot.sound]
+'R6.Ideals.headCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Ideals.nextCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Ideals.toCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Ideals.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Ideals.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Transition.factorSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Transition.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Transition.advanceActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Successive.prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Successive.future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Successive.noGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Successive.firstEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Successive.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Splitting.fieldSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Splitting.scaleLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Splitting.scaleInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Splitting.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Splitting.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Splitting.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Splitting.polynomialSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Splitting.frobeniusSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DivisionTheorem.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DivisionTheorem.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DivisionTheorem.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PowerTransfer.contractFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PowerTransfer.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PowerTransfer.clearDenominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PowerTransfer.powerIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PowerTransfer.eventuallyEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PowerTransfer.eventuallySmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedRow.dotAdd' depends on axioms: [propext, Quot.sound]
+'R6.ReducedRow.dotScale' depends on axioms: [propext, Quot.sound]
+'R6.ReducedRow.dotSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedRow.liftSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedRow.dotPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedRow.fromRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedRow.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalDifferential.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Conormal.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Conormal.conormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Conormal.rowOfExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Tame.unitAdd' depends on axioms: [propext]
+'R6.Tame.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Tame.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Tame.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Tame.powerQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FractionDeriv.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FractionDeriv.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Nakayama.unramified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Nakayama.spanOfUnramified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.GenericBasis.etale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.GenericBasis.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.GenericBasis.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.GenericBasis.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Parameters.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Parameters.constEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Parameters.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalBasis.resUnramified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalBasis.localBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Patch.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Patch.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Patch.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Patch.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Patch.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Patch.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Components.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Components.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Components.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeStep.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeStep.var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeStep.cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeStep.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeSpan.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeSpan.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeSpan.stablePlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeSpan.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeTower.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeTower.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FreeTower.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Denominator.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Denominator.modulo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Denominator.onRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Denominator.onQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ParameterRing.finiteFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ParameterRing.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ParameterRing.atStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Stage.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Stage.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Stage.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Stage.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Stage.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Stage.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Stage.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.GenericFinite.artinian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.GenericFinite.invertPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.GenericFinite.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Reduction.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Reduction.fractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Reduction.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Branch.primeOfPlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Branch.unitOfIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Branch.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Branch.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Branch.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Branch.awayN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Branch.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Branch.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Branch.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Branch.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Fibre.fractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Fibre.changeParameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Fibre.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ProductSpan.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ProductSpan.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchPass.redrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchPass.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchPass.synchronize' depends on axioms: [propext, Quot.sound]
+'R6.BranchPass.nextRadical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchPass.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchPass.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchPass.terminalFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchPass.frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TwoStep.invertRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TwoStep.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TwoStep.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TwoStep.characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TwoStep.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TwoStep.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedFibre.artinian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedFibre.reducedArtinian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedFibre.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedFibre.invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedFibre.parameterRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ReducedFibre.reducedSubring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Combined.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Combined.repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Combined.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Combined.reducedInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Combined.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalDomain.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalDomain.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalDomain.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalDomain.domain' depends on axioms: [propext]
+'R6.LocalDomain.atMaximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Canonical.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Canonical.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Canonical.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Canonical.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Canonical.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Canonical.essentiallyFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.StageChoice.existsPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.StageChoice.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.StageChoice.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchConstruction.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Normal.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Normal.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Normal.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Normal.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ParameterLocal.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ParameterLocal.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Valuation.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Valuation.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Valuation.dividesPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Valuation.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Valuation.dvr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Valuation.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Valuation.index_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Valuation.index_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FrobeniusSplit.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FrobeniusSplit.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FrobeniusSplit.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FrobeniusSplit.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DualFinite.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DualFinite.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Separating.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Separating.onFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Separating.untwist' depends on axioms: [propext]
+'R6.FiniteClosure.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FiniteClosure.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FiniteClosure.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ClosureBase.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ClosureBase.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Normalization.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Normalization.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Normalization.dvr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Normalization.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Normalization.ramification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalPass.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalPass.residueOfUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalPass.residueIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalPass.conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalPass.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalPass.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LocalPass.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SmallRing.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SmallRing.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SmallRing.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SmallRing.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.RadicalFamily.prefixGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.RadicalFamily.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Terminal.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Terminal.nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Terminal.coordinateNil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Positive.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Positive.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.KoszulCube.linear' depends on axioms: [propext, Quot.sound]
+'R6.KoszulCube.zero' depends on axioms: [propext, Quot.sound]
+'R6.KoszulCube.neg' depends on axioms: [propext, Quot.sound]
+'R6.KoszulCube.sub' depends on axioms: [propext, Quot.sound]
+'R6.KoszulCube.scale' depends on axioms: [propext, Quot.sound]
+'R6.KoszulCube.square' depends on axioms: [propext, Quot.sound]
+'R6.KoszulCube.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.KoszulCube.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.KoszulLift.linear' depends on axioms: [propext, Quot.sound]
+'R6.KoszulLift.negW' depends on axioms: [propext, Quot.sound]
+'R6.KoszulLift.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.KoszulLift.homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.KoszulLift.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.KoszulExact.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.KoszulExact.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.KoszulExact.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.KoszulExact.dbase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.KoszulExact.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CoordinateSequence.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CoordinateSequence.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CoordinateSequence.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HomogeneousRegular.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HomogeneousRegular.regularQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HomogeneousRegular.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HomogeneousRegular.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HomogeneousRegular.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchTheorem.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchTheorem.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchTheorem.tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthSpan.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthSpan.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthSpan.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthSpan.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchRank.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchFrac.nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchFrac.fractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.RamificationRows.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.RamificationRows.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.RamificationRows.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ResidueDegree.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ResidueDegree.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SmallDegree.separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SmallDegree.tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchDegree.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchDegree.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchDegree.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchDegree.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchLength.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchLength.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchLength.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MainB.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MainB.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MainB.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MainB.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Jacobian.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Jacobian.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LargePrime.integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LargePrime.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LargePrime.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicationTable.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicationTable.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicationTable.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicationTable.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicationTable.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicationTable.mapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DualTransfer.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DualTransfer.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DualTransfer.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DualTransfer.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DualTransfer.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CoefficientRing.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CoefficientRing.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CoefficientRing.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TableModel.hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TableModel.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TableModel.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TableModel.reflectDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TableModel.rowMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TableModel.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TableModel.changeTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TableModel.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CoordinateDescent.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CoordinateDescent.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CoordinateDescent.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MainA.spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MainA.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MainA.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FibreBasis.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FibreBasis.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FibreBasis.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertPiece.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertPiece.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertPiece.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertPiece.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertPiece.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertPiece.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertExact.exactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertExact.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertExact.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertExact.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertBasis.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertBasis.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertBasis.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertProduct.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertProduct.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertProduct.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertProduct.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertProduct.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HilbertProduct.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthFormula.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthFormula.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthFormula.toSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthFormula.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthFormula.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthFormula.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthFormula.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.LengthFormula.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Statements.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Statements.mainA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Statements.mainB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TensorSlice.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TensorSlice.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TensorSlice.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TensorSlice.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TensorSlice.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TensorSlice.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SerrePage.unit' depends on axioms: [propext, Quot.sound]
+'R6.SerrePage.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SerrePage.grading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MeierDifferential.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MeierDifferential.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MeierDifferential.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MeierDifferential.restrictZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MeierDifferential.baseZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MeierDifferential.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MeierCollapse.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MeierCollapse.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MeierCollapse.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EvenFibre.transport' depends on axioms: [propext, Quot.sound]
+'R6.EvenFibre.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EvenFibre.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EvenFibre.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EvenFibre.evenInduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EvenFibre.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Meier.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Meier.everyClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Meier.edgeSurjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCochains.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCochains.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCochains.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCochains.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCohomology.complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCohomology.surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCohomology.ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredEdge.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredEdge.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredEdge.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EdgeQuotient.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPage.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPage.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPage.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPage.well' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPage.apply_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPage.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPassage.complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPassage.lands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPassage.ontoK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPassage.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPassage.surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPassage.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredPassage.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CanonicalEdge.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CanonicalEdge.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CanonicalEdge.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CanonicalEdge.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CanonicalEdge.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EdgeCriterion.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EdgeCriterion.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EdgeCriterion.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EdgeCriterion.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EdgeCriterion.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.EdgeCriterion.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredColumns.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredColumns.columnZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredColumns.onColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredColumns.ontoTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredColumns.kernelTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TotalPassage.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TotalPassage.existsClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.TotalPassage.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredMeier.index' depends on axioms: [propext, Quot.sound]
+'R6.FilteredMeier.noOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredMeier.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredMeier.ontoEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredMeier.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredDGA.dOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredDGA.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredDGA.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FilteredDGA.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageProduct.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageProduct.induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageProduct.eqAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageProduct.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageRing.atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageRing.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageRing.leftUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageRing.rightUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageOperator.applyOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageOperator.idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageOperator.onAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageOperator.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.PageOperator.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicativePage.atomSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicativePage.leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicativePage.signOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicativePage.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.MultiplicativePage.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CycleGenerators.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CycleGenerators.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CycleGenerators.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CycleGenerators.genMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ProductLaws.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ProductLaws.multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ProductLaws.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ProductLaws.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ProductLaws.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ProductLaws.verticalImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.GradedCutoff.applyCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.GradedCutoff.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.GradedCutoff.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FibreColumn.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DGAMeier.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DGAMeier.ontoEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.DGAMeier.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCup.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCup.compareCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCup.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCup.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ConstantCup.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ScalarRows.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ScalarRows.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FirstCoefficients.surjLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FirstCoefficients.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FirstCoefficients.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ColumnPassage.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ColumnPassage.operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ColumnPassage.incProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.ColumnPassage.incOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SecondLinear.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SecondLinear.columnZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SecondLinear.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SecondProduct.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SecondProduct.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SecondProduct.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SecondVertical.fixedLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SecondVertical.columnAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SecondVertical.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SecondVertical.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.VertexEdge.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.VertexEdge.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.VertexEdge.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.FirstModel.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CochainMeier.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CochainMeier.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CochainMeier.ontoEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CochainMeier.ontoVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.CochainMeier.fibreRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SplitFirst.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SplitFirst.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SplitFirst.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SplitFirst.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SplitFirst.cupAdd' depends on axioms: [propext, Quot.sound]
+'R6.SplitFirst.addCup' depends on axioms: [propext, Quot.sound]
+'R6.SplitFirst.allCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.RationalProfile.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.RationalProfile.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.RationalProfile.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SerreSpaces.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SerreInputs.trivialAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SerreInputs.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.SerreInputs.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HalperinConditional.orientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HalperinConditional.halperin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HalperinConditional.allDifferentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HalperinConditional.edgeOrientable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.HalperinConditional.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.charPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.Reduction.keepRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchPass.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6.BranchConstruction.fixedTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.localPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.evenLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.missingUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.fakeEuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.fakeCW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.fakeWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.fakeNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.fakePS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.noPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.fakeEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseAudit.vacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.cls_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.delta_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.constant_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.pointHigher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.pointEuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.pointPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.pointElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.pullCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.natG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.unit_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.topDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.exactClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.faceSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.faceOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.faceExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.deltaSquared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.deltaDegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.deltaNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.boundaryCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.basedFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.firstFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.imageClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.pageSquared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.liftCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.constantProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.sideBased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.sideDegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.rankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.sideFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.initialBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.cupVanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.cupNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.cupFiltered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.euler_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.transferFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.obtainPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.forgetEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.collapseAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.halperin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.allDifferentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.higherSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.degreeFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.closedLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.noZeroGrading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.rejectOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.nonzeroPage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.rejectEmptyPage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ActualFibre.pointHigher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ActualFibre.pointEuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ActualFibre.pointPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ActualFibre.pointElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.kUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.genuineInstance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.directCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.pullNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.pullBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.induced_cls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.induced_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.induced_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.onto_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.fibreSurjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.missing' depends on axioms: [propext, Quot.sound]
+'Standard.Shuffle.mem' depends on axioms: [propext, Quot.sound]
+'Standard.Shuffle.memTake' depends on axioms: [propext, Quot.sound]
+'Standard.Shuffle.count' depends on axioms: [propext, Quot.sound]
+'Standard.Shuffle.countTake' depends on axioms: [propext, Quot.sound]
+'Standard.Shuffle.compTake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.compSkip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.cutSkip' depends on axioms: [propext, Quot.sound]
+'Standard.Shuffle.cutTake' depends on axioms: [propext, Quot.sound]
+'Standard.Shuffle.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.cutOther' depends on axioms: [propext, Quot.sound]
+'Standard.Shuffle.cutExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.signLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.signRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.sideSkip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.sideTake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.splitSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.diffSkip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.evSkip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.diffTake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.asCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.localRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shuffle.globalRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.prodCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.ruleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.addL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.addR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.smulL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.smulR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.exactD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.leftNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.rightNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.mulClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.timesCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.pageRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.cycleIncl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.relIncl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.relBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.backInject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.backOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.backMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Frame.opPut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Frame.signPut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Frame.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Frame.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Frame.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Rows.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Rows.unitTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Rows.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Rows.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Rows.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Filtration.Rows.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Second.Comparison.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Second.Comparison.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.fromSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.collapseE2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.halperinE2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.differentialsE2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ordinaryBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.columnOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.augOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.tensorCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.forgetRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.fibreE2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.elements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.extPr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.projInc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.pullInc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.pullProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Total.gradedPull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.weakFromPull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.fibreCompactlyGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.finalCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.finalHalperin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.finalDifferentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.finalSurjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.zeroL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.zeroR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.exactProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.killL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.killR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.evFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.evUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.lUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.rUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.evenOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Signed.noOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.groupBij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.transferSC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.reflectGrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.fixedPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.concreteCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.concreteHalperin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Vertex.sectionRes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Vertex.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Vertex.invisibleCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Vertex.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Vertex.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Vertex.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Vertex.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Vertex.allPut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Vertex.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Vertex.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.halperin26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.weakTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.wholePut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.finiteTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.chiTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.nnTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.totalMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.quotientTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.halperinLiterature' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Standard.halperinLiterature : ∀ (h : Standard.Ordinary.Associative),
+  Standard.CWApprox →
+    Standard.Singular.Hatcher →
+      Nonempty Standard.Singular.CartanSerre →
+        Standard.Singular.EulerLaw → Standard.Singular.StructureLaw → Standard.Vertex.Serre h → Standard.Conjecture :=
+fun h cw wi cs nn pos ss =>
+  Nonempty.casesOn cs fun t =>
+    Standard.halperin26 h cw (Standard.Singular.weakTransfer wi t.toComparison)
+      (Standard.Singular.nnTransfer t.toComparison nn) (Standard.Singular.quotientTransfer h t pos) ss
+def Standard.Singular.Hatcher : Prop :=
+∀ (X Y : TopCat) (c : C(↑Y, ↑X)), Standard.weak c → ∀ (n : ℕ), Function.Bijective ⇑(Standard.Singular.mapS c n)
+structure Standard.Singular.CartanSerre : Type 1
+number of parameters: 0
+parents:
+  Standard.Singular.CartanSerre.toComparison : Standard.Singular.Comparison
+fields:
+  Standard.Singular.Comparison.e : (X : TopCat) → (n : ℕ) → Standard.H X n ≃ₗ[ℚ] Standard.Singular.S X n
+  Standard.Singular.Comparison.naturality : ∀ (X Y : TopCat) (c : C(↑Y, ↑X)) (n : ℕ) (a : Standard.H X n),
+      (self.e Y n) ((Standard.induced c n) a) = (Standard.Singular.mapS c n) ((self.e X n) a)
+  Standard.Singular.CartanSerre.cup_map : ∀ (X : TopCat) (m n : ℕ) (a : ↥(Standard.cycles X m))
+      (b : ↥(Standard.cycles X n)),
+      ∃ u v w,
+        Standard.Singular.putZ u = (Standard.Singular.whole self.toComparison X) (Standard.Ordinary.atom a) ∧
+          Standard.Singular.putZ v = (Standard.Singular.whole self.toComparison X) (Standard.Ordinary.atom b) ∧
+            ↑w = Standard.Singular.aw ↑u ↑v ∧
+              Standard.Singular.putZ w =
+                (Standard.Singular.whole self.toComparison X) (Standard.Ordinary.atom (Standard.Ordinary.pair a b))
+constructor:
+  Standard.Singular.CartanSerre.mk (toComparison : Standard.Singular.Comparison)
+    (cup_map :
+      ∀ (X : TopCat) (m n : ℕ) (a : ↥(Standard.cycles X m)) (b : ↥(Standard.cycles X n)),
+        ∃ u v w,
+          Standard.Singular.putZ u = (Standard.Singular.whole toComparison X) (Standard.Ordinary.atom a) ∧
+            Standard.Singular.putZ v = (Standard.Singular.whole toComparison X) (Standard.Ordinary.atom b) ∧
+              ↑w = Standard.Singular.aw ↑u ↑v ∧
+                Standard.Singular.putZ w =
+                  (Standard.Singular.whole toComparison X) (Standard.Ordinary.atom (Standard.Ordinary.pair a b))) :
+    Standard.Singular.CartanSerre
+field notation resolution order:
+  Standard.Singular.CartanSerre, Standard.Singular.Comparison
+structure Standard.Singular.Comparison : Type 1
+number of parameters: 0
+fields:
+  Standard.Singular.Comparison.e : (X : TopCat) → (n : ℕ) → Standard.H X n ≃ₗ[ℚ] Standard.Singular.S X n
+  Standard.Singular.Comparison.naturality : ∀ (X Y : TopCat) (c : C(↑Y, ↑X)) (n : ℕ) (a : Standard.H X n),
+      (self.e Y n) ((Standard.induced c n) a) = (Standard.Singular.mapS c n) ((self.e X n) a)
+constructor:
+  Standard.Singular.Comparison.mk (e : (X : TopCat) → (n : ℕ) → Standard.H X n ≃ₗ[ℚ] Standard.Singular.S X n)
+    (naturality :
+      ∀ (X Y : TopCat) (c : C(↑Y, ↑X)) (n : ℕ) (a : Standard.H X n),
+        (e Y n) ((Standard.induced c n) a) = (Standard.Singular.mapS c n) ((e X n) a)) :
+    Standard.Singular.Comparison
+def Standard.Singular.EulerLaw : Prop :=
+∀ (X : TopCat), Standard.cellular X → Standard.Singular.finiteEll X → 0 ≤ Standard.Singular.chi X
+def Standard.Singular.StructureLaw : Prop :=
+∀ (X : TopCat),
+  Standard.cellular X →
+    Standard.Singular.finiteEll X →
+      0 < Standard.Singular.chi X →
+        ∃ k w d f,
+          (∀ (i : Fin k), 0 < w i) ∧
+            (∀ (i : Fin k), Even (w i)) ∧
+              (∀ (i : Fin k), 0 < d i) ∧
+                (∀ (i : Fin k), MvPolynomial.IsWeightedHomogeneous w (f i) (d i)) ∧
+                  ∃ e,
+                    (∀ (m n : ℕ) (u : ↥(Standard.Singular.Z X m)) (v : ↥(Standard.Singular.Z X n))
+                        (z : ↥(Standard.Singular.Z X (m + n))),
+                        ↑z = Standard.Singular.aw ↑u ↑v →
+                          e (Standard.Singular.putZ z) = e (Standard.Singular.putZ u) * e (Standard.Singular.putZ v)) ∧
+                      ∀ (n : ℕ) (u : MvPolynomial (Fin k) ℚ),
+                        MvPolynomial.IsWeightedHomogeneous w u n →
+                          ∃ z, e ((Standard.Singular.incS X n) z) = (Ideal.Quotient.mk (Ideal.span (Set.range f))) u
+def Standard.Singular.finiteEll : TopCat → Prop :=
+fun X =>
+  SimplyConnectedSpace ↑X ∧
+    Standard.finiteFamily (Standard.Singular.S X) ∧ ∀ (x : ↑X), Standard.finiteFamily (Standard.ratPi X x)
+def Standard.Singular.aw : {X : TopCat} →
+  {m n : ℕ} → Standard.Singular.Co X m → Standard.Singular.Co X n → Standard.Singular.Co X (m + n) :=
+fun {X} {m n} a b u =>
+  a (u.comp (Standard.Singular.embed fun i => ⟨↑i, ⋯⟩)) * b (u.comp (Standard.Singular.embed fun i => ⟨m + ↑i, ⋯⟩))
+theorem Standard.halperin26 : ∀ (h : Standard.Ordinary.Associative),
+  Standard.CWApprox →
+    Standard.WeakCohomology →
+      Standard.Nonnegative → Standard.PositiveQuotient h → Standard.Vertex.Serre h → Standard.Conjecture :=
+fun h cw wi nn pos ss => Standard.concreteHalperin h cw wi nn pos (Standard.Vertex.transport h ss)
+def Standard.Ordinary.Associative : Prop :=
+∀ (X : TopCat) (m n k : ℕ) (a : ↥(Standard.normalized X m)) (b : ↥(Standard.normalized X n))
+  (c : ↥(Standard.normalized X k)),
+  Standard.prodAt (Standard.cup ↑a ↑b) (↑c) (m + n + k) = Standard.prodAt (↑a) (Standard.cup ↑b ↑c) (m + n + k)
+def Standard.WeakCohomology : Prop :=
+∀ (X Y : TopCat) (c : C(↑Y, ↑X)),
+  Standard.kSpace X →
+    SimplyConnectedSpace ↑X →
+      Standard.cellular Y → Standard.weak c → ∀ (n : ℕ), Function.Bijective ⇑(Standard.induced c n)
+def Standard.PositiveQuotient : Standard.Ordinary.Associative → Prop :=
+fun h =>
+  ∀ (X : TopCat),
+    Standard.cellular X →
+      Standard.elliptic X →
+        0 < Standard.euler X →
+          ∃ m w d f,
+            (∀ (i : Fin m), 0 < w i) ∧
+              (∀ (i : Fin m), Even (w i)) ∧
+                (∀ (i : Fin m), 0 < d i) ∧
+                  (∀ (i : Fin m), MvPolynomial.IsWeightedHomogeneous w (f i) (d i)) ∧
+                    ∃ e,
+                      ∀ (n : ℕ) (u : MvPolynomial (Fin m) ℚ),
+                        MvPolynomial.IsWeightedHomogeneous w u n →
+                          ∃ z,
+                            ((Standard.Ordinary.total h X).inc n) z =
+                              e ((Ideal.Quotient.mk (Ideal.span (Set.range f))) u)
+def Standard.Vertex.Serre : Standard.Ordinary.Associative → Prop :=
+fun h =>
+  ∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
+    SimplyConnectedSpace ↑f.base →
+      SimplyConnectedSpace ↑(R6.SerreSpaces.fibre f) →
+        Standard.finiteFamily (Standard.H (R6.SerreSpaces.fibre f)) → Nonempty (Standard.Vertex.Second h f x)
+structure Standard.Vertex.Second (h : Standard.Ordinary.Associative) (f : R6.SerreSpaces.Fibration)
+  (y : ↑(R6.SerreSpaces.fibre f)) : Type
+number of parameters: 3
+fields:
+  Standard.Vertex.Second.e : Standard.Vertex.sumV f.p (↑y) 2 ≃ₗ[ℚ]
+      TensorProduct ℚ (Standard.Ordinary.total h f.base).A (Standard.Ordinary.total h (R6.SerreSpaces.fibre f)).A
+  Standard.Vertex.Second.graded : ∀ (i n : ℕ),
+      LinearMap.range (↑self.e ∘ₗ Standard.Vertex.put f.p (↑y) 2 i n) = Standard.Signed.component h f i n
+  Standard.Vertex.Second.prod : ∀ (i j m n : ℕ) (a : Standard.Vertex.page f.p (↑y) 2 i m)
+      (b : Standard.Vertex.page f.p (↑y) 2 j n),
+      self.e ((Standard.Vertex.put f.p (↑y) 2 (i + j) (m + n)) (Standard.Vertex.product f.p (↑y) 2 i j m n a b)) =
+        (-1) ^ ((m - i) * j) •
+          (self.e ((Standard.Vertex.put f.p (↑y) 2 i m) a) * self.e ((Standard.Vertex.put f.p (↑y) 2 j n) b))
+constructor:
+  Standard.Vertex.Second.mk {h : Standard.Ordinary.Associative} {f : R6.SerreSpaces.Fibration}
+    {y : ↑(R6.SerreSpaces.fibre f)}
+    (e :
+      Standard.Vertex.sumV f.p (↑y) 2 ≃ₗ[ℚ]
+        TensorProduct ℚ (Standard.Ordinary.total h f.base).A (Standard.Ordinary.total h (R6.SerreSpaces.fibre f)).A)
+    (graded :
+      ∀ (i n : ℕ), LinearMap.range (↑e ∘ₗ Standard.Vertex.put f.p (↑y) 2 i n) = Standard.Signed.component h f i n)
+    (prod :
+      ∀ (i j m n : ℕ) (a : Standard.Vertex.page f.p (↑y) 2 i m) (b : Standard.Vertex.page f.p (↑y) 2 j n),
+        e ((Standard.Vertex.put f.p (↑y) 2 (i + j) (m + n)) (Standard.Vertex.product f.p (↑y) 2 i j m n a b)) =
+          (-1) ^ ((m - i) * j) •
+            (e ((Standard.Vertex.put f.p (↑y) 2 i m) a) * e ((Standard.Vertex.put f.p (↑y) 2 j n) b))) :
+    Standard.Vertex.Second h f y
+def Standard.Signed.component : (h : Standard.Ordinary.Associative) →
+  (f : R6.SerreSpaces.Fibration) →
+    ℕ →
+      ℕ →
+        Submodule ℚ
+          (TensorProduct ℚ (Standard.Ordinary.total h f.base).A
+            (Standard.Ordinary.total h (R6.SerreSpaces.fibre f)).A) :=
+fun h f i n =>
+  Submodule.span ℚ
+    {z |
+      ∃ b,
+        ∃ a ∈ (Standard.Ordinary.total h (R6.SerreSpaces.fibre f)).G (↑n - ↑i),
+          z = ((Standard.Ordinary.total h f.base).inc i) b ⊗ₜ[ℚ] a}
+structure Standard.Second.Comparison {X Y W : TopCat} {A : Type} [CommRing A] [Algebra ℚ A] (p : C(↑X, ↑Y)) (x : ↑X)
+  (B : Standard.Total W) (G : ℤ → Submodule ℚ A) : Type
+number of parameters: 10
+fields:
+  Standard.Second.Comparison.e : Standard.Filtration.sumPage p x 2 ≃ₗ[ℚ] TensorProduct ℚ B.A A
+  Standard.Second.Comparison.graded : ∀ (i n : ℕ),
+      LinearMap.range (↑self.e ∘ₗ Standard.Filtration.inc p x 2 i n) = Standard.Second.block B G i n
+  Standard.Second.Comparison.product : ∀ (i j m n : ℕ) (a : Standard.Filtration.E p x 2 i m)
+      (b : Standard.Filtration.E p x 2 j n),
+      self.e ((Standard.Filtration.inc p x 2 (i + j) (m + n)) (((Standard.Filtration.mul p x 2 i j m n) a) b)) =
+        self.e ((Standard.Filtration.inc p x 2 i m) a) * self.e ((Standard.Filtration.inc p x 2 j n) b)
+constructor:
+  Standard.Second.Comparison.mk {X Y W : TopCat} {A : Type} [CommRing A] [Algebra ℚ A] {p : C(↑X, ↑Y)} {x : ↑X}
+    {B : Standard.Total W} {G : ℤ → Submodule ℚ A} (e : Standard.Filtration.sumPage p x 2 ≃ₗ[ℚ] TensorProduct ℚ B.A A)
+    (graded : ∀ (i n : ℕ), LinearMap.range (↑e ∘ₗ Standard.Filtration.inc p x 2 i n) = Standard.Second.block B G i n)
+    (product :
+      ∀ (i j m n : ℕ) (a : Standard.Filtration.E p x 2 i m) (b : Standard.Filtration.E p x 2 j n),
+        e ((Standard.Filtration.inc p x 2 (i + j) (m + n)) (((Standard.Filtration.mul p x 2 i j m n) a) b)) =
+          e ((Standard.Filtration.inc p x 2 i m) a) * e ((Standard.Filtration.inc p x 2 j n) b)) :
+    Standard.Second.Comparison p x B G
+def Standard.Second.block : {W : TopCat} →
+  {A : Type} →
+    [inst : CommRing A] →
+      [inst_1 : Algebra ℚ A] →
+        (B : Standard.Total W) → (ℤ → Submodule ℚ A) → ℕ → ℕ → Submodule ℚ (TensorProduct ℚ B.A A) :=
+fun {W} {A} [CommRing A] [Algebra ℚ A] B G i n => Submodule.span ℚ {z | ∃ b, ∃ a ∈ G (↑n - ↑i), z = (B.inc i) b ⊗ₜ[ℚ] a}
+def Standard.SerreE2 : Prop :=
+∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
+  SimplyConnectedSpace ↑f.base →
+    SimplyConnectedSpace ↑(R6.SerreSpaces.fibre f) →
+      Standard.finiteFamily (Standard.H (R6.SerreSpaces.fibre f)) →
+        ∀ (A : Standard.Total (R6.SerreSpaces.fibre f)) (a : ↑(R6.SerreSpaces.fibre f)) (P : Standard.FPres A a),
+          ∃ B, Nonempty (Standard.E2Data f x B A a P)
+def Standard.SerreE2Restriction : Prop :=
+∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
+  SimplyConnectedSpace ↑f.base →
+    SimplyConnectedSpace ↑(R6.SerreSpaces.fibre f) →
+      Standard.finiteFamily (Standard.H (R6.SerreSpaces.fibre f)) →
+        ∀ (A : Standard.Total (R6.SerreSpaces.fibre f)) (a : ↑(R6.SerreSpaces.fibre f)) (P : Standard.FPres A a),
+          ∃ B C,
+            ∀ (n : ℕ) (w : ↥(Standard.cycles f.total n)),
+              ((Standard.Second.Comparison.frame C).put 0 n)
+                  ((Standard.Filtration.q f.p (↑x) 2 0 n) (Standard.column f.p (↑x) w)) =
+                1 ⊗ₜ[ℚ] (A.inc n) (Standard.cls (Standard.restrictCycle (R6.SerreSpaces.inclusion f) w))
+def Standard.BasedComparison : Prop :=
+∀ (X : TopCat),
+  PathConnectedSpace ↑X →
+    ∀ (x : ↑X) (n : ℕ) (z : Standard.Raw X n),
+      (∀ (u : Standard.Cube X n), Standard.Filtration.based x u → Standard.degenerate u → z u = 0) →
+        (∀ (u : Standard.Cube X (n + 1)), Standard.Filtration.based x u → (Standard.delta X n) z u = 0) →
+          ∃ w,
+            ∃ v ∈ Standard.boundaries X n, ∀ (u : Standard.Cube X n), Standard.Filtration.based x u → z u - ↑w u = v u
+theorem Standard.finalHalperin : Standard.CWApprox →
+  Standard.WeakPull → Standard.Nonnegative → Standard.Positive → Standard.SerreE2 → Standard.Conjecture :=
+fun cw wi nn pos ss f x ke kb a a hb el ne => Standard.finalCollapse cw wi nn pos ss f x ke kb.left hb el ne
+def Standard.Conjecture : Prop :=
+∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
+  Standard.kSpace f.total →
+    Standard.kSpace f.base →
+      Standard.kSpace (R6.SerreSpaces.fibre f) →
+        SimplyConnectedSpace ↑f.total →
+          SimplyConnectedSpace ↑f.base →
+            Standard.elliptic (R6.SerreSpaces.fibre f) →
+              Standard.euler (R6.SerreSpaces.fibre f) ≠ 0 → Standard.Filtration.Collapse f.p ↑x
+def Standard.elliptic : TopCat → Prop :=
+fun X =>
+  SimplyConnectedSpace ↑X ∧
+    Standard.finiteFamily (Standard.H X) ∧ ∀ (x : ↑X), Standard.finiteFamily (Standard.ratPi X x)
+@[reducible] def Standard.ratPi : (X : TopCat) → ↑X → ℕ → Type :=
+fun X x i => TensorProduct ℤ ℚ (Additive (HomotopyGroup.Pi (i + 2) (↑X) x))
+def Standard.euler : TopCat → ℤ :=
+fun X => ∑ᶠ (n : ℕ), (-1) ^ n * ↑(Module.finrank ℚ (Standard.H X n))
+def Standard.CWApprox : Prop :=
+∀ (X : TopCat), Standard.kSpace X → SimplyConnectedSpace ↑X → ∃ Y c, Standard.cellular Y ∧ Standard.weak c
+def Standard.WeakInvariant : Prop :=
+∀ (X Y : TopCat) (c : C(↑Y, ↑X)),
+  Standard.kSpace X →
+    SimplyConnectedSpace ↑X →
+      Standard.cellular Y →
+        Standard.weak c →
+          SimplyConnectedSpace ↑Y ∧
+            ∃ A B e,
+              (∀ (i : ℤ) (a : A.A), e a ∈ B.G i ↔ a ∈ A.G i) ∧
+                (∀ (n : ℕ) (z : ↥(Standard.cycles X n)),
+                    e ((A.inc n) (Standard.cls z)) = (B.inc n) (Standard.cls (Standard.restrictCycle c z))) ∧
+                  ∀ (y : ↑Y) (i : ℕ), Nonempty (Standard.ratPi Y y i ≃ₗ[ℚ] Standard.ratPi X (c y) i)
+def Standard.Positive : Prop :=
+∀ (X : TopCat),
+  Standard.cellular X →
+    Standard.elliptic X →
+      0 < Standard.euler X →
+        ∀ (A : Standard.Total X) (x : ↑X), Nonempty (R6.RationalProfile.Presentation (Standard.profile A x))
+def Standard.Nonnegative : Prop :=
+∀ (X : TopCat), Standard.cellular X → Standard.elliptic X → 0 ≤ Standard.euler X
+def Standard.SerreTheorem : Prop :=
+∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
+  SimplyConnectedSpace ↑f.base →
+    SimplyConnectedSpace ↑(R6.SerreSpaces.fibre f) →
+      Standard.finiteFamily (Standard.H (R6.SerreSpaces.fibre f)) →
+        ∀ (A : Standard.Total (R6.SerreSpaces.fibre f)) (a : ↑(R6.SerreSpaces.fibre f)) (p : Standard.FPres A a),
+          ∃ U B, Nonempty (Standard.Comparison U B A a p)
+def Standard.SerreWithEdge : Prop :=
+∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
+  SimplyConnectedSpace ↑f.base →
+    SimplyConnectedSpace ↑(R6.SerreSpaces.fibre f) →
+      Standard.finiteFamily (Standard.H (R6.SerreSpaces.fibre f)) →
+        ∀ (A : Standard.Total (R6.SerreSpaces.fibre f)) (a : ↑(R6.SerreSpaces.fibre f)) (p : Standard.FPres A a),
+          ∃ U B C,
+            ∀ (n : ℕ) (z : ↥(Standard.cycles (R6.SerreSpaces.fibre f) n)),
+              R6.MeierCollapse.Permanent U.step (C.e (1 ⊗ₜ[ℚ] (A.inc n) (Standard.cls z))) →
+                ∃ w, Standard.cls (Standard.restrictCycle (R6.SerreSpaces.inclusion f) w) = Standard.cls z
+def Standard.Filtration.Collapse : {X B : TopCat} → C(↑X, ↑B) → ↑X → Prop :=
+fun {X B} p x =>
+  ∀ (r i n : ℕ),
+    2 ≤ r →
+      ∀ (z : ↥(Standard.Filtration.Z p x r i n)), (Standard.delta X n) ↑z ∈ Standard.Filtration.N p x r (i + r) (n + 1)
+theorem Standard.halperin : Standard.CWApprox →
+  Standard.WeakInvariant → Standard.Nonnegative → Standard.Positive → Standard.SerreTheorem → Standard.Conjecture :=
+fun cw wi nn pos ss f x a a kf a hb el ne => Standard.collapseAt cw wi nn pos ss f x kf hb el ne
+theorem Standard.restriction : Standard.CWApprox →
+  Standard.WeakInvariant →
+    Standard.Nonnegative →
+      Standard.Positive →
+        Standard.SerreWithEdge →
+          ∀ (f : R6.SerreSpaces.Fibration),
+            ↑(R6.SerreSpaces.fibre f) →
+              Standard.kSpace (R6.SerreSpaces.fibre f) →
+                SimplyConnectedSpace ↑f.base →
+                  Standard.elliptic (R6.SerreSpaces.fibre f) →
+                    Standard.euler (R6.SerreSpaces.fibre f) ≠ 0 → Standard.Onto (R6.SerreSpaces.inclusion f) :=
+fun cw wi nn pos se f x kf hb el ne =>
+  Exists.casesOn (Standard.obtainPresentation cw wi nn pos kf el ne) fun A h =>
+    Exists.casesOn h fun a h =>
+      Nonempty.casesOn h fun p =>
+        Exists.casesOn (se f x hb el.left el.right.left A a p) fun U h =>
+          Exists.casesOn h fun B h =>
+            Exists.casesOn h fun C edge n z =>
+              edge n z
+                (R6.Meier.everyClass U.step C p.e p.graded p.ev p.hom p.wp p.pos
+                  (C.e (1 ⊗ₜ[ℚ] (A.inc n) (Standard.cls z))))
+Standard.finalCollapse (cw : Standard.CWApprox) (wi : Standard.WeakPull) (nn : Standard.Nonnegative)
+  (pos : Standard.Positive) (ss : Standard.SerreE2) (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f))
+  (ke : Standard.kSpace f.total) (tb : T2Space ↑f.base) (hb : SimplyConnectedSpace ↑f.base)
+  (el : Standard.elliptic (R6.SerreSpaces.fibre f)) (ne : Standard.euler (R6.SerreSpaces.fibre f) ≠ 0) :
+  Standard.Filtration.Collapse f.p ↑x
+Standard.finalDifferentials (cw : Standard.CWApprox) (wi : Standard.WeakPull) (nn : Standard.Nonnegative)
+  (pos : Standard.Positive) (ss : Standard.SerreE2) (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f))
+  (ke : Standard.kSpace f.total) (tb : T2Space ↑f.base) (hb : SimplyConnectedSpace ↑f.base)
+  (el : Standard.elliptic (R6.SerreSpaces.fibre f)) (ne : Standard.euler (R6.SerreSpaces.fibre f) ≠ 0) (r i n : ℕ)
+  (hr : 2 ≤ r) : Standard.Filtration.d ⋯ r i n hr = 0
+Standard.finalSurjective (cw : Standard.CWApprox) (wi : Standard.WeakPull) (nn : Standard.Nonnegative)
+  (pos : Standard.Positive) (ss : Standard.SerreE2Restriction) (bc : Standard.BasedComparison)
+  (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)) (ke : Standard.kSpace f.total) (tb : T2Space ↑f.base)
+  (hb : SimplyConnectedSpace ↑f.base) (el : Standard.elliptic (R6.SerreSpaces.fibre f))
+  (ne : Standard.euler (R6.SerreSpaces.fibre f) ≠ 0) (n : ℕ) :
+  Function.Surjective ⇑(Standard.induced (R6.SerreSpaces.inclusion f) n)
+Standard.leibniz {X : TopCat} {m n : ℕ} (a : Standard.Raw X m) (b : Standard.Raw X n) :
+  (Standard.delta X (m + n)) (Standard.cup a b) =
+    Standard.prodAt ((Standard.delta X m) a) b (m + n + 1) +
+      (-1) ^ m • Standard.prodAt a ((Standard.delta X n) b) (m + n + 1)
+Standard.Filtration.pageRule {X B : TopCat} {p : C(↑X, ↑B)} {x : ↑X} {m n i j r : ℕ} {V : Type} [AddCommGroup V]
+  [Module ℚ V] (put : (i n : ℕ) → Standard.Filtration.E p x r i n →ₗ[ℚ] V) (hr : 2 ≤ r)
+  (a : Standard.Filtration.E p x r i m) (b : Standard.Filtration.E p x r j n) :
+  (put (i + j + r) (m + n + 1))
+      ((Standard.Filtration.d ⋯ r (i + j) (m + n) hr) (((Standard.Filtration.mul p x r i j m n) a) b)) =
+    (put (i + r + j) (m + 1 + n))
+        (((Standard.Filtration.mul p x r (i + r) j (m + 1) n) ((Standard.Filtration.d ⋯ r i m hr) a)) b) +
+      (-1) ^ m •
+        (put (i + (j + r)) (m + (n + 1)))
+          (((Standard.Filtration.mul p x r i (j + r) m (n + 1)) a) ((Standard.Filtration.d ⋯ r j n hr) b))
+Standard.Filtration.backMul {X B : TopCat} {p : C(↑X, ↑B)} {x : ↑X} {i j m n r : ℕ}
+  (h : Standard.Filtration.ZeroAt p x r) (a : Standard.Filtration.E p x (r + 1) i m)
+  (b : Standard.Filtration.E p x (r + 1) j n) :
+  (Standard.Filtration.previous h (i + j) (m + n)) (((Standard.Filtration.mul p x (r + 1) i j m n) a) b) =
+    ((Standard.Filtration.mul p x r i j m n) ((Standard.Filtration.previous h i m) a))
+      ((Standard.Filtration.previous h j n) b)
+Standard.Filtration.Rows.collapse {X Y W : TopCat} {p : C(↑X, ↑Y)} {x : ↑X} {A : Type} [CommRing A] [Algebra ℚ A]
+  {G : ℤ → Submodule ℚ A} {B : Standard.Total W} {D : Standard.Filtration.Frame p x 2 (TensorProduct ℚ B.A A)}
+  (S : Standard.Filtration.Rows B G D) (one : 1 ∈ G 0) (neg : ∀ b < 0, G b = ⊥) (rigid : R6.MeierDifferential.Rigid G)
+  (even :
+    ∀ (P : A → Prop), (∀ (a b : A), P a → P b → P (a + b)) → (∀ (n : ℕ), Even n → ∀ a ∈ G ↑n, P a) → ∀ (a : A), P a) :
+  Standard.Filtration.Collapse p x
+Standard.closedLift (cw : Standard.CWApprox) (wi : Standard.WeakInvariant) (nn : Standard.Nonnegative)
+  (pos : Standard.Positive) (ss : Standard.SerreTheorem) (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f))
+  (kf : Standard.kSpace (R6.SerreSpaces.fibre f)) (hb : SimplyConnectedSpace ↑f.base)
+  (el : Standard.elliptic (R6.SerreSpaces.fibre f)) (ne : Standard.euler (R6.SerreSpaces.fibre f) ≠ 0) :
+  Standard.Filtration.Lift f.p ↑x
+Standard.Filtration.liftCriterion {X B : TopCat} {p : C(↑X, ↑B)} {x : ↑X} :
+  Standard.Filtration.Collapse p x ↔ Standard.Filtration.Lift p x
+Standard.Filtration.canonical {X B : TopCat} (p : C(↑X, ↑B)) (x : ↑X) : Standard.Filtration.Laws p x
+Standard.Filtration.pageSquared {X B : TopCat} {p : C(↑X, ↑B)} {x : ↑X} (r i n : ℕ) (hr : 2 ≤ r)
+  (v : Standard.Filtration.E p x r i n) :
+  (Standard.Filtration.d ⋯ r (i + r) (n + 1) hr) ((Standard.Filtration.d ⋯ r i n hr) v) = 0
+Standard.cupFiltered {X B : TopCat} {m n : ℕ} {p : C(↑X, ↑B)} {x : ↑X} {a : Standard.Raw X m} {b : Standard.Raw X n}
+  {i j : ℤ} (ha : a ∈ Standard.Filtration.F p x i m) (hb : b ∈ Standard.Filtration.F p x j n) :
+  Standard.cup a b ∈ Standard.Filtration.F p x (i + j) (m + n)
+Standard.correct (cw : Standard.CWApprox) (wi : Standard.WeakInvariant) (nn : Standard.Nonnegative)
+  (pos : Standard.Positive) (ss : Standard.SerreTheorem) (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f))
+  (kf : Standard.kSpace (R6.SerreSpaces.fibre f)) (hb : SimplyConnectedSpace ↑f.base)
+  (el : Standard.elliptic (R6.SerreSpaces.fibre f)) (ne : Standard.euler (R6.SerreSpaces.fibre f) ≠ 0) (r i n : ℕ)
+  (hr : 2 ≤ r) (z : Standard.Raw f.total n) (hz : z ∈ Standard.Filtration.F f.p (↑x) (↑i) n)
+  (hd : (Standard.delta f.total n) z ∈ Standard.Filtration.F f.p (↑x) (↑(i + r)) (n + 1)) :
+  ∃ y ∈ Standard.Filtration.F f.p (↑x) (↑i + 1) n,
+    (Standard.delta f.total n) (z - y) ∈ Standard.Filtration.F f.p (↑x) (↑i + ↑r + 1) (n + 1)
+Standard.allDifferentials (cw : Standard.CWApprox) (wi : Standard.WeakInvariant) (nn : Standard.Nonnegative)
+  (pos : Standard.Positive) (ss : Standard.SerreTheorem) (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f))
+  (kf : Standard.kSpace (R6.SerreSpaces.fibre f)) (hb : SimplyConnectedSpace ↑f.base)
+  (el : Standard.elliptic (R6.SerreSpaces.fibre f)) (ne : Standard.euler (R6.SerreSpaces.fibre f) ≠ 0) (r i n : ℕ)
+  (hr : 2 ≤ r) : Standard.Filtration.d ⋯ r i n hr = 0
+Standard.genuineInstance :
+  ∃ f _x,
+    Standard.kSpace f.total ∧
+      Standard.kSpace f.base ∧
+        Standard.kSpace (R6.SerreSpaces.fibre f) ∧
+          SimplyConnectedSpace ↑f.total ∧
+            SimplyConnectedSpace ↑f.base ∧
+              Standard.elliptic (R6.SerreSpaces.fibre f) ∧ Standard.euler (R6.SerreSpaces.fibre f) ≠ 0
+Standard.directCollapse : Standard.Filtration.Collapse Standard.pointMap.p ↑Standard.star
+Standard.nonzeroPage {X B : TopCat} (f : C(↑X, ↑B)) (x : ↑X) (r : ℕ) :
+  (Standard.Filtration.q f x r 0 0) (Standard.origin f x r) ≠ 0
+Standard.rejectEmptyPage {f : R6.SerreSpaces.Fibration} {x : ↑(R6.SerreSpaces.fibre f)} (U : Standard.Pages f x)
+  (k : ℕ) : (U.P k).V 0 ≠ ⊥
+Standard.rejectOld : Standard.euler Standard.pt ≠ R6.RationalProfile.chi (ReverseAudit.fake.Q Standard.pt)
+Standard.higherSupport {X : TopCat} (h : Standard.finiteFamily (Standard.H X)) :
+  (Function.support fun n => (-1) ^ n * ↑(Module.finrank ℚ (Standard.H X n))).Finite
+Standard.fibreSurjective (cw : Standard.CWApprox) (wi : Standard.WeakInvariant) (nn : Standard.Nonnegative)
+  (pos : Standard.Positive) (se : Standard.SerreWithEdge) (g : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre g))
+  (kf : Standard.kSpace (R6.SerreSpaces.fibre g)) (hb : SimplyConnectedSpace ↑g.base)
+  (el : Standard.elliptic (R6.SerreSpaces.fibre g)) (ne : Standard.euler (R6.SerreSpaces.fibre g) ≠ 0) (n : ℕ) :
+  Function.Surjective ⇑(Standard.induced (R6.SerreSpaces.inclusion g) n)
