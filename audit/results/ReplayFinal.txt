@@ -1,4 +1,4 @@
-Modules 191, external imports 53, declarations 17337, unsafe/partial entries 13744
+Modules 191, external imports 53, declarations 17369, unsafe/partial entries 13768
 External environment contains no project module
 REPLAY Division: 14
 REPLAY Bounds: 5
@@ -156,7 +156,7 @@ REPLAY C7Scale: 4
 REPLAY C7FrobBound: 3
 REPLAY C7Lift: 65
 REPLAY C7Conductor: 98
-REPLAY C7: 237
+REPLAY C7: 269
 REPLAY Endpoints: 4
 REPLAY FixedTail: 3
 REPLAY ReverseAudit: 111
@@ -195,6 +195,10 @@ REPLAY Standard.Simplex: 173
 REPLAY Standard.SingularRing: 127
 REPLAY Standard.Transport: 6
 Previously present entries with identical types: 3
+R6.C7.propositionC7Sharp: #[propext, Quot.sound, Classical.choice]
+  PASS explicit power and conductor paths
+R6.C7.simultaneousSharp: #[propext, Quot.sound, Classical.choice]
+  PASS explicit power and conductor paths
 R6.C7.propositionC7: #[propext, Quot.sound, Classical.choice]
   PASS explicit power and conductor paths
 R6.C7.simultaneous: #[propext, Quot.sound, Classical.choice]
@@ -449,5 +453,5 @@ Standard.directCollapse: #[propext, Quot.sound, Classical.choice]
 Standard.cupFiltered: #[propext, Quot.sound, Classical.choice]
 Standard.Filtration.pageSquared: #[propext, Quot.sound, Classical.choice]
 Standard.Filtration.liftCriterion: #[propext, Quot.sound, Classical.choice]
-PASS union of dependencies for 849 named theorems: #[propext, Classical.choice, Quot.sound]
+PASS union of dependencies for 852 named theorems: #[propext, Classical.choice, Quot.sound]
 PASS kernel replay and dependency checks

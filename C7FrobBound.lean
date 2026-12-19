@@ -34,14 +34,14 @@ theorem coordinates (φ : A[X] →+* B) (b : I → B)
 set_option maxHeartbeats 600000 in
 theorem frobBound (D : Pair B h) (φ : A[X] →+* B) (hx : φ X = h)
     (den : D.U = (Denominator.outside A).map φ)
-    (b : I → B) (d : ℕ) (a : I → ℕ)
+    (b : I → B) (d : ℕ) (pos : 0 < d) (a : I → ℕ)
     (span : ∀ x : B, ∃ u : I → A[X], x = ∑ i, φ (u i)*b i)
     (li : ∀ u : I → A[X], ∑ i, φ (u i)*b i = 0 → ∀ i, u i = 0)
     (deg : ∀ i (q : ℕ), ∃ u : I → A[X], b i ^ q = ∑ j, φ (u j)*b j ∧
       ∀ j, d*(u j).natDegree ≤ a i*q)
     {p : ℕ} [Fact p.Prime] [CharP B p] [ExpChar A p] (split : ∀ n, Split A (p^n))
     {r : ℕ} (kill : Kill D.T (p^r)) [Module.Finite D.R (closure D)] :
-    ∃ m, Conductor D m ∧ d*m ≤ ∑ i, a i := by
+    ∃ m, Conductor D m ∧ m ≤ ∑ i, a i / d := by
   classical
   letI := characteristic D p
   obtain ⟨M,cl⟩ := PowerTransfer.clearDenominators (Stage.model (package D (closure D)))
@@ -68,7 +68,10 @@ theorem frobBound (D : Pair B h) (φ : A[X] →+* B) (hx : φ X = h)
     apply le_trans (Nat.mul_le_mul_left _ natDegree_mul_le)
     rw [natDegree_X_pow,Nat.mul_add]
     exact Nat.add_le_add_left (de _) _
-  obtain ⟨s,ns,ds,sol⟩ := solve φ b span L linear d a small
+  obtain ⟨s,ns,ds,sol⟩ := solve φ b span L linear 1 (fun i => a i / d) (fun j i => by
+    rw [one_mul]
+    exact (Nat.le_div_iff_mul_le pos).mpr (by rw [mul_comm]; exact small j i))
+  rw [one_mul] at ds
   have div (x : B) (n : ℕ) (z : D.E) (hz : z ∈ closure D)
       (e : intoE D x = intoE D h ^ n * z) :
       ∃ y : B, intoE D (φ s*x - φ (X^n)*y) = 0 := by
@@ -91,6 +94,6 @@ theorem frobBound (D : Pair B h) (φ : A[X] →+* B) (hx : φ X = h)
     exact IsNilpotent.eq_zero (show IsNilpotent (intoE D w) from
       ⟨q, ((ReducedFibre.unit D).pow c).mul_left_cancel (z0.trans (mul_zero _).symm)⟩)
   obtain ⟨v,hv,le⟩ := clearMinor D φ hx den s ns div
-  exact ⟨v,hv,(Nat.mul_le_mul_left d le).trans ds⟩
+  exact ⟨v,hv,le.trans ds⟩
 end
 end R6.C7

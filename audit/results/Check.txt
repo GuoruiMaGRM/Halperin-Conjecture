@@ -75,6 +75,55 @@ constructor:
 'R6.BranchTheorem.tame' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R6.Statements.mainB' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExplicitC7.numericCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitC7.roundedCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+def R6.C7.sharpHeight : {σ I : Type} → [inst : Fintype I] → List σ → (σ → ℕ) → (I → ℕ) → ℕ :=
+fun {σ I} [Fintype I] O d a =>
+  match O with
+  | head :: i :: head_1 :: tail => ∑ j, a j / d i
+  | x => 0
+R6.C7.sharpHeight_le {k σ : Type} [Field k] [Fintype σ] {O : List σ} {w d : σ → ℕ} {f : σ → S}
+  (hom : ∀ (i : σ), IsWeightedHomogeneous w (f i) (d i)) (wp : ∀ (i : σ), 0 < w i) (pos : ∀ (i : σ), 0 < d i) {I : Type}
+  [Fintype I] (b : I → S) (a : I → ℕ) (B : Basis I k (S ⧸ Ideal.span (Set.range f)))
+  (hb : ∀ (i : I), IsWeightedHomogeneous w (b i) (a i))
+  (be : ∀ (i : I), (Ideal.Quotient.mk (Ideal.span (Set.range f))) (b i) = B i) :
+  C7.sharpHeight O d a ≤ C7.height O w d (Module.finrank k (S ⧸ Ideal.span (Set.range f)))
+R6.C7.propositionC7Sharp {k σ : Type} [Field k] [Fintype σ] {p : ℕ} [Fact (Nat.Prime p)] [CharP k p] {O : List σ}
+  {w d : σ → ℕ} {f : σ → S} (hom : ∀ (i : σ), IsWeightedHomogeneous w (f i) (d i)) (wp : ∀ (i : σ), 0 < w i)
+  (pos : ∀ (i : σ), 0 < d i) (all : ∀ (i : σ), i ∈ O) (hd : O.Nodup)
+  (fin : Module.Finite k (S ⧸ Ideal.span (Set.range f))) {I : Type} [Fintype I]
+  (order : List.Pairwise (fun i j => d i ≤ d j) O) (geo : BranchTheorem.Branches hom wp pos all hd fin) (b : I → S)
+  (a : I → ℕ) (B : Basis I k (S ⧸ Ideal.span (Set.range f))) (hb : ∀ (i : I), IsWeightedHomogeneous w (b i) (a i))
+  (be : ∀ (i : I), (Ideal.Quotient.mk (Ideal.span (Set.range f))) (b i) = B i) {m r : ℕ}
+  (le :
+    Module.finrank k (S ⧸ Ideal.span (Set.range f)) * C7.sharpHeight O d a ≤ p ^ m ∨
+      C7.NormalStages hom wp pos all hd fin)
+  (nil : Module.finrank k (S ⧸ Ideal.span (Set.range f)) ≤ p ^ r ∨ C7.NilTest hom wp pos all hd fin (p ^ r))
+  (G : ℕ → Set S) (gen : LocalPass.Generators O f G) (last : G O.length = Set.range X) (P : List σ) (i : σ)
+  (l : List σ) : O = P ++ i :: l → Transition.Pass (List.map f P) (p ^ (m + r)) (f i) (G P.length) (G (P.length + 1))
+R6.C7.simultaneousSharp {k σ : Type} [Field k] [Fintype σ] {p : ℕ} [Fact (Nat.Prime p)] [CharP k p] {O : List σ}
+  {w d : σ → ℕ} {f : σ → S} (hom : ∀ (i : σ), IsWeightedHomogeneous w (f i) (d i)) (wp : ∀ (i : σ), 0 < w i)
+  (pos : ∀ (i : σ), 0 < d i) (all : ∀ (i : σ), i ∈ O) (hd : O.Nodup)
+  (fin : Module.Finite k (S ⧸ Ideal.span (Set.range f))) (order : List.Pairwise (fun i j => d i ≤ d j) O)
+  (geo : BranchTheorem.Branches hom wp pos all hd fin) :
+  ∃ I x b a B,
+    (∀ (i : I), IsWeightedHomogeneous w (b i) (a i)) ∧
+      (∀ (i : I), (Ideal.Quotient.mk (Ideal.span (Set.range f))) (b i) = B i) ∧
+        C7.sharpHeight O d a ≤ C7.height O w d (Module.finrank k (S ⧸ Ideal.span (Set.range f))) ∧
+          ∃ G,
+            G 0 = ∅ ∧
+              G O.length = Set.range X ∧
+                (∀ (j : ℕ), (G j).Finite) ∧
+                  LocalPass.Generators O f G ∧
+                    (∀ (P : List σ) (i : σ) (l : List σ), O = P ++ i :: l → ∀ x ∈ G P.length, ∀ j ∈ x.vars, w j ≤ d i) ∧
+                      ∀ (m r : ℕ),
+                        Module.finrank k (S ⧸ Ideal.span (Set.range f)) * C7.sharpHeight O d a ≤ p ^ m ∨
+                            C7.NormalStages hom wp pos all hd fin →
+                          Module.finrank k (S ⧸ Ideal.span (Set.range f)) ≤ p ^ r ∨
+                              C7.NilTest hom wp pos all hd fin (p ^ r) →
+                            ∀ (P : List σ) (i : σ) (l : List σ),
+                              O = P ++ i :: l →
+                                Transition.Pass (List.map f P) (p ^ (m + r)) (f i) (G P.length) (G (P.length + 1))
+'R6.C7.simultaneousSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 R6.C7.propositionC7 {k σ : Type} [Field k] [Fintype σ] {p : ℕ} [Fact (Nat.Prime p)] [CharP k p] {O : List σ}
   {w d : σ → ℕ} {f : σ → MvPolynomial σ k} (hom : ∀ (i : σ), MvPolynomial.IsWeightedHomogeneous w (f i) (d i))
   (wp : ∀ (i : σ), 0 < w i) (pos : ∀ (i : σ), 0 < d i) (all : ∀ (i : σ), i ∈ O) (hd : O.Nodup)
@@ -185,3 +234,12 @@ def R6.LocalPass.Generators : {k σ : Type} →
   [inst : Field k] → List σ → (σ → MvPolynomial σ k) → (ℕ → Set (MvPolynomial σ k)) → Prop :=
 fun {k σ} [Field k] O f G =>
   ∀ (P : List σ) (i : σ) (l : List σ), O = P ++ i :: l → Ideal.span (G P.length) = (Ideal.ofList (List.map f P)).radical
+'PaperAudit.characteristicZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.characteristicPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'collapseFromSingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+collapseFromSingular (h : Ordinary.Associative) (cw : CWApprox) (wi : Singular.Hatcher)
+  (cs : Nonempty Singular.CartanSerre) (nn : Singular.EulerLaw) (pos : Singular.StructureLaw) (ss : Vertex.Serre h)
+  (f : Fibration) (x : ↑(fibre f)) (ke : kSpace f.total) (kb : kSpace f.base) (kf : kSpace (fibre f))
+  (se : SimplyConnectedSpace ↑f.total) (sb : SimplyConnectedSpace ↑f.base) (sf : SimplyConnectedSpace ↑(fibre f))
+  (hc : finiteFamily (Singular.S (fibre f))) (hp : ∀ (y : ↑(fibre f)), finiteFamily (ratPi (fibre f) y))
+  (ne : Singular.chi (fibre f) ≠ 0) (r a b : ℕ) (hr : 2 ≤ r) : d ⋯ r a (a + b) hr = 0

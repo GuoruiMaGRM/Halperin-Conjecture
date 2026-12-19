@@ -20,7 +20,7 @@ theorem stageEstimate (l : List S)
     {I : Type} [Fintype I] (e : I → S) (u : I → ℕ)
     (he : ∀ i, IsWeightedHomogeneous w (e i) (u i))
     (ind : Independent J (C : k →+* S) e) (sp : Spans J (C : k →+* S) e) :
-    ∃ m, Conductor D m ∧ d*m ≤ ∑ i, u i := by
+    ∃ m, Conductor D m ∧ m ≤ ∑ i, u i / d := by
   letI : Nontrivial Q := Ideal.Quotient.nontrivial (StageChoice.proper _ _ reg)
   letI : CharP Q p := charP_of_injective_ringHom (algebraMap k Q).injective p
   letI := Normalization.stage tail
@@ -44,7 +44,7 @@ theorem stageEstimate (l : List S)
   have eq (v : I → Polynomial D.frame.A) : f (total (extend φ a) e v) =
       ∑ i, ψ (v i)*f (e i) := by simp only [total,map_sum,map_mul,ψ,RingHom.comp_apply]
   refine frobBound D ψ (by simp only [ψ,RingHom.comp_apply,FreeStep.var]; rfl)
-    den (f ∘ e) d u ?_ ?_ ?_ split kill
+    den (f ∘ e) d pos u ?_ ?_ ?_ split kill
   · intro x
     obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective x
     obtain ⟨v,hv⟩ := spans (FreeSpan.lift pos ha st hs) x

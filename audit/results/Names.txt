@@ -623,6 +623,9 @@ R6.C7.stageEstimate
 R6.C7.estimate
 R6.C7.propositionC7
 R6.C7.simultaneous
+R6.C7.sharpHeight_le
+R6.C7.propositionC7Sharp
+R6.C7.simultaneousSharp
 ReverseAudit.charZero
 ReverseAudit.charPositive
 R6.Reduction.keepRows

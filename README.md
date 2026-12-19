@@ -2,9 +2,19 @@
 
 **Guorui Ma** · Lean 4.19.0 · mathlib v4.19.0
 
+[Read the paper](Halperin%20Conjecture.pdf) · [LaTeX source](Halperin%20Conjecture.tex) · [Reverse audit](AUDIT.md)
+
 Let $X \to E \to B$ be a Serre fibration of simply connected spaces. If $X$ is rationally elliptic and $\chi(X) \ne 0$, the rational cohomology Serre spectral sequence collapses at $E_2$.
 
 The forward proof of collapse is **formalized in Lean modulo explicitly stated classical topological results**. The [final theorem](Standard/Transport.lean) takes seven propositions as arguments. They are listed below. The vanishing theorems for weighted Artinian complete intersections are proved independently of these topological inputs.
+
+| Paper | Lean declaration |
+| --- | --- |
+| Main Theorem A | [R6.Statements.mainA](Statements.lean#L52-L54) |
+| Main Theorem B | [R6.Statements.mainB](Statements.lean#L56-L62) |
+| Halperin conjecture | [Standard.halperinLiterature](Standard/Transport.lean#L60-L65) |
+
+[Independent statement checks](audit/Check.lean#L143) use the integer grading, the dimension threshold and ordinary singular cohomology of the fibre. The last check proves vanishing in column $a$ and total degree $a+b$ for every $a,b$ and every $r$ from 2 onward.
 
 ## Proof tree
 
@@ -31,12 +41,17 @@ flowchart TD
 
 ## Proposition C.7
 
-[The explicit Frobenius bound](C7.lean) is a separate algebraic result. It uses no topological inputs. Write $\ell=\dim_k A$, $s_A=\sum_i(d_i-w_i)$ and order the relations by nondecreasing degree. Put $H=0$ for at most two variables and $H=\lfloor\ell s_A/(2d_2)\rfloor$ otherwise.
+[The explicit Frobenius bound](C7.lean) is a separate algebraic result. It uses no topological inputs. Write $\ell=\dim_k A$, $s_A=\sum_i(d_i-w_i)$ and order the relations by nondecreasing degree. Let $a_i$ be the degrees of a homogeneous basis of $A$, counted with multiplicity. For at most two variables put $H=0$. Otherwise the bound in the revised Proposition C.7 is
+
+$$H=\sum_{i=1}^{\ell}\left\lfloor\frac{a_i}{d_2}\right\rfloor\le\left\lfloor\frac{\ell s_A}{2d_2}\right\rfloor.$$
+
+Rounding down each column degree before adding gives a strict improvement for three quadrics forming a regular sequence in three weight-one variables. Here $H=4$ and the right side is $6$.
 
 Under the branch hypotheses, $p^m\ge\ell H$ and $p^r\ge\ell$ give the same exponent $q=p^{m+r}$ for every stage and every column. The second inequality can be replaced by the vanishing of the $p^r$-th power of every nilpotent in each generic fibre. If the reduced local rings already equal their normalizations at every stage with a nonempty tail, one can set $m=0$.
 
-* [propositionC7](C7.lean) works for every family generating the prefix radicals with the specified final variables.
-* [simultaneous](C7.lean) constructs a finite family before quantifying over both exponents.
+* [propositionC7Sharp](C7.lean) works for every family generating the prefix radicals with the specified final variables.
+* [simultaneousSharp](C7.lean) constructs a homogeneous basis and a finite family before quantifying over both exponents.
+* [sharpHeight_le](C7.lean) proves the comparison. The older endpoints propositionC7 and simultaneous remain available for the coarser bound.
 * [The reverse audit](AUDIT.md#proposition-c7) explains the proof using Frobenius and polynomial minors. The auxiliary power in the conductor estimate is independent of the power tested in the conclusion.
 
 ```mermaid
@@ -47,11 +62,12 @@ flowchart TD
   L --> N["Nilpotence at adjacent stages"]
   L --> C["Conductor bound"]
   C --> D["Degree of a nonzero minor"]
-  C --> W["Sum of basis weights"]
+  D --> W["Columnwise degree floors"]
   D --> F["Frobenius projections"]
   D --> B["Homogeneous basis over the parameters"]
   W --> B
-  W --> H["Hilbert polynomial identity"]
+  H["Comparison with the older bound"] --> W
+  H --> I["Hilbert polynomial identity"]
 ```
 
 ## What to check
@@ -97,4 +113,4 @@ lake env python3 audit/verify26.py
 
 The last command also builds the auxiliary audit modules and runs four batches of axiom checks. On a memory-limited machine set `max_workers=1` in [verify26.py](audit/verify26.py). To check the downloaded files, run `sha256sum --check SHA256SUMS` before rebuilding.
 
-The audit covers 191 project modules and [849 named theorems](audit/results/Names.txt), including intermediate and historical results. The independent tests in [Check.lean](audit/Check.lean) test collapse and the explicit Frobenius bound. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.
+The audit covers 191 project modules and [852 named theorems](audit/results/Names.txt), including intermediate and historical results. The independent tests in [Check.lean](audit/Check.lean) test collapse and the explicit Frobenius bound. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.

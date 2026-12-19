@@ -61,6 +61,40 @@ theorem numericCase (hom : ∀ i, IsWeightedHomogeneous w (f i) (d i))
     exact hm
   exact C7.propositionC7 hom wp pos all hd fin order geo (.inl hh) (.inl hn) G gen last P i l e u
 #print axioms numericCase
+theorem roundedCase (hom : ∀ i, IsWeightedHomogeneous w (f i) (d i))
+    (wp : ∀ i, 0 < w i) (pos : ∀ i, 0 < d i) (all : ∀ i, i ∈ O)
+    (hd : O.Nodup) (fin : Module.Finite k (S ⧸ Ideal.span (Set.range f)))
+    (order : O.Pairwise (fun i j => d i ≤ d j))
+    (geo : BranchTheorem.Branches hom wp pos all hd fin)
+    {I : Type} [Fintype I] (b : I → S) (a : I → ℕ)
+    (B : Basis I k (S ⧸ Ideal.span (Set.range f)))
+    (hb : ∀ j, IsWeightedHomogeneous w (b j) (a j))
+    (be : ∀ j, Ideal.Quotient.mk (Ideal.span (Set.range f)) (b j) = B j)
+    (m r : ℕ)
+    (hm : L * (match (generalizing := false) O with
+      | _::i::_::_ => ∑ j, a j / d i
+      | _ => 0) ≤ p^m) (hn : L ≤ p^r)
+    (G : ℕ → Set S)
+    (gen : ∀ P i l, O = P ++ i::l → Ideal.span (G P.length) = (Ideal.ofList (P.map f)).radical)
+    (last : G O.length = Set.range X)
+    (P : List σ) (i : σ) (l : List σ) (e : O = P ++ i :: l)
+    (u : σ → S ⧸ Ideal.ofList (P.map f)) :
+    let π := Ideal.Quotient.mk (Ideal.ofList (P.map f))
+    let pair := fun b : S => ∑ j, (π (pderiv j b))^(p^(m+r)) * u j
+    pair (f i) = 0 → (∀ g ∈ G P.length, pair g = 0) →
+      ∀ b ∈ G (P.length+1), π (f i) ∣ pair b := by
+  have hh : L * C7.sharpHeight O d a ≤ p^m := by
+    unfold C7.sharpHeight
+    exact hm
+  exact C7.propositionC7Sharp hom wp pos all hd fin order geo b a B hb be
+    (.inl hh) (.inl hn) G gen last P i l e u
+#print axioms roundedCase
+#print R6.C7.sharpHeight
+#check R6.C7.sharpHeight_le
+#check R6.C7.propositionC7Sharp
+#check R6.C7.simultaneousSharp
+#print axioms R6.C7.simultaneousSharp
+
 end ExplicitC7
 #check R6.C7.propositionC7
 #check R6.C7.simultaneous
@@ -105,3 +139,55 @@ end NormalC7
 #print R6.LocalPass.Criterion
 #print R6.LocalBasis.Separable
 #print R6.LocalPass.Generators
+
+-- Paper-facing checks. These are consumers of the public endpoints.
+namespace PaperAudit
+set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 1800000
+open R6 MvPolynomial
+variable {k σ : Type} [Field k] [Fintype σ] {w d : σ → ℕ} {f : σ → MvPolynomial σ k}
+local notation "A" => (MvPolynomial σ k ⧸ Ideal.span (Set.range f))
+variable (hom : ∀ i, IsWeightedHomogeneous w (f i) (d i)) (wp : ∀ i, 0 < w i)
+    (pos : ∀ i, 0 < d i) (fin : Module.Finite k (MvPolynomial σ k ⧸ Ideal.span (Set.range f)))
+include hom wp pos fin
+
+theorem characteristicZero [CharZero k] (s : ℕ) (hs : 0 < s) (D : Derivation k A A)
+    (low : ∀ (m : ℤ) (x : A), Concrete.grade w (Ideal.span (Set.range f)) m x →
+      Concrete.grade w (Ideal.span (Set.range f)) (m-s) (D x)) : D = 0 :=
+  Statements.mainA hom wp pos fin s hs D ((Statements.equivalent s D).mpr low)
+
+theorem characteristicPositive {p : ℕ} [CharP k p] (hp : Module.finrank k A < p)
+    (s : ℕ) (hs : 0 < s) (D : Derivation k A A)
+    (low : ∀ (m : ℤ) (x : A), Concrete.grade w (Ideal.span (Set.range f)) m x →
+      Concrete.grade w (Ideal.span (Set.range f)) (m-s) (D x)) : D = 0 := by
+  have lt : (∏ i, (d i : ℚ)) / (∏ i, (w i : ℚ)) < (p : ℚ) := by
+    rw [← LengthFormula.ratio hom wp pos fin]
+    exact_mod_cast hp
+  exact Statements.mainB hom wp pos fin lt s hs D ((Statements.equivalent s D).mpr low)
+end PaperAudit
+
+-- Both cohomological hypotheses now use ordinary singular simplices.
+-- The bidegree (a,b) is column a and total degree a+b.
+theorem collapseFromSingular (h : Ordinary.Associative) (cw : CWApprox)
+    (wi : Singular.Hatcher) (cs : Nonempty Singular.CartanSerre)
+    (nn : Singular.EulerLaw) (pos : Singular.StructureLaw) (ss : Vertex.Serre h)
+    (f : Fibration) (x : fibre f)
+    (ke : kSpace f.total) (kb : kSpace f.base) (kf : kSpace (fibre f))
+    (se : SimplyConnectedSpace f.total) (sb : SimplyConnectedSpace f.base)
+    (sf : SimplyConnectedSpace (fibre f))
+    (hc : finiteFamily (Singular.S (fibre f)))
+    (hp : ∀ y : fibre f, finiteFamily (ratPi (fibre f) y))
+    (ne : Singular.chi (fibre f) ≠ 0) :
+    ∀ r a b (hr : 2 ≤ r), d (canonical f.p x.val) r a (a+b) hr = 0 := by
+  obtain ⟨c⟩ := cs
+  have hf : finiteFamily (H (fibre f)) :=
+    transferFinite (fun i => (c.e (fibre f) i).symm) hc
+  have nz : Standard.euler (fibre f) ≠ 0 := by
+    rw [Singular.chiTransfer c.toComparison]
+    exact ne
+  have result := halperinLiterature h cw wi ⟨c⟩ nn pos ss f x ke kb kf se sb ⟨sf,hf,hp⟩ nz
+  exact fun r a b hr => (criterion (canonical f.p x.val)).mp result r a (a+b) hr
+#print axioms PaperAudit.characteristicZero
+#print axioms PaperAudit.characteristicPositive
+#print axioms collapseFromSingular
+#check collapseFromSingular

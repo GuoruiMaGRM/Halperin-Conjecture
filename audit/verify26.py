@@ -34,7 +34,7 @@ for m in mods:
    dest=temp/(m.replace('.','/')+'.olean')
    dest.parent.mkdir(exist_ok=True)
    cmd(['-o',str(dest),str(path)],logs/(m+'.log'))
-assert len(set(names))==len(names)==849
+assert len(set(names))==len(names)==852
 (logs/'Names.txt').write_text('\n'.join(names)+'\n')
 q=temp/'Audit26.lean'
 q.write_text(''.join('import '+m+'\n' for m in mods)+''.join('#print axioms '+n+'\n' for n in names)+
