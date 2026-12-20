@@ -2,7 +2,7 @@
 
 **Guorui Ma** · Lean 4.19.0 · mathlib v4.19.0
 
-[Read the paper](Halperin%20Conjecture.pdf) · [LaTeX source](Halperin%20Conjecture.tex) · [Reverse audit](AUDIT.md)
+[Read the paper](Halperin%20conj.pdf) · [LaTeX source](Halperin%20conj.tex) · [Reverse audit](AUDIT.md)
 
 Let $X \to E \to B$ be a Serre fibration of simply connected spaces. If $X$ is rationally elliptic and $\chi(X) \ne 0$, the rational cohomology Serre spectral sequence collapses at $E_2$.
 
