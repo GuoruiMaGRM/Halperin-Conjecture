@@ -109,7 +109,7 @@ The rows follow the arguments of [`collapseFromSources`](Standard/Literature.lea
 * The singular [Leibniz rule](Standard/AWRule.lean) and [independence of representatives](Standard/AWProduct.lean) give the cup formula for arbitrary cohomology representatives in [Presentation](Standard/Presentation.lean). The external presentation is a graded algebra isomorphism. It has no field specifying a product on representatives.
 * Lean [dualizes the fixed-vertex assertion](Standard/VertexChains.lean), [trivializes local systems](Standard/LocalTrivial.lean), computes [products on pure tensors](Standard/VertexRing.lean) and [transports the bidegrees and signs](Standard/SerreBridge.lean). [Condition R](Standard/SerreLifting.lean) follows from the lifting hypothesis. [Fibre parity](Standard/Signed.lean) removes the sign and [induction](Standard/Advance.lean) handles all later pages.
 
-The earlier [transport endpoints](Standard/Transport.lean) remain available as intermediate implications. The manuscript in this repository describes the earlier interface. The list above applies to the new Lean endpoint. See [the audit](AUDIT.md) for the exact distinction.
+The earlier [transport endpoints](Standard/Transport.lean) remain available as intermediate implications. The manuscript lists these seven inputs in argument order, numbered 1 through 7. See [the audit](AUDIT.md) for the correspondence with the earlier interface.
 
 ## Reproduce the checks
 

@@ -1759,7 +1759,7 @@ Main Theorem A &
 Main Theorem B &
 \href{https://github.com/GuoruiMaGRM/Halperin-Conjecture/blob/main/Statements.lean\#L56-L62}{\texttt{R6.Statements.mainB}}\\
 Halperin conjecture &
-\href{https://github.com/GuoruiMaGRM/Halperin-Conjecture/blob/main/Standard/Transport.lean\#L60-L65}{\texttt{Standard.halperinLiterature}}
+\href{https://github.com/GuoruiMaGRM/Halperin-Conjecture/blob/main/Standard/Literature.lean\#L11-L16}{\texttt{Standard.halperinSources}}
 \end{tabular}
 
 \smallskip\noindent
@@ -1772,37 +1772,37 @@ The Lean sources and verification records are available at
 \textit{Main Theorems A and B.} Both theorems are proved in Lean with no unproved external theorem as a hypothesis. In particular, neither proof uses any of the seven topological results below.
 
 \smallskip\noindent
-\textit{Halperin conjecture.} The collapse assertion for simply connected compactly generated Hausdorff spaces is formalized in Lean modulo the following seven classical topological results. We give the arguments of \texttt{Standard.halperinLiterature} in order, omitting the prefix \texttt{Standard.} All cohomology groups have rational coefficients.
+\textit{Halperin conjecture.} The proof of collapse at $E_2$ for simply connected compactly generated Hausdorff spaces is formalized in Lean modulo the seven classical topological results below. The theorem
+\href{https://github.com/GuoruiMaGRM/Halperin-Conjecture/blob/main/Standard/Literature.lean\#L20-L38}{\texttt{Standard.collapseFromSources}}
+states explicitly that $d_r^{a,b}=0$ for all $r\ge2$ and $a,b\ge0$.
+We list the hypotheses of \texttt{Standard.halperinSources} in order, omitting the prefix \texttt{Standard.} Coefficients are rational throughout.
 
 \begin{enumerate}
-\item \emph{Associativity of the cubical cup product}
-(\texttt{Ordinary.Associative}).
-The cup product on normalized singular cubical cochains is associative.
-Serre defines the product in \cite[Chap.~II, Section~1, pp.~440--441]{Serre} and states associativity in the discussion following Proposition~6 in \cite[Chap.~II, Section~8, p.~454]{Serre}, without a separate theorem number.
-
 \item \emph{CW approximation} (\texttt{CWApprox}).
 Every simply connected compactly generated Hausdorff space admits a weak homotopy equivalence from a connected CW complex. See Hatcher \cite[Proposition~4.13 and Example~4.14]{Hatcher}.
 
 \item \emph{Weak homotopy invariance} (\texttt{Singular.Hatcher}).
 A weak homotopy equivalence between path-connected spaces induces an isomorphism on ordinary singular cohomology in each degree by pullback. See Hatcher \cite[Proposition~4.21]{Hatcher}.
 
-\item \emph{Multiplicative comparison}
-(\texttt{Nonempty Singular.CartanSerre}).
-There is a natural graded algebra isomorphism from normalized cubical cohomology to ordinary singular cohomology with the Alexander--Whitney product. Serre states this in the unnumbered comparison with classical singular theory \cite[Chap.~II, Section~1, p.~442]{Serre}. For the comparison of normalized chains see Kaufmann and Medina-Mardones \cite[Corollary~17]{KMM}. The Lean hypothesis is the cohomological comparison itself, with all singular simplices on the simplicial side.
+\item \emph{Cubical comparison} (\texttt{Singular.Theta.Isomorphism}).
+The map from cubical to ordinary singular cohomology induced by precomposing singular simplices with Serre's maps $\theta_n\colon [0,1]^n\to\Delta^n$ is bijective in each degree. Serre states this without proof in the unnumbered comparison paragraph \cite[Chap.~II, Section~1, p.~442]{Serre}. For a related comparison of normalized chains see Kaufmann and Medina-Mardones \cite[Corollary~17]{KMM}. Here we use all singular simplices and Serre's last-coordinate convention for cubical degeneracies. Lean proves naturality and compatibility with the coboundary and cup product, and deduces associativity on cohomology from the Alexander--Whitney formula.
 
 \item \emph{Nonnegativity of the Euler characteristic} (\texttt{Singular.EulerLaw}).
 A simply connected rationally elliptic CW complex $X$ satisfies $\chi(X)\ge0$.
-See F\'elix, Oprea and Tanr\'e \cite[Theorem~2.75(2), p.~85]{FOT}.
+See F\'elix, Oprea and Tanr\'e \cite[Definition~2.73 and Theorem~2.75(2), pp.~84--85]{FOT}.
 
-\item \emph{Structure in positive Euler characteristic} (\texttt{Singular.StructureLaw}).
-If $X$ is as in item~5 and $\chi(X)>0$, then $H^*(X;\Q)$ has a graded presentation with $m$ generators of positive even degrees and $m$ homogeneous relations of positive degrees. This is the part of Theorem~\ref{structure}, \textup{(i)} $\Rightarrow$ \textup{(iii)}, used here. For the cohomological statement see Amann and Kennard \cite[Remark~4.5, p.~2286]{AK}, Amann \cite[Section~1, immediately before (1.1)]{Amann} and Kennard and Wu \cite[Definition~2.1 and Example~2.3]{KW}. The underlying algebraic result is F\'elix, Halperin and Thomas \cite[Proposition~32.10, p.~444]{FHT}. Lean derives regularity from the presentation and finite dimensionality.
+\item \emph{Structure in positive Euler characteristic} (\texttt{Singular.Presentation}).
+If $X$ is as in item~4 and $\chi(X)>0$, then $H^*(X;\Q)$ has a graded algebra presentation with $m$ generators of positive even degrees and $m$ homogeneous relations of positive degrees. This is the part of Theorem~\ref{structure}, \textup{(i)} $\Rightarrow$ \textup{(iii)}, used here. See Amann and Kennard \cite[Remark~4.5]{AK}, Amann \cite[Section~1, immediately before (1.1)]{Amann} and Kennard and Wu \cite[Definition~2.1 and Example~2.3]{KW} for the space-level statement, and F\'elix, Halperin and Thomas \cite[Proposition~32.10, p.~444]{FHT} for the underlying algebraic result. Lean proves that the product is independent of the cocycle representatives and derives regularity from the presentation and finite dimensionality.
 
-\item \emph{The multiplicative second page} (\texttt{Vertex.Serre h}, where $h$ is item~1).
-For a Serre fibration with simply connected base $B$ and fibre $X$ and finite-dimensional total fibre cohomology, the second page is isomorphic as a bigraded algebra to
+\item \emph{Fixed vertices} (\texttt{Based.Homology}).
+For a path-connected space with a chosen point, inclusion of the subcomplex of singular cubical chains generated by cubes with all vertices at that point induces an isomorphism on homology. See Serre \cite[Chap.~II, Section~3, p.~444, opening paragraphs]{Serre}, an unnumbered assertion. Lean proves the corresponding cohomology isomorphism and its compatibility with cup products.
+
+\item \emph{The multiplicative second page} (\texttt{Based.prop8}).
+For a fibration satisfying Serre's condition~(R) with path-connected base $B$ and fibre $X$, suppose that the local coefficient systems are trivial and that each $H^b(X;\Q)$ is finite dimensional. In the fixed-vertex convention of Serre \cite[Chap.~II, Sections~3--4, pp.~444--446]{Serre}, there is a bigraded algebra isomorphism
 \[
- E_2^{a,b}\cong H^a(B;\Q)\otimes_{\Q}H^b(X;\Q),
+ H^a(B;\Q)\otimes_{\Q}H^b(X;\Q)\cong E_2^{a,b},
 \]
-with sign $(-1)^{ba'}$ in multiplication by a class of bidegree $(a',b')$. Serre uses cubes whose vertices all lie at a fixed point of the fibre \cite[Chap.~II, Sections~3--4, pp.~444--446]{Serre}. In Chapter~II, Section~8, Proposition~6 identifies the second page with cohomology of the base with local coefficients \cite[p.~454]{Serre}. Formula~(5), Lemma~6 and Theorem~3 give the product and its sign \cite[pp.~454--456]{Serre}. Since $B$ is simply connected, the local system is constant. The tensor product description follows from \cite[Chap.~II, Section~10(b), Proposition~8, pp.~458--459]{Serre} using finiteness on the fibre side alone.
+with sign $(-1)^{ba'}$ in multiplication by a class of bidegree $(a',b')$. See Serre \cite[Chap.~II, Section~8, Proposition~6, formula~(5), Lemma~6 and Theorem~3, pp.~454--456]{Serre} for the product with local coefficients and \cite[Chap.~II, Section~10(b), Proposition~8, pp.~458--459]{Serre} for the tensor product description. Lean verifies condition~(R), proves triviality of the local systems from simple connectivity of $B$ and transfers the bigrading and product to the ordinary cohomology of the base and fibre.
 \end{enumerate}
 
 \bigskip\noindent
