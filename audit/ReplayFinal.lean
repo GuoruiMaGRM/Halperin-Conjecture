@@ -44,7 +44,7 @@ def main (args : List String) : IO Unit := do
     if !ci.isUnsafe && !ci.isPartial then
       unless (checked.toKernelEnv.find? name).isSome do throw <| IO.userError s!"absent {name}"
   IO.println s!"Previously present entries with identical types: {duplicates}"
-  for n in [`R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperin1951, `Standard.halperinLiterature, `Standard.halperin26,
+  for n in [`Standard.collapseFromSources, `Standard.halperinSources, `R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperin1951, `Standard.halperinLiterature, `Standard.halperin26,
             `Standard.Filtration.stable, `Standard.deltaNormalized, `Standard.cupNormalized, `Standard.finalCollapse, `Standard.finalHalperin, `Standard.finalDifferentials, `Standard.finalSurjective, `Standard.leibniz, `Standard.Filtration.pageRule, `Standard.Filtration.backMul,
             `R6.Statements.mainA, `R6.Statements.mainB, `R6.HalperinConditional.halperin,
             `R6.HalperinConditional.restriction, `R6.CochainMeier.fibreRestriction,
@@ -91,6 +91,33 @@ def main (args : List String) : IO Unit := do
       unless st.visited.contains `Standard.sideDegenerate do
         throw <| IO.userError s!"missing final-coordinate calculation for {n}"
       IO.println "  reaches Standard.sideDegenerate"
+    if n == `Standard.collapseFromSources then
+      unless !st.visited.contains `Standard.Ordinary.CochainAssociative do
+        throw <| IO.userError "unexpected use of cochain associativity"
+      for dep in [`Standard.halperinSources,
+          `Standard.halperin1951,
+          `Standard.Based.toSerre,
+          `Standard.Based.trivialize,
+          `Standard.Based.convert,
+          `Standard.Based.degree,
+          `Standard.Based.plain_pure,
+          `Standard.Based.mulLift,
+          `Standard.Based.bijective,
+          `Standard.Based.liftCycle,
+          `Standard.Based.factor,
+          `Standard.Singular.classAssoc, `Standard.Singular.AW.associative,
+          `Standard.Singular.Theta.chain,
+          `Standard.Singular.Theta.multiplicative,
+          `Standard.Singular.Theta.inducedMap,
+          `Standard.Singular.Theta.cartan,
+          `Standard.Singular.structureFromPresentation,
+          `Standard.Singular.formula,
+          `Standard.Singular.AW.rule,
+          `Standard.Singular.AW.invariant,
+          `Standard.Singular.AW.killL,
+          `Standard.Singular.AW.killR] do
+        unless st.visited.contains dep do throw <| IO.userError s!"missing {dep}"
+        IO.println s!"  reaches {dep}"
     if n == `Standard.halperin1951 then
       for dep in [`Standard.halperinLiterature, `Standard.Serre1951, `Standard.SerreLifting.conditionR,
           `Standard.SerreLifting.onto, `Standard.SerreLifting.finiteComplex, `Standard.SerreLifting.extend,
@@ -166,7 +193,7 @@ def main (args : List String) : IO Unit := do
                   `Standard.Positive, `Standard.SerreTheorem, `Standard.SerreWithEdge] do
         if st.visited.contains dep then throw <| IO.userError s!"conditional test depends on {dep}"
   let names := (← IO.FS.lines "audit/results/Names.txt").map String.toName
-  unless names.size == 862 do throw <| IO.userError "unexpected theorem count"
+  unless names.size == 946 do throw <| IO.userError "unexpected theorem count"
   let mut accum : Lean.CollectAxioms.State := {}
   for n in names do
     unless (checked.toKernelEnv.find? n).any (fun ci => ci.isTheorem) do

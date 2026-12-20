@@ -8,9 +8,9 @@ temp=root/'audit/generated'
 temp.mkdir(exist_ok=True)
 base=Path('audit/modules.txt').read_text().split()
 extra=['Endpoints','FixedTail','ReverseAudit']
-new=['Standard.'+s for s in 'Cubes TestPoint Cup Filtration Differential Lifting CupFilter Structure Serre Consequences Nonvacuity Pullback Shuffle CubicalRule PageCup Advance Coordinates TensorPage SecondOnly EdgeSecond WeakPull Final Ordinary CohRing Signed WeakGroups ClassicalInputs VertexQuotient VertexSerre Simplex SingularRing SerreLifting Transport'.split()]
+new=['Standard.'+s for s in 'Cubes TestPoint Cup Filtration Differential Lifting CupFilter Structure Serre Consequences Nonvacuity Pullback Shuffle CubicalRule PageCup Advance Coordinates TensorPage SecondOnly EdgeSecond WeakPull Final Ordinary CohRing Signed WeakGroups ClassicalInputs VertexQuotient VertexSerre Simplex SingularRing SerreLifting Transport VertexChains LocalTrivial VertexRing SerreBridge Theta ThetaBoundary ThetaCoords ThetaCup AWFaces AWRule AWProduct SimplexSquared SingularAlgebra Presentation Associativity Literature'.split()]
 mods=base+extra+new
-assert len(set(mods))==192
+assert len(set(mods))==208
 ev=dict(os.environ,LEAN_PATH=os.pathsep.join([str(temp),str(root),str(root/'Audit22/build'),os.environ['LEAN_PATH']]))
 def cmd(args,log):
  with log.open('w') as out:sp.run(['lean','-j2']+args,env=ev,stdout=out,stderr=sp.STDOUT,check=True)
@@ -34,11 +34,11 @@ for m in mods:
    dest=temp/(m.replace('.','/')+'.olean')
    dest.parent.mkdir(exist_ok=True)
    cmd(['-o',str(dest),str(path)],logs/(m+'.log'))
-assert len(set(names))==len(names)==862
+assert len(set(names))==len(names)==946
 (logs/'Names.txt').write_text('\n'.join(names)+'\n')
 q=temp/'Audit26.lean'
 q.write_text(''.join('import '+m+'\n' for m in mods)+''.join('#print axioms '+n+'\n' for n in names)+
- ''.join('#print Standard.'+n+'\n' for n in ['halperinLiterature','halperin1951','Serre1951','SerreLifting.ConditionR','SerreLifting.FinitePolyhedron','SerreLifting.Space','SerreLifting.HLP','Singular.Hatcher','Singular.CartanSerre','Singular.Comparison','Singular.EulerLaw','Singular.StructureLaw','Singular.finiteEll','Singular.aw','halperin26','Ordinary.Associative','WeakCohomology','PositiveQuotient','Vertex.Serre','Vertex.Second','Signed.component','Second.Comparison','Second.block','SerreE2','SerreE2Restriction','BasedComparison','finalHalperin','Conjecture','elliptic','ratPi','euler','CWApprox','WeakInvariant','Positive','Nonnegative','SerreTheorem','SerreWithEdge','Filtration.Collapse','halperin','restriction'])+
+ ''.join('#print Standard.'+n+'\n' for n in ['halperinSources','collapseFromSources','Singular.Theta.Isomorphism','Singular.Theta.inducedMap','Singular.Theta.theta','Singular.Presentation','Based.Homology','Based.prop8','Based.TensorDescription','Based.tensorCup','Based.ConstantSystems','halperinLiterature','halperin1951','Serre1951','SerreLifting.ConditionR','SerreLifting.FinitePolyhedron','SerreLifting.Space','SerreLifting.HLP','Singular.Hatcher','Singular.CartanSerre','Singular.Comparison','Singular.EulerLaw','Singular.StructureLaw','Singular.finiteEll','Singular.aw','halperin26','Ordinary.Associative','WeakCohomology','PositiveQuotient','Vertex.Serre','Vertex.Second','Signed.component','Second.Comparison','Second.block','SerreE2','SerreE2Restriction','BasedComparison','finalHalperin','Conjecture','elliptic','ratPi','euler','CWApprox','WeakInvariant','Positive','Nonnegative','SerreTheorem','SerreWithEdge','Filtration.Collapse','halperin','restriction'])+
  ''.join('#check Standard.'+n+'\n' for n in ['finalCollapse','finalDifferentials','finalSurjective','leibniz','Filtration.pageRule','Filtration.backMul','Filtration.Rows.collapse','closedLift','Filtration.liftCriterion','Filtration.canonical','Filtration.pageSquared','cupFiltered','correct','allDifferentials','genuineInstance','directCollapse','nonzeroPage','rejectEmptyPage','rejectOld','higherSupport','fibreSurjective']))
 from concurrent.futures import ThreadPoolExecutor
 lines=q.read_text().splitlines(keepends=True)

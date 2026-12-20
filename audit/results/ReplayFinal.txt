@@ -1,4 +1,4 @@
-Modules 192, external imports 55, declarations 17423, unsafe/partial entries 13799
+Modules 208, external imports 57, declarations 18138, unsafe/partial entries 14147
 External environment contains no project module
 REPLAY Division: 14
 REPLAY Bounds: 5
@@ -185,7 +185,7 @@ REPLAY Standard.EdgeSecond: 20
 REPLAY Standard.WeakPull: 20
 REPLAY Standard.Final: 5
 REPLAY Standard.Ordinary: 228
-REPLAY Standard.CohRing: 124
+REPLAY Standard.CohRing: 126
 REPLAY Standard.Signed: 44
 REPLAY Standard.WeakGroups: 20
 REPLAY Standard.ClassicalInputs: 116
@@ -195,7 +195,49 @@ REPLAY Standard.Simplex: 173
 REPLAY Standard.SingularRing: 127
 REPLAY Standard.SerreLifting: 52
 REPLAY Standard.Transport: 8
-Previously present entries with identical types: 3
+REPLAY Standard.VertexChains: 181
+REPLAY Standard.LocalTrivial: 7
+REPLAY Standard.VertexRing: 84
+REPLAY Standard.SerreBridge: 66
+REPLAY Standard.Theta: 139
+REPLAY Standard.ThetaBoundary: 27
+REPLAY Standard.ThetaCoords: 58
+REPLAY Standard.ThetaCup: 5
+REPLAY Standard.AWFaces: 47
+REPLAY Standard.AWRule: 30
+REPLAY Standard.AWProduct: 13
+Repeated name Standard.Singular.d.eq_1, theorem=true
+REPLAY Standard.SimplexSquared: 13
+REPLAY Standard.SingularAlgebra: 20
+REPLAY Standard.Presentation: 10
+REPLAY Standard.Associativity: 11
+REPLAY Standard.Literature: 2
+Previously present entries with identical types: 4
+Standard.collapseFromSources: #[Quot.sound, propext, Classical.choice]
+  reaches Standard.halperinSources
+  reaches Standard.halperin1951
+  reaches Standard.Based.toSerre
+  reaches Standard.Based.trivialize
+  reaches Standard.Based.convert
+  reaches Standard.Based.degree
+  reaches Standard.Based.plain_pure
+  reaches Standard.Based.mulLift
+  reaches Standard.Based.bijective
+  reaches Standard.Based.liftCycle
+  reaches Standard.Based.factor
+  reaches Standard.Singular.classAssoc
+  reaches Standard.Singular.AW.associative
+  reaches Standard.Singular.Theta.chain
+  reaches Standard.Singular.Theta.multiplicative
+  reaches Standard.Singular.Theta.inducedMap
+  reaches Standard.Singular.Theta.cartan
+  reaches Standard.Singular.structureFromPresentation
+  reaches Standard.Singular.formula
+  reaches Standard.Singular.AW.rule
+  reaches Standard.Singular.AW.invariant
+  reaches Standard.Singular.AW.killL
+  reaches Standard.Singular.AW.killR
+Standard.halperinSources: #[Quot.sound, propext, Classical.choice]
 R6.C7.propositionC7Sharp: #[propext, Quot.sound, Classical.choice]
   PASS explicit power and conductor paths
 R6.C7.simultaneousSharp: #[propext, Quot.sound, Classical.choice]
@@ -478,5 +520,5 @@ Standard.cupFiltered: #[propext, Quot.sound, Classical.choice]
   reaches Standard.sideDegenerate
 Standard.Filtration.pageSquared: #[propext, Quot.sound, Classical.choice]
 Standard.Filtration.liftCriterion: #[propext, Quot.sound, Classical.choice]
-PASS union of dependencies for 862 named theorems: #[propext, Classical.choice, Quot.sound]
+PASS union of dependencies for 946 named theorems: #[propext, Classical.choice, Quot.sound]
 PASS kernel replay and dependency checks

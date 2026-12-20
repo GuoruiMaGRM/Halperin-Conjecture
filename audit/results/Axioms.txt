@@ -820,6 +820,7 @@
 'Standard.Ordinary.lUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Ordinary.rUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Ordinary.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Ordinary.ofCochain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Ordinary.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Ordinary.left' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Ordinary.right' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -860,6 +861,245 @@
 'Standard.Singular.quotientTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.halperinLiterature' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.halperin1951' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.exact_on_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.liftCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.trivialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.cup_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.delta_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.boundary_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.onPut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.sameClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.onLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.mulLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.plain_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.toSerre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.coneContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.insertHead' depends on axioms: [propext, Quot.sound]
+'Standard.Singular.Theta.insertTail' depends on axioms: [propext, Quot.sound]
+'Standard.Singular.Theta.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.ins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.coneFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.lowerOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.rankL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.rankR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.leftPick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.rightPick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.embedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.embedOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.Theta.multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.asFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.part_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.aw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.skipVal' depends on axioms: [propext]
+'Standard.Singular.AW.partFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.facePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.splitSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.frontLo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.backLo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.frontHi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.backHi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.frontEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.backStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.killL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.killR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.dSquared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.boundaryClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.chooseCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.structureFromPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.AW.associative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.onPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.classAssoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.halperinSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.collapseFromSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Standard.halperinSources : Standard.CWApprox →
+  Standard.Singular.Hatcher →
+    ∀ (iso : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain),
+      Standard.Singular.EulerLaw →
+        Standard.Singular.Presentation ⋯ iso →
+          ∀ (s : Standard.Based.Homology), Standard.Based.prop8 s → Standard.Conjecture :=
+fun cw wi iso nn pos s ss =>
+  Standard.halperin1951 (Standard.Singular.classAssoc iso) cw wi
+    (Nonempty.intro
+      (Standard.Singular.Theta.cartan Standard.Singular.Theta.chain Standard.Singular.Theta.multiplicative iso))
+    nn (Standard.Singular.structureFromPresentation (Standard.Singular.classAssoc iso) iso pos)
+    (Standard.Based.toSerre (Standard.Singular.classAssoc iso) s ss)
+theorem Standard.collapseFromSources : Standard.CWApprox →
+  Standard.Singular.Hatcher →
+    ∀ (iso : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain),
+      Standard.Singular.EulerLaw →
+        Standard.Singular.Presentation ⋯ iso →
+          ∀ (s : Standard.Based.Homology),
+            Standard.Based.prop8 s →
+              ∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
+                Standard.kSpace f.total →
+                  Standard.kSpace f.base →
+                    Standard.kSpace (R6.SerreSpaces.fibre f) →
+                      SimplyConnectedSpace ↑f.total →
+                        SimplyConnectedSpace ↑f.base →
+                          SimplyConnectedSpace ↑(R6.SerreSpaces.fibre f) →
+                            Standard.finiteFamily (Standard.Singular.S (R6.SerreSpaces.fibre f)) →
+                              (∀ (y : ↑(R6.SerreSpaces.fibre f)),
+                                  Standard.finiteFamily (Standard.ratPi (R6.SerreSpaces.fibre f) y)) →
+                                Standard.Singular.chi (R6.SerreSpaces.fibre f) ≠ 0 →
+                                  ∀ (r a b : ℕ) (hr : 2 ≤ r), Standard.Filtration.d ⋯ r a (a + b) hr = 0 :=
+fun cw wi iso nn pos s ss f x ke kb kf se sb sf hc hp ne =>
+  let c := Standard.Singular.Theta.cartan Standard.Singular.Theta.chain Standard.Singular.Theta.multiplicative iso;
+  let_fun hf := Standard.transferFinite (fun i => (c.e (R6.SerreSpaces.fibre f) i).symm) hc;
+  let_fun nz :=
+    Eq.mpr (id (congrArg (fun _a => _a ≠ 0) (Standard.Singular.chiTransfer c.toComparison (R6.SerreSpaces.fibre f))))
+      ne;
+  let_fun result := Standard.halperinSources cw wi iso nn pos s ss f x ke kb kf se sb ⟨sf, ⟨hf, hp⟩⟩ nz;
+  fun r a b hr => (Standard.Filtration.criterion (Standard.Filtration.canonical f.p ↑x)).mp result r a (a + b) hr
+def Standard.Singular.Theta.Isomorphism : Standard.Singular.Theta.Chain → Prop :=
+fun c => ∀ (X : TopCat) (n : ℕ), Function.Bijective ⇑(Standard.Singular.Theta.inducedMap c X n)
+def Standard.Singular.Theta.inducedMap : Standard.Singular.Theta.Chain →
+  (X : TopCat) → (n : ℕ) → Standard.H X n →ₗ[ℚ] Standard.Singular.S X n :=
+fun c X n => (Standard.rel X n).mapQ (Standard.Singular.R X n) (Standard.Singular.Theta.cyclesMap c X n) ⋯
+def Standard.Singular.Theta.theta : (n : ℕ) → C(Standard.Box n, Standard.Singular.simplex n) :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → C(Standard.Box x, Standard.Singular.simplex x)) x with
+      | 0 => fun x => ContinuousMap.const (Standard.Box 0) ⟨fun x => 1, Standard.Singular.Theta.theta._proof_4⟩
+      | n.succ => fun x =>
+        { toFun := fun t => Standard.Singular.Theta.cone (t 0) (x.1 (Standard.Singular.Theta.tail t)),
+          continuous_toFun := ⋯ })
+      f
+def Standard.Singular.Presentation : Standard.Ordinary.Associative →
+  Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain → Prop :=
+fun h iso =>
+  ∀ (X : TopCat),
+    Standard.cellular X →
+      Standard.Singular.finiteEll X →
+        0 < Standard.Singular.chi X →
+          ∃ k w d f,
+            (∀ (i : Fin k), 0 < w i) ∧
+              (∀ (i : Fin k), Even (w i)) ∧
+                (∀ (i : Fin k), 0 < d i) ∧
+                  (∀ (i : Fin k), MvPolynomial.IsWeightedHomogeneous w (f i) (d i)) ∧
+                    ∃ e,
+                      ∀ (n : ℕ),
+                        Submodule.map e.toLinearMap (R6.HilbertPiece.piece w (Ideal.span (Set.range f)) ↑n) =
+                          LinearMap.range (Standard.Singular.incS X n)
+def Standard.Based.Homology : Prop :=
+∀ (X : TopCat) (x : ↑X),
+  PathConnectedSpace ↑X →
+    ∀ (n : ℕ),
+      (∀ c ∈ Standard.Based.allC X n,
+          c ∈ Standard.Based.closedChain X n →
+            ∃ b ∈ Standard.Based.atC x n,
+              b ∈ Standard.Based.closedChain X n ∧
+                c - b ∈ Submodule.map (Standard.Based.bd X n) (Standard.Based.allC X (n + 1))) ∧
+        ∀ b ∈ Standard.Based.atC x n,
+          b ∈ Submodule.map (Standard.Based.bd X n) (Standard.Based.allC X (n + 1)) →
+            b ∈ Submodule.map (Standard.Based.bd X n) (Standard.Based.atC x (n + 1))
+def Standard.Based.prop8 : Standard.Based.Homology → Prop :=
+fun s =>
+  ∀ (g : R6.SerreSpaces.Fibration) (y : ↑(R6.SerreSpaces.fibre g)) (p : PathConnectedSpace ↑(R6.SerreSpaces.fibre g)),
+    Standard.SerreLifting.ConditionR g.p →
+      Standard.Based.ConstantSystems g.base →
+        (∀ (j : ℕ), Module.Finite ℚ (Standard.Based.HV y j)) → Nonempty (Standard.Based.TensorDescription s g y p)
+structure Standard.Based.TensorDescription (s : Standard.Based.Homology) (f : R6.SerreSpaces.Fibration)
+  (x : ↑(R6.SerreSpaces.fibre f)) (c : PathConnectedSpace ↑(R6.SerreSpaces.fibre f)) : Type
+number of parameters: 4
+fields:
+  Standard.Based.TensorDescription.iso : TensorProduct ℚ (Standard.Based.Gr (Standard.Based.basePoint f))
+        (Standard.Based.Gr (Standard.Based.fibrePoint f x c)) ≃ₗ[ℚ]
+      Standard.Vertex.sumV f.p (↑x) 2
+  Standard.Based.TensorDescription.bigraded : ∀ (i n : ℕ),
+      Submodule.map (↑self.iso) (Standard.Based.bi (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c) i n) =
+        LinearMap.range (Standard.Vertex.put f.p (↑x) 2 i n)
+  Standard.Based.TensorDescription.cup : ∀
+      (M :
+        Standard.Based.TT (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c) →ₗ[ℚ]
+          Standard.Based.TT (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c) →ₗ[ℚ]
+            Standard.Based.TT (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c)),
+      Standard.Based.tensorCup s (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c) M →
+        ∀ (i j m n : ℕ) (a : Standard.Vertex.page f.p (↑x) 2 i m) (b : Standard.Vertex.page f.p (↑x) 2 j n),
+          self.iso
+              ((-1) ^ ((m - i) * j) •
+                (M (self.iso.symm ((Standard.Vertex.put f.p (↑x) 2 i m) a)))
+                  (self.iso.symm ((Standard.Vertex.put f.p (↑x) 2 j n) b))) =
+            (Standard.Vertex.put f.p (↑x) 2 (i + j) (m + n)) (Standard.Vertex.product f.p (↑x) 2 i j m n a b)
+constructor:
+  Standard.Based.TensorDescription.mk {s : Standard.Based.Homology} {f : R6.SerreSpaces.Fibration}
+    {x : ↑(R6.SerreSpaces.fibre f)} {c : PathConnectedSpace ↑(R6.SerreSpaces.fibre f)}
+    (iso :
+      TensorProduct ℚ (Standard.Based.Gr (Standard.Based.basePoint f))
+          (Standard.Based.Gr (Standard.Based.fibrePoint f x c)) ≃ₗ[ℚ]
+        Standard.Vertex.sumV f.p (↑x) 2)
+    (bigraded :
+      ∀ (i n : ℕ),
+        Submodule.map (↑iso) (Standard.Based.bi (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c) i n) =
+          LinearMap.range (Standard.Vertex.put f.p (↑x) 2 i n))
+    (cup :
+      ∀
+        (M :
+          Standard.Based.TT (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c) →ₗ[ℚ]
+            Standard.Based.TT (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c) →ₗ[ℚ]
+              Standard.Based.TT (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c)),
+        Standard.Based.tensorCup s (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c) M →
+          ∀ (i j m n : ℕ) (a : Standard.Vertex.page f.p (↑x) 2 i m) (b : Standard.Vertex.page f.p (↑x) 2 j n),
+            iso
+                ((-1) ^ ((m - i) * j) •
+                  (M (iso.symm ((Standard.Vertex.put f.p (↑x) 2 i m) a)))
+                    (iso.symm ((Standard.Vertex.put f.p (↑x) 2 j n) b))) =
+              (Standard.Vertex.put f.p (↑x) 2 (i + j) (m + n)) (Standard.Vertex.product f.p (↑x) 2 i j m n a b)) :
+    Standard.Based.TensorDescription s f x c
+def Standard.Based.tensorCup : {X Y : TopCat} →
+  Standard.Based.Homology →
+    (p : Standard.Based.Point X) →
+      (q : Standard.Based.Point Y) →
+        (Standard.Based.TT p q →ₗ[ℚ] Standard.Based.TT p q →ₗ[ℚ] Standard.Based.TT p q) → Prop :=
+fun {X Y} s p q M =>
+  ∀ {i j m n : ℕ} (a : ↥(Standard.Based.ZV p.x i)) (b : ↥(Standard.Based.ZV q.x j)) (u : ↥(Standard.Based.ZV p.x m))
+    (v : ↥(Standard.Based.ZV q.x n)),
+    (M (Standard.Based.elem p a ⊗ₜ[ℚ] Standard.Based.elem q b))
+        (Standard.Based.elem p u ⊗ₜ[ℚ] Standard.Based.elem q v) =
+      Standard.Based.elem p (Standard.Based.pairV s p a u) ⊗ₜ[ℚ] Standard.Based.elem q (Standard.Based.pairV s q b v)
+def Standard.Based.ConstantSystems : TopCat → Prop :=
+fun B =>
+  ∀ (M : FundamentalGroupoid ↑B → Type) (T : {a b : FundamentalGroupoid ↑B} → (a ⟶ b) → M a ≃ M b),
+    (∀ (a : FundamentalGroupoid ↑B), T (CategoryTheory.CategoryStruct.id a) = Equiv.refl (M a)) →
+      (∀ (a b c : FundamentalGroupoid ↑B) (p : a ⟶ b) (q : b ⟶ c),
+          T (CategoryTheory.CategoryStruct.comp p q) = (T p).trans (T q)) →
+        ∀ (o : FundamentalGroupoid ↑B),
+          ∃ e,
+            e o = Equiv.refl (M o) ∧
+              (∀ (a b : FundamentalGroupoid ↑B) (p : a ⟶ b), (T p).trans (e b) = e a) ∧
+                ∀ (a : FundamentalGroupoid ↑B), ∃ p, e a = T p
 theorem Standard.halperinLiterature : ∀ (h : Standard.Ordinary.Associative),
   Standard.CWApprox →
     Standard.Singular.Hatcher →
@@ -972,9 +1212,9 @@ theorem Standard.halperin26 : ∀ (h : Standard.Ordinary.Associative),
       Standard.Nonnegative → Standard.PositiveQuotient h → Standard.Vertex.Serre h → Standard.Conjecture :=
 fun h cw wi nn pos ss => Standard.concreteHalperin h cw wi nn pos (Standard.Vertex.transport h ss)
 def Standard.Ordinary.Associative : Prop :=
-∀ (X : TopCat) (m n k : ℕ) (a : ↥(Standard.normalized X m)) (b : ↥(Standard.normalized X n))
-  (c : ↥(Standard.normalized X k)),
-  Standard.prodAt (Standard.cup ↑a ↑b) (↑c) (m + n + k) = Standard.prodAt (↑a) (Standard.cup ↑b ↑c) (m + n + k)
+∀ (X : TopCat) (m n k : ℕ) (a : ↥(Standard.cycles X m)) (b : ↥(Standard.cycles X n)) (c : ↥(Standard.cycles X k)),
+  Standard.Ordinary.atom (Standard.Ordinary.pair (Standard.Ordinary.pair a b) c) =
+    Standard.Ordinary.atom (Standard.Ordinary.pair a (Standard.Ordinary.pair b c))
 def Standard.WeakCohomology : Prop :=
 ∀ (X Y : TopCat) (c : C(↑Y, ↑X)),
   Standard.kSpace X →

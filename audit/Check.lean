@@ -1,5 +1,5 @@
 import C7
-import Standard.Transport
+import Standard.Literature
 import Statements
 import BranchTheorem
 
@@ -195,3 +195,35 @@ theorem collapseFromSingular (h : Ordinary.Associative) (cw : CWApprox)
 #print Standard.Serre1951
 #print Standard.SerreLifting.ConditionR
 #print axioms Standard.halperin1951
+
+-- A second consumer with the seven explicit source arguments.
+open Standard.Singular.Theta in
+example (cw : CWApprox)
+    (wi : Singular.Hatcher) (iso : Isomorphism chain) (nn : Singular.EulerLaw)
+    (pos : Singular.Presentation (Singular.classAssoc iso) iso) (s : Based.Homology) (ss : Based.prop8 s)
+    (f : Fibration) (x : fibre f)
+    (ke : kSpace f.total) (kb : kSpace f.base) (kf : kSpace (fibre f))
+    (se : SimplyConnectedSpace f.total) (sb : SimplyConnectedSpace f.base)
+    (sf : SimplyConnectedSpace (fibre f))
+    (hc : finiteFamily (Singular.S (fibre f)))
+    (hp : ∀ y : fibre f, finiteFamily (ratPi (fibre f) y))
+    (ne : Singular.chi (fibre f) ≠ 0) :
+    ∀ r a b (hr : 2 ≤ r), d (canonical f.p x.val) r a (a+b) hr = 0 :=
+  collapseFromSources cw wi iso nn pos s ss f x ke kb kf se sb sf hc hp ne
+
+#check halperinSources
+#check collapseFromSources
+#print axioms halperinSources
+#print axioms collapseFromSources
+#print Singular.Theta.Isomorphism
+#print Singular.Presentation
+#print Based.Homology
+#print Based.prop8
+#print Based.TensorDescription
+#print Based.tensorCup
+#check Based.plain_pure
+#check Based.independent
+#check Singular.boundaryClosed
+#check Singular.formula
+#check Singular.classAssoc
+#check Singular.AW.associative

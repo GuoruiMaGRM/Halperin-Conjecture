@@ -254,3 +254,112 @@ fun {E B} p =>
   Function.Surjective ⇑p ∧
     ∀ (D : Type) [inst : TopologicalSpace D], SerreLifting.FinitePolyhedron D → SerreLifting.HLP p D
 'Standard.halperin1951' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard.halperinSources (cw : CWApprox) (wi : Singular.Hatcher) (iso : Singular.Theta.Isomorphism Singular.Theta.chain)
+  (nn : Singular.EulerLaw) (pos : Singular.Presentation ⋯ iso) (s : Based.Homology) (ss : Based.prop8 s) : Conjecture
+Standard.collapseFromSources (cw : CWApprox) (wi : Singular.Hatcher)
+  (iso : Singular.Theta.Isomorphism Singular.Theta.chain) (nn : Singular.EulerLaw) (pos : Singular.Presentation ⋯ iso)
+  (s : Based.Homology) (ss : Based.prop8 s) (f : Fibration) (x : ↑(fibre f)) (ke : kSpace f.total) (kb : kSpace f.base)
+  (kf : kSpace (fibre f)) (se : SimplyConnectedSpace ↑f.total) (sb : SimplyConnectedSpace ↑f.base)
+  (sf : SimplyConnectedSpace ↑(fibre f)) (hc : finiteFamily (Singular.S (fibre f)))
+  (hp : ∀ (y : ↑(fibre f)), finiteFamily (ratPi (fibre f) y)) (ne : Singular.chi (fibre f) ≠ 0) (r a b : ℕ)
+  (hr : 2 ≤ r) : d ⋯ r a (a + b) hr = 0
+'Standard.halperinSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.collapseFromSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Standard.Singular.Theta.Isomorphism : Singular.Theta.Chain → Prop :=
+fun c => ∀ (X : TopCat) (n : ℕ), Function.Bijective ⇑(Singular.Theta.inducedMap c X n)
+def Standard.Singular.Presentation : Ordinary.Associative → Singular.Theta.Isomorphism Singular.Theta.chain → Prop :=
+fun h iso =>
+  ∀ (X : TopCat),
+    cellular X →
+      Singular.finiteEll X →
+        0 < Singular.chi X →
+          ∃ k w d f,
+            (∀ (i : Fin k), 0 < w i) ∧
+              (∀ (i : Fin k), Even (w i)) ∧
+                (∀ (i : Fin k), 0 < d i) ∧
+                  (∀ (i : Fin k), MvPolynomial.IsWeightedHomogeneous w (f i) (d i)) ∧
+                    ∃ e,
+                      ∀ (n : ℕ),
+                        Submodule.map e.toLinearMap (R6.HilbertPiece.piece w (Ideal.span (Set.range f)) ↑n) =
+                          LinearMap.range (Singular.incS X n)
+def Standard.Based.Homology : Prop :=
+∀ (X : TopCat) (x : ↑X),
+  PathConnectedSpace ↑X →
+    ∀ (n : ℕ),
+      (∀ c ∈ Based.allC X n,
+          c ∈ Based.closedChain X n →
+            ∃ b ∈ Based.atC x n,
+              b ∈ Based.closedChain X n ∧ c - b ∈ Submodule.map (Based.bd X n) (Based.allC X (n + 1))) ∧
+        ∀ b ∈ Based.atC x n,
+          b ∈ Submodule.map (Based.bd X n) (Based.allC X (n + 1)) →
+            b ∈ Submodule.map (Based.bd X n) (Based.atC x (n + 1))
+def Standard.Based.prop8 : Based.Homology → Prop :=
+fun s =>
+  ∀ (g : Fibration) (y : ↑(fibre g)) (p : PathConnectedSpace ↑(fibre g)),
+    SerreLifting.ConditionR g.p →
+      Based.ConstantSystems g.base →
+        (∀ (j : ℕ), Module.Finite ℚ (Based.HV y j)) → Nonempty (Based.TensorDescription s g y p)
+structure Standard.Based.TensorDescription (s : Based.Homology) (f : Fibration) (x : ↑(fibre f))
+  (c : PathConnectedSpace ↑(fibre f)) : Type
+number of parameters: 4
+fields:
+  Standard.Based.TensorDescription.iso : TensorProduct ℚ (Based.Gr (Based.basePoint f))
+        (Based.Gr (Based.fibrePoint f x c)) ≃ₗ[ℚ]
+      Vertex.sumV f.p (↑x) 2
+  Standard.Based.TensorDescription.bigraded : ∀ (i n : ℕ),
+      Submodule.map (↑self.iso) (Based.bi (Based.basePoint f) (Based.fibrePoint f x c) i n) =
+        LinearMap.range (Vertex.put f.p (↑x) 2 i n)
+  Standard.Based.TensorDescription.cup : ∀
+      (M :
+        Based.TT (Based.basePoint f) (Based.fibrePoint f x c) →ₗ[ℚ]
+          Based.TT (Based.basePoint f) (Based.fibrePoint f x c) →ₗ[ℚ]
+            Based.TT (Based.basePoint f) (Based.fibrePoint f x c)),
+      Based.tensorCup s (Based.basePoint f) (Based.fibrePoint f x c) M →
+        ∀ (i j m n : ℕ) (a : Vertex.page f.p (↑x) 2 i m) (b : Vertex.page f.p (↑x) 2 j n),
+          self.iso
+              ((-1) ^ ((m - i) * j) •
+                (M (self.iso.symm ((Vertex.put f.p (↑x) 2 i m) a))) (self.iso.symm ((Vertex.put f.p (↑x) 2 j n) b))) =
+            (Vertex.put f.p (↑x) 2 (i + j) (m + n)) (Vertex.product f.p (↑x) 2 i j m n a b)
+constructor:
+  Standard.Based.TensorDescription.mk {s : Based.Homology} {f : Fibration} {x : ↑(fibre f)}
+    {c : PathConnectedSpace ↑(fibre f)}
+    (iso :
+      TensorProduct ℚ (Based.Gr (Based.basePoint f)) (Based.Gr (Based.fibrePoint f x c)) ≃ₗ[ℚ] Vertex.sumV f.p (↑x) 2)
+    (bigraded :
+      ∀ (i n : ℕ),
+        Submodule.map (↑iso) (Based.bi (Based.basePoint f) (Based.fibrePoint f x c) i n) =
+          LinearMap.range (Vertex.put f.p (↑x) 2 i n))
+    (cup :
+      ∀
+        (M :
+          Based.TT (Based.basePoint f) (Based.fibrePoint f x c) →ₗ[ℚ]
+            Based.TT (Based.basePoint f) (Based.fibrePoint f x c) →ₗ[ℚ]
+              Based.TT (Based.basePoint f) (Based.fibrePoint f x c)),
+        Based.tensorCup s (Based.basePoint f) (Based.fibrePoint f x c) M →
+          ∀ (i j m n : ℕ) (a : Vertex.page f.p (↑x) 2 i m) (b : Vertex.page f.p (↑x) 2 j n),
+            iso
+                ((-1) ^ ((m - i) * j) •
+                  (M (iso.symm ((Vertex.put f.p (↑x) 2 i m) a))) (iso.symm ((Vertex.put f.p (↑x) 2 j n) b))) =
+              (Vertex.put f.p (↑x) 2 (i + j) (m + n)) (Vertex.product f.p (↑x) 2 i j m n a b)) :
+    Based.TensorDescription s f x c
+def Standard.Based.tensorCup : {X Y : TopCat} →
+  Based.Homology →
+    (p : Based.Point X) → (q : Based.Point Y) → (Based.TT p q →ₗ[ℚ] Based.TT p q →ₗ[ℚ] Based.TT p q) → Prop :=
+fun {X Y} s p q M =>
+  ∀ {i j m n : ℕ} (a : ↥(Based.ZV p.x i)) (b : ↥(Based.ZV q.x j)) (u : ↥(Based.ZV p.x m)) (v : ↥(Based.ZV q.x n)),
+    (M (Based.elem p a ⊗ₜ[ℚ] Based.elem q b)) (Based.elem p u ⊗ₜ[ℚ] Based.elem q v) =
+      Based.elem p (Based.pairV s p a u) ⊗ₜ[ℚ] Based.elem q (Based.pairV s q b v)
+Standard.Based.plain_pure {X Y : TopCat} {n m : ℕ} (h : Ordinary.Associative) (s : Based.Homology) (p : Based.Point X)
+  (q : Based.Point Y) {i j : ℕ} (a : ↥(Based.ZV p.x i)) (b : ↥(Based.ZV q.x j)) (c : ↥(Based.ZV p.x m))
+  (d : ↥(Based.ZV q.x n)) :
+  Based.plain h s p q (Based.elem p a ⊗ₜ[ℚ] Based.elem q b) (Based.elem p c ⊗ₜ[ℚ] Based.elem q d) =
+    Based.elem p (Based.pairV s p a c) ⊗ₜ[ℚ] Based.elem q (Based.pairV s q b d)
+Standard.Based.independent {X : TopCat} {n : ℕ} : LinearIndependent ℚ fun u => Based.ev ↑u
+Standard.Singular.boundaryClosed {X : TopCat} {n : ℕ} : Singular.B X n ≤ Singular.Z X n
+Standard.Singular.formula (h : Ordinary.Associative) (iso : Singular.Theta.Isomorphism Singular.Theta.chain)
+  {X : TopCat} {m n : ℕ} (a : ↥(Singular.Z X m)) (b : ↥(Singular.Z X n)) :
+  Singular.putZ (Singular.AW.pair a b) = Singular.times h iso X (Singular.putZ a) (Singular.putZ b)
+Standard.Singular.classAssoc (iso : Singular.Theta.Isomorphism Singular.Theta.chain) : Ordinary.Associative
+Standard.Singular.AW.associative {X : TopCat} {m n k : ℕ} (a : ↥(Singular.Z X m)) (b : ↥(Singular.Z X n))
+  (c : ↥(Singular.Z X k)) :
+  Singular.putZ (Singular.AW.pair (Singular.AW.pair a b) c) = Singular.putZ (Singular.AW.pair a (Singular.AW.pair b c))

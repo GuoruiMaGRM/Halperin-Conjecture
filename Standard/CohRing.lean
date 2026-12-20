@@ -47,7 +47,7 @@ theorem rUnit (a : Raw X n) : prodAt a (constant X 1).val n = a := by
     have z : tᶜ.card ≠ 0 := by simpa using ht
     simp only [term,ev,dif_neg z,mul_zero]
 
-def Associative : Prop :=
+def CochainAssociative : Prop :=
   ∀ (X : TopCat.{0}) (m n k : ℕ) (a : normalized X m) (b : normalized X n)
     (c : normalized X k), prodAt (cup a.val b.val) c.val (m+n+k) =
       prodAt a.val (cup b.val c.val) (m+n+k)
@@ -57,6 +57,18 @@ theorem same (a : cycles X m) (b : cycles X n) (e : m = n)
     atom a = atom b := by
   subst n
   rw [show a = b from Subtype.ext (ha.trans hb.symm)]
+
+/-- Only associativity on homogeneous cohomology classes is needed. -/
+def Associative : Prop :=
+  ∀ (X : TopCat.{0}) (m n k : ℕ) (a : cycles X m) (b : cycles X n) (c : cycles X k),
+    atom (pair (pair a b) c) = atom (pair a (pair b c))
+
+theorem ofCochain (h : CochainAssociative) : Associative := by
+  intro X m n k a b c
+  apply same _ _ (Nat.add_assoc m n k) (fun _ => prodAt a.val (cup b.val c.val))
+  · rw [← h X m n k ⟨a.val,a.property.1⟩ ⟨b.val,b.property.1⟩ ⟨c.val,c.property.1⟩,prodCup]
+    rfl
+  · rw [prodCup]; rfl
 
 theorem assoc (h : Associative) (u v w : SumH X) :
     timesH X (timesH X u v) w = timesH X u (timesH X v w) := by
@@ -73,10 +85,7 @@ theorem assoc (h : Associative) (u v w : SumH X) :
       | add a b ha hb => simp only [map_add,LinearMap.add_apply,ha,hb]
       | pure k c =>
         rw [compute,compute,compute,compute]
-        apply same _ _ (Nat.add_assoc m n k) (fun _ => prodAt a.val (cup b.val c.val))
-        · rw [← h X m n k ⟨a.val,a.property.1⟩ ⟨b.val,b.property.1⟩ ⟨c.val,c.property.1⟩,prodCup]
-          rfl
-        · rw [prodCup]; rfl
+        exact h X m n k a b c
 
 theorem left (u : SumH X) : timesH X (atom (constant X 1)) u = u := by
   induction u using atoms with
