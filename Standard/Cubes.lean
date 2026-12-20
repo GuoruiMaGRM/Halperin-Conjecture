@@ -25,8 +25,10 @@ def face (i : Fin (n+1)) (e : unitInterval) : C(Box n,Box (n+1)) where
     | p j => simp only [Fin.insertNth_apply_succAbove]; exact (continuous_apply j : Continuous (fun x : Box n => x j))
     | x => simp only [Fin.insertNth_apply_same]; exact continuous_const
 
+/-- Serre (1951), Ch. II, §1, p. 439. Only independence of the last
+coordinate counts. The greatest-index witness excludes dimension zero. -/
 def degenerate (u : Cube X n) : Prop :=
-  ∃ i : Fin n, ∀ t s : Box n, (∀ j, j ≠ i → t j = s j) → u t = u s
+  ∃ i : Fin n, (∀ j, j ≤ i) ∧ ∀ t s : Box n, (∀ j, j ≠ i → t j = s j) → u t = u s
 
 def normalized (X : TopCat.{0}) (n : ℕ) : Submodule ℚ (Raw X n) where
   carrier := {z | ∀ u, degenerate u → z u = 0}
@@ -71,8 +73,8 @@ theorem delta_pull (f : C(X,Y)) (z : Raw Y n) :
 def restrictCycle (f : C(X,Y)) (z : cycles Y n) : cycles X n := by
   refine ⟨pull f z.val,?_,?_⟩
   · intro u hu
-    obtain ⟨i,h⟩ := hu
-    exact z.property.1 _ ⟨i,fun t s eq => congrArg f (h t s eq)⟩
+    obtain ⟨i,top,h⟩ := hu
+    exact z.property.1 _ ⟨i,top,fun t s eq => congrArg f (h t s eq)⟩
   · apply LinearMap.mem_ker.mpr
     rw [delta_pull,LinearMap.mem_ker.mp z.property.2]
     rfl

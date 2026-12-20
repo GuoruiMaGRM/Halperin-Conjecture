@@ -238,8 +238,19 @@ fun {k σ} [Field k] O f G =>
 'PaperAudit.characteristicPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'collapseFromSingular' depends on axioms: [propext, Classical.choice, Quot.sound]
 collapseFromSingular (h : Ordinary.Associative) (cw : CWApprox) (wi : Singular.Hatcher)
-  (cs : Nonempty Singular.CartanSerre) (nn : Singular.EulerLaw) (pos : Singular.StructureLaw) (ss : Vertex.Serre h)
+  (cs : Nonempty Singular.CartanSerre) (nn : Singular.EulerLaw) (pos : Singular.StructureLaw) (ss : Serre1951 h)
   (f : Fibration) (x : ↑(fibre f)) (ke : kSpace f.total) (kb : kSpace f.base) (kf : kSpace (fibre f))
   (se : SimplyConnectedSpace ↑f.total) (sb : SimplyConnectedSpace ↑f.base) (sf : SimplyConnectedSpace ↑(fibre f))
   (hc : finiteFamily (Singular.S (fibre f))) (hp : ∀ (y : ↑(fibre f)), finiteFamily (ratPi (fibre f) y))
   (ne : Singular.chi (fibre f) ≠ 0) (r a b : ℕ) (hr : 2 ≤ r) : d ⋯ r a (a + b) hr = 0
+def Standard.Serre1951 : Ordinary.Associative → Prop :=
+fun h =>
+  ∀ (f : Fibration) (x : ↑(fibre f)),
+    SerreLifting.ConditionR f.p →
+      SimplyConnectedSpace ↑f.base →
+        SimplyConnectedSpace ↑(fibre f) → finiteFamily (H (fibre f)) → Nonempty (Vertex.Second h f x)
+def Standard.SerreLifting.ConditionR : {E B : TopCat} → C(↑E, ↑B) → Prop :=
+fun {E B} p =>
+  Function.Surjective ⇑p ∧
+    ∀ (D : Type) [inst : TopologicalSpace D], SerreLifting.FinitePolyhedron D → SerreLifting.HLP p D
+'Standard.halperin1951' depends on axioms: [propext, Classical.choice, Quot.sound]

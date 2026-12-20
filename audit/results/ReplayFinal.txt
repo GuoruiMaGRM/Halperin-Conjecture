@@ -1,4 +1,4 @@
-Modules 191, external imports 53, declarations 17369, unsafe/partial entries 13768
+Modules 192, external imports 55, declarations 17423, unsafe/partial entries 13799
 External environment contains no project module
 REPLAY Division: 14
 REPLAY Bounds: 5
@@ -193,7 +193,8 @@ REPLAY Standard.VertexQuotient: 119
 REPLAY Standard.VertexSerre: 53
 REPLAY Standard.Simplex: 173
 REPLAY Standard.SingularRing: 127
-REPLAY Standard.Transport: 6
+REPLAY Standard.SerreLifting: 52
+REPLAY Standard.Transport: 8
 Previously present entries with identical types: 3
 R6.C7.propositionC7Sharp: #[propext, Quot.sound, Classical.choice]
   PASS explicit power and conductor paths
@@ -207,7 +208,22 @@ R6.C7.normal: #[propext, Quot.sound, Classical.choice]
   PASS explicit power and conductor paths
 R6.C7.short: #[propext, Quot.sound, Classical.choice]
   PASS explicit power and conductor paths
+Standard.halperin1951: #[propext, Quot.sound, Classical.choice]
+  reaches Standard.halperinLiterature
+  reaches Standard.Serre1951
+  reaches Standard.SerreLifting.conditionR
+  reaches Standard.SerreLifting.onto
+  reaches Standard.SerreLifting.finiteComplex
+  reaches Standard.SerreLifting.extend
+  reaches Standard.SerreLifting.chart
+  reaches Standard.SerreLifting.prism
+  reaches Standard.SerreLifting.retract
 Standard.halperinLiterature: #[propext, Quot.sound, Classical.choice]
+  reaches Standard.degenerate
+  reaches Standard.normalized
+  reaches Standard.Filtration.F
+  reaches Standard.cupFiltered
+  reaches Standard.sideDegenerate
   reaches Standard.Singular.weakTransfer
   reaches Standard.Singular.nnTransfer
   reaches Standard.Singular.quotientTransfer
@@ -246,6 +262,12 @@ Standard.halperin26: #[propext, Quot.sound, Classical.choice]
   reaches Standard.WeakCohomology
   reaches Standard.Ordinary.Associative
   reaches Standard.Vertex.Serre
+Standard.Filtration.stable: #[propext, Quot.sound, Classical.choice]
+  reaches Standard.deltaDegenerate
+Standard.deltaNormalized: #[propext, Quot.sound, Classical.choice]
+  reaches Standard.deltaDegenerate
+Standard.cupNormalized: #[propext, Quot.sound, Classical.choice]
+  reaches Standard.sideDegenerate
 Standard.finalCollapse: #[Quot.sound, propext, Classical.choice]
   reaches R6.MainA.vanish
   reaches R6.MeierDifferential.zero
@@ -350,7 +372,9 @@ Standard.leibniz: #[propext, Quot.sound, Classical.choice]
 Standard.Filtration.pageRule: #[propext, Classical.choice, Quot.sound]
 Standard.Filtration.backMul: #[propext, Quot.sound, Classical.choice]
 R6.Statements.mainA: #[propext, Quot.sound, Classical.choice]
+  PASS no Standard.* project dependencies
 R6.Statements.mainB: #[propext, Quot.sound, Classical.choice]
+  PASS no Standard.* project dependencies
 R6.HalperinConditional.halperin: #[propext, Classical.choice, Quot.sound]
   reaches R6.MainA.vanish
   reaches R6.EvenFibre.rigid
@@ -451,7 +475,8 @@ Standard.fibreSurjective: #[Quot.sound, propext, Classical.choice]
 Standard.genuineInstance: #[propext, Quot.sound, Classical.choice]
 Standard.directCollapse: #[propext, Quot.sound, Classical.choice]
 Standard.cupFiltered: #[propext, Quot.sound, Classical.choice]
+  reaches Standard.sideDegenerate
 Standard.Filtration.pageSquared: #[propext, Quot.sound, Classical.choice]
 Standard.Filtration.liftCriterion: #[propext, Quot.sound, Classical.choice]
-PASS union of dependencies for 852 named theorems: #[propext, Classical.choice, Quot.sound]
+PASS union of dependencies for 862 named theorems: #[propext, Classical.choice, Quot.sound]
 PASS kernel replay and dependency checks

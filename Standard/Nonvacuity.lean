@@ -85,7 +85,7 @@ theorem pointHigher (n : ℕ) : Subsingleton (H PF (n+1)) := by
     have hz : z = 0 := by
       apply Subtype.ext
       funext u
-      exact z.property.1 u ⟨0, fun _ _ _ => Subsingleton.elim _ _⟩
+      exact z.property.1 u ⟨Fin.last n, Fin.le_last, fun _ _ _ => Subsingleton.elim _ _⟩
     rw [hz,map_zero]
   exact ⟨fun x y => (h x).trans (h y).symm⟩
 

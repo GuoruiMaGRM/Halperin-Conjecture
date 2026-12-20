@@ -170,7 +170,7 @@ end PaperAudit
 -- The bidegree (a,b) is column a and total degree a+b.
 theorem collapseFromSingular (h : Ordinary.Associative) (cw : CWApprox)
     (wi : Singular.Hatcher) (cs : Nonempty Singular.CartanSerre)
-    (nn : Singular.EulerLaw) (pos : Singular.StructureLaw) (ss : Vertex.Serre h)
+    (nn : Singular.EulerLaw) (pos : Singular.StructureLaw) (ss : Serre1951 h)
     (f : Fibration) (x : fibre f)
     (ke : kSpace f.total) (kb : kSpace f.base) (kf : kSpace (fibre f))
     (se : SimplyConnectedSpace f.total) (sb : SimplyConnectedSpace f.base)
@@ -185,9 +185,13 @@ theorem collapseFromSingular (h : Ordinary.Associative) (cw : CWApprox)
   have nz : Standard.euler (fibre f) ≠ 0 := by
     rw [Singular.chiTransfer c.toComparison]
     exact ne
-  have result := halperinLiterature h cw wi ⟨c⟩ nn pos ss f x ke kb kf se sb ⟨sf,hf,hp⟩ nz
+  have result := halperin1951 h cw wi ⟨c⟩ nn pos ss f x ke kb kf se sb ⟨sf,hf,hp⟩ nz
   exact fun r a b hr => (criterion (canonical f.p x.val)).mp result r a (a+b) hr
 #print axioms PaperAudit.characteristicZero
 #print axioms PaperAudit.characteristicPositive
 #print axioms collapseFromSingular
 #check collapseFromSingular
+
+#print Standard.Serre1951
+#print Standard.SerreLifting.ConditionR
+#print axioms Standard.halperin1951

@@ -844,12 +844,22 @@
 'Standard.halperin26' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Singular.weakTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Singular.wholePut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreLifting.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreLifting.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreLifting.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreLifting.prism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreLifting.bumpZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreLifting.bumpOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreLifting.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreLifting.finiteComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreLifting.conditionR' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Singular.finiteTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Singular.chiTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Singular.nnTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Singular.totalMul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Singular.quotientTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.halperinLiterature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.halperin1951' depends on axioms: [propext, Classical.choice, Quot.sound]
 theorem Standard.halperinLiterature : ∀ (h : Standard.Ordinary.Associative),
   Standard.CWApprox →
     Standard.Singular.Hatcher →
@@ -859,6 +869,32 @@ fun h cw wi cs nn pos ss =>
   Nonempty.casesOn cs fun t =>
     Standard.halperin26 h cw (Standard.Singular.weakTransfer wi t.toComparison)
       (Standard.Singular.nnTransfer t.toComparison nn) (Standard.Singular.quotientTransfer h t pos) ss
+theorem Standard.halperin1951 : ∀ (h : Standard.Ordinary.Associative),
+  Standard.CWApprox →
+    Standard.Singular.Hatcher →
+      Nonempty Standard.Singular.CartanSerre →
+        Standard.Singular.EulerLaw → Standard.Singular.StructureLaw → Standard.Serre1951 h → Standard.Conjecture :=
+fun h cw wi cs nn pos ss =>
+  Standard.halperinLiterature h cw wi cs nn pos fun f x => ss f x (Standard.SerreLifting.conditionR f)
+def Standard.Serre1951 : Standard.Ordinary.Associative → Prop :=
+fun h =>
+  ∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
+    Standard.SerreLifting.ConditionR f.p →
+      SimplyConnectedSpace ↑f.base →
+        SimplyConnectedSpace ↑(R6.SerreSpaces.fibre f) →
+          Standard.finiteFamily (Standard.H (R6.SerreSpaces.fibre f)) → Nonempty (Standard.Vertex.Second h f x)
+def Standard.SerreLifting.ConditionR : {E B : TopCat} → C(↑E, ↑B) → Prop :=
+fun {E B} p =>
+  Function.Surjective ⇑p ∧
+    ∀ (D : Type) [inst : TopologicalSpace D], Standard.SerreLifting.FinitePolyhedron D → Standard.SerreLifting.HLP p D
+def Standard.SerreLifting.FinitePolyhedron : (D : Type) → [inst : TopologicalSpace D] → Prop :=
+fun D [TopologicalSpace D] => ∃ n K, Nonempty (D ≃ₜ Standard.SerreLifting.Space K)
+@[reducible] def Standard.SerreLifting.Space : {n : ℕ} → Finset (Finset (Fin n)) → Type :=
+fun {n} K => { x // ∑ i, ↑(x i) = 1 ∧ ∃ s ∈ K, ∀ i ∉ s, ↑(x i) = 0 }
+def Standard.SerreLifting.HLP : {E B : TopCat} → C(↑E, ↑B) → (D : Type) → [inst : TopologicalSpace D] → Prop :=
+fun {E B} p D [TopologicalSpace D] =>
+  ∀ (u : C(D, ↑E)) (H : C(D × ↑unitInterval, ↑B)),
+    (∀ (x : D), H (x, 0) = p (u x)) → ∃ g, (∀ (x : D), g (x, 0) = u x) ∧ ∀ (z : D × ↑unitInterval), p (g z) = H z
 def Standard.Singular.Hatcher : Prop :=
 ∀ (X Y : TopCat) (c : C(↑Y, ↑X)), Standard.weak c → ∀ (n : ℕ), Function.Bijective ⇑(Standard.Singular.mapS c n)
 structure Standard.Singular.CartanSerre : Type 1

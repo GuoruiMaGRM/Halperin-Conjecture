@@ -8,9 +8,9 @@ temp=root/'audit/generated'
 temp.mkdir(exist_ok=True)
 base=Path('audit/modules.txt').read_text().split()
 extra=['Endpoints','FixedTail','ReverseAudit']
-new=['Standard.'+s for s in 'Cubes TestPoint Cup Filtration Differential Lifting CupFilter Structure Serre Consequences Nonvacuity Pullback Shuffle CubicalRule PageCup Advance Coordinates TensorPage SecondOnly EdgeSecond WeakPull Final Ordinary CohRing Signed WeakGroups ClassicalInputs VertexQuotient VertexSerre Simplex SingularRing Transport'.split()]
+new=['Standard.'+s for s in 'Cubes TestPoint Cup Filtration Differential Lifting CupFilter Structure Serre Consequences Nonvacuity Pullback Shuffle CubicalRule PageCup Advance Coordinates TensorPage SecondOnly EdgeSecond WeakPull Final Ordinary CohRing Signed WeakGroups ClassicalInputs VertexQuotient VertexSerre Simplex SingularRing SerreLifting Transport'.split()]
 mods=base+extra+new
-assert len(set(mods))==191
+assert len(set(mods))==192
 ev=dict(os.environ,LEAN_PATH=os.pathsep.join([str(temp),str(root),str(root/'Audit22/build'),os.environ['LEAN_PATH']]))
 def cmd(args,log):
  with log.open('w') as out:sp.run(['lean','-j2']+args,env=ev,stdout=out,stderr=sp.STDOUT,check=True)
@@ -34,11 +34,11 @@ for m in mods:
    dest=temp/(m.replace('.','/')+'.olean')
    dest.parent.mkdir(exist_ok=True)
    cmd(['-o',str(dest),str(path)],logs/(m+'.log'))
-assert len(set(names))==len(names)==852
+assert len(set(names))==len(names)==862
 (logs/'Names.txt').write_text('\n'.join(names)+'\n')
 q=temp/'Audit26.lean'
 q.write_text(''.join('import '+m+'\n' for m in mods)+''.join('#print axioms '+n+'\n' for n in names)+
- ''.join('#print Standard.'+n+'\n' for n in ['halperinLiterature','Singular.Hatcher','Singular.CartanSerre','Singular.Comparison','Singular.EulerLaw','Singular.StructureLaw','Singular.finiteEll','Singular.aw','halperin26','Ordinary.Associative','WeakCohomology','PositiveQuotient','Vertex.Serre','Vertex.Second','Signed.component','Second.Comparison','Second.block','SerreE2','SerreE2Restriction','BasedComparison','finalHalperin','Conjecture','elliptic','ratPi','euler','CWApprox','WeakInvariant','Positive','Nonnegative','SerreTheorem','SerreWithEdge','Filtration.Collapse','halperin','restriction'])+
+ ''.join('#print Standard.'+n+'\n' for n in ['halperinLiterature','halperin1951','Serre1951','SerreLifting.ConditionR','SerreLifting.FinitePolyhedron','SerreLifting.Space','SerreLifting.HLP','Singular.Hatcher','Singular.CartanSerre','Singular.Comparison','Singular.EulerLaw','Singular.StructureLaw','Singular.finiteEll','Singular.aw','halperin26','Ordinary.Associative','WeakCohomology','PositiveQuotient','Vertex.Serre','Vertex.Second','Signed.component','Second.Comparison','Second.block','SerreE2','SerreE2Restriction','BasedComparison','finalHalperin','Conjecture','elliptic','ratPi','euler','CWApprox','WeakInvariant','Positive','Nonnegative','SerreTheorem','SerreWithEdge','Filtration.Collapse','halperin','restriction'])+
  ''.join('#check Standard.'+n+'\n' for n in ['finalCollapse','finalDifferentials','finalSurjective','leibniz','Filtration.pageRule','Filtration.backMul','Filtration.Rows.collapse','closedLift','Filtration.liftCriterion','Filtration.canonical','Filtration.pageSquared','cupFiltered','correct','allDifferentials','genuineInstance','directCollapse','nonzeroPage','rejectEmptyPage','rejectOld','higherSupport','fibreSurjective']))
 from concurrent.futures import ThreadPoolExecutor
 lines=q.read_text().splitlines(keepends=True)
@@ -49,10 +49,17 @@ def chunk(j):
 with ThreadPoolExecutor(max_workers=4) as pool:
  s=''.join(pool.map(chunk,range(4)))
 (logs/'Axioms.txt').write_text(s)
-for n in names:
- h=re.search("'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",s)
- assert h and not (h[1] and set(h[1].split(', '))-{'propext','Quot.sound','Classical.choice'}),n
+def check_axioms(s,names):
+ for n in names:
+  h=re.search("'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",s)
+  assert h and not (h[1] and set(h[1].split(', '))-{'propext','Quot.sound','Classical.choice'}),n
+check_axioms(s,names)
 print('PASS',len(names),'theorems',flush=True)
+tests=['SerreConvention.'+n for n in (
+ 'noZeroCube lastCoordinate ordinary filtered vertices ignoresFirst variesLast retained swapped detected'
+).split()]
+check_axioms(cmd(['audit/SerreConvention.lean'],logs/'SerreConvention.txt'),tests)
+print('PASS',len(tests),'Serre convention checks',flush=True)
 s=cmd(['--run','audit/ReplayFinal.lean']+mods,logs/'ReplayFinal.txt')
 assert s.count('REPLAY ')==len(mods) and s.strip().endswith('PASS kernel replay and dependency checks')
 print('PASS',len(mods),'modules',flush=True)

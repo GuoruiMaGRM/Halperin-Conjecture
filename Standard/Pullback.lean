@@ -11,8 +11,8 @@ def cochainMap (n : ℕ) : Raw Y n →ₗ[ℚ] Raw X n where
 
 theorem pullNormal (n : ℕ) : normalized Y n ≤ (normalized X n).comap (cochainMap f n) := by
   intro z hz u hu
-  obtain ⟨i,h⟩ := hu
-  exact hz _ ⟨i, fun t s eq => congrArg f (h t s eq)⟩
+  obtain ⟨i,top,h⟩ := hu
+  exact hz _ ⟨i,top,fun t s eq => congrArg f (h t s eq)⟩
 
 theorem pullBoundary (n : ℕ) :
     boundaries Y n ≤ (boundaries X n).comap (cochainMap f n) := by

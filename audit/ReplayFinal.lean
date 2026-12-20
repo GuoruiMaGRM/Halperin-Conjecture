@@ -44,7 +44,8 @@ def main (args : List String) : IO Unit := do
     if !ci.isUnsafe && !ci.isPartial then
       unless (checked.toKernelEnv.find? name).isSome do throw <| IO.userError s!"absent {name}"
   IO.println s!"Previously present entries with identical types: {duplicates}"
-  for n in [`R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperinLiterature, `Standard.halperin26, `Standard.finalCollapse, `Standard.finalHalperin, `Standard.finalDifferentials, `Standard.finalSurjective, `Standard.leibniz, `Standard.Filtration.pageRule, `Standard.Filtration.backMul,
+  for n in [`R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperin1951, `Standard.halperinLiterature, `Standard.halperin26,
+            `Standard.Filtration.stable, `Standard.deltaNormalized, `Standard.cupNormalized, `Standard.finalCollapse, `Standard.finalHalperin, `Standard.finalDifferentials, `Standard.finalSurjective, `Standard.leibniz, `Standard.Filtration.pageRule, `Standard.Filtration.backMul,
             `R6.Statements.mainA, `R6.Statements.mainB, `R6.HalperinConditional.halperin,
             `R6.HalperinConditional.restriction, `R6.CochainMeier.fibreRestriction,
             `Standard.closedLift, `Standard.halperin, `Standard.allDifferentials, `Standard.correct,
@@ -55,6 +56,11 @@ def main (args : List String) : IO Unit := do
     for a in st.axioms do
       unless [`propext, `Classical.choice, `Quot.sound].contains a do
         throw <| IO.userError s!"nonstandard axiom {a}"
+    if [`R6.Statements.mainA, `R6.Statements.mainB].contains n then
+      for (dep, _) in cs do
+        if dep.toString.startsWith "Standard." && st.visited.contains dep then
+          throw <| IO.userError s!"unexpected topology dependency {dep} in {n}"
+      IO.println "  PASS no Standard.* project dependencies"
     if [`R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short].contains n then
       for dep in [`R6.C7.liftPower, `R6.C7.special, `R6.C7.nilLength, `R6.C7.nilStage,
           `R6.C7.pass, `R6.C7.next, `R6.C7.stagePass, `R6.BranchLength.product,
@@ -75,8 +81,26 @@ def main (args : List String) : IO Unit := do
           `R6.C7.GramExistence, `Standard.halperinLiterature] do
         if st.visited.contains dep then throw <| IO.userError s!"unexpected dependency {dep}"
       IO.println "  PASS explicit power and conductor paths"
+    -- The page quotient uses intersections. Stability of the whole
+    -- filtration is a separate theorem, checked at its own declaration.
+    if [`Standard.Filtration.stable, `Standard.deltaNormalized].contains n then
+      unless st.visited.contains `Standard.deltaDegenerate do
+        throw <| IO.userError s!"missing degenerate face calculation for {n}"
+      IO.println "  reaches Standard.deltaDegenerate"
+    if [`Standard.cupNormalized, `Standard.cupFiltered].contains n then
+      unless st.visited.contains `Standard.sideDegenerate do
+        throw <| IO.userError s!"missing final-coordinate calculation for {n}"
+      IO.println "  reaches Standard.sideDegenerate"
+    if n == `Standard.halperin1951 then
+      for dep in [`Standard.halperinLiterature, `Standard.Serre1951, `Standard.SerreLifting.conditionR,
+          `Standard.SerreLifting.onto, `Standard.SerreLifting.finiteComplex, `Standard.SerreLifting.extend,
+          `Standard.SerreLifting.chart, `Standard.SerreLifting.prism, `Standard.SerreLifting.retract] do
+        unless st.visited.contains dep do throw <| IO.userError s!"missing {dep}"
+        IO.println s!"  reaches {dep}"
     if n == `Standard.halperinLiterature then
-      for dep in [`Standard.Singular.weakTransfer, `Standard.Singular.nnTransfer, `Standard.Singular.quotientTransfer, `Standard.Singular.totalMul, `Standard.Singular.aw, `Standard.Singular.mapS, `Standard.Singular.wholePut, `Standard.Singular.chiTransfer, `Standard.halperin26] do
+      for dep in [`Standard.degenerate, `Standard.normalized, `Standard.Filtration.F,
+          `Standard.cupFiltered, `Standard.sideDegenerate,
+          `Standard.Singular.weakTransfer, `Standard.Singular.nnTransfer, `Standard.Singular.quotientTransfer, `Standard.Singular.totalMul, `Standard.Singular.aw, `Standard.Singular.mapS, `Standard.Singular.wholePut, `Standard.Singular.chiTransfer, `Standard.halperin26] do
         unless st.visited.contains dep do throw <| IO.userError s!"missing {dep}"
         IO.println s!"  reaches {dep}"
     if n == `Standard.halperin26 then
@@ -142,7 +166,7 @@ def main (args : List String) : IO Unit := do
                   `Standard.Positive, `Standard.SerreTheorem, `Standard.SerreWithEdge] do
         if st.visited.contains dep then throw <| IO.userError s!"conditional test depends on {dep}"
   let names := (← IO.FS.lines "audit/results/Names.txt").map String.toName
-  unless names.size == 852 do throw <| IO.userError "unexpected theorem count"
+  unless names.size == 862 do throw <| IO.userError "unexpected theorem count"
   let mut accum : Lean.CollectAxioms.State := {}
   for n in names do
     unless (checked.toKernelEnv.find? n).any (fun ci => ci.isTheorem) do

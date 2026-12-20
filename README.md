@@ -12,7 +12,7 @@ The forward proof of collapse is **formalized in Lean modulo explicitly stated c
 | --- | --- |
 | Main Theorem A | [R6.Statements.mainA](Statements.lean#L52-L54) |
 | Main Theorem B | [R6.Statements.mainB](Statements.lean#L56-L62) |
-| Halperin conjecture | [Standard.halperinLiterature](Standard/Transport.lean#L60-L65) |
+| Halperin conjecture | [Standard.halperinLiterature](Standard/Transport.lean#L60-L65) and [Standard.halperin1951](Standard/Transport.lean#L78) |
 
 [Independent statement checks](audit/Check.lean#L143) use the integer grading, the dimension threshold and ordinary singular cohomology of the fibre. The last check proves vanishing in column $a$ and total degree $a+b$ for every $a,b$ and every $r$ from 2 onward.
 
@@ -28,7 +28,8 @@ flowchart TD
   M --> T["Identify page 2 and<br/>remove the tensor sign"]
   M --> P["Descend the cup product and<br/>advance across zero differentials"]
   T --> S["7 · Multiplicative Serre theorem"]
-  P --> L["Cubical Leibniz rule and<br/>quotients of filtered cochains"]
+  T --> V["Cube lifting implies lifting<br/>for finite polyhedra"]
+  P --> L["Last-coordinate normalization,<br/>Leibniz rule and page quotients"]
   R --> A["Main Theorem A<br/>Characteristic zero"]
   R --> F["Present the fibre algebra<br/>on positive even generators"]
   A --> B["Specialization and Main Theorem B<br/>Characteristic larger than length"]
@@ -89,15 +90,19 @@ These are the arguments of `Standard.halperinLiterature` in order. Some results 
 
 | No. | Exact input | Mathematical content and source |
 | --- | --- | --- |
-| 1 | [`Ordinary.Associative`](Standard/CohRing.lean) | Associativity of the normalized cubical cochain cup product. [Serre (1951)](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre.pdf), Ch. II, §1, pp. 440–441 and §8, p. 454, unnumbered assertion. |
+| 1 | [`Ordinary.Associative`](Standard/CohRing.lean) | Associativity of the normalized cubical cochain cup product. [Serre (1951)](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre.pdf), Ch. II, §1, pp. 439–441 and §8, p. 454, unnumbered assertion. |
 | 2 | [`CWApprox`](Standard/Structure.lean) | Existence of a connected CW approximation. [Hatcher, Algebraic Topology](https://math.uchicago.edu/~farb/algtop2023/Hatcher.pdf), Proposition 4.13 and Example 4.14. |
 | 3 | [`Singular.Hatcher`](Standard/Simplex.lean) | A weak homotopy equivalence induces degreewise bijections on rational singular cohomology. Hatcher, Proposition 4.21. |
-| 4 | [`Nonempty Singular.CartanSerre`](Standard/SingularRing.lean) | Natural multiplicative comparison of normalized cubical and ordinary singular cohomology. Serre, Ch. II, §1, p. 442, comparison paragraph. [Kaufmann–Medina-Mardones (2022)](https://www.medina-mardones.com/wp-content/uploads/2022/11/cube_einfty.pdf), Corollary 17, gives a normalized chain-level comparison. |
+| 4 | [`Nonempty Singular.CartanSerre`](Standard/SingularRing.lean) | Natural multiplicative comparison of normalized cubical and ordinary singular cohomology. Serre, Ch. II, §1, p. 442, comparison paragraph. |
 | 5 | [`Singular.EulerLaw`](Standard/SingularRing.lean) | Nonnegative Euler characteristic of a rationally elliptic CW complex. [Félix–Oprea–Tanré, Algebraic Models in Geometry](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/tanre.pdf), Theorem 2.75(2), p. 85. |
 | 6 | [`Singular.StructureLaw`](Standard/SingularRing.lean) | The positive Euler characteristic case has a graded complete intersection presentation. [Amann (2022)](https://ems.press/content/serial-article-files/39025), §1 immediately before (1.1), [Amann–Kennard (2015)](https://ltkennar.expressions.syr.edu/wp-content/uploads/2021/04/AmannKennard15.pdf), Remark 4.5, and [Kennard–Wu (2023)](https://doi.org/10.1080/00927872.2023.2186705), Definition 2.1 and Example 2.3. The latter sources cite Félix–Halperin–Thomas, Proposition 32.10, for the underlying algebraic result. |
-| 7 | [`Vertex.Serre h`](Standard/VertexSerre.lean) | Bigraded multiplicative identification of the second page for the vertex-based cubical filtration. Serre, Ch. II, §§3–4, pp. 444–446, §8, Proposition 6, equation (5) and Theorem 3, pp. 454–456, §10(b), Proposition 8, pp. 458–459. |
+| 7 | [`Vertex.Serre h`](Standard/VertexSerre.lean) or [`Serre1951 h`](Standard/Transport.lean#L71) | Bigraded multiplicative identification of the second page for the vertex-based cubical filtration. Serre, Ch. II, §§3–4, pp. 444–446, §8, Proposition 6, equation (5) and Theorem 3, pp. 454–456, §10(b), Proposition 8, pp. 458–459. |
 
-Input 4 is the cohomology comparison as stated by Serre. Its simplicial side uses **all** singular simplices. Deriving it from Corollary 17 alone would additionally require the normalization comparison. Input 6 is the space-level structure theorem. Lean uses only the graded presentation with equally many generators and relations. Input 7 includes the Koszul sign. Lean [eliminates that sign](Standard/Signed.lean) using fibre parity and [constructs the subsequent page identifications](Standard/Advance.lean) by induction. The proof requires no general collapse criterion as an external result.
+Inputs 1, 4 and 7 use [Serre’s cubical convention](Standard/Cubes.lean#L28). A positive-dimensional cube is degenerate exactly when it is independent of its **last** coordinate. No zero-dimensional cube is degenerate. Both ordinary cochains and the [vertex-based filtration](Standard/Filtration.lean) use this definition. Input 4 assumes the cohomology comparison of p. 442 directly. Its simplicial side uses **all** singular simplices.
+
+For input 7, [`halperin1951`](Standard/Transport.lean#L78) accepts the second-page theorem restricted to surjections satisfying the finite-polyhedron lifting condition of Chapter II, §2, p. 443. [SerreLifting.conditionR](Standard/SerreLifting.lean) proves those properties from the existing fibration data. Both endpoints take seven inputs. Neither takes a filtered comparison between two cubical conventions.
+
+Input 6 is the space-level structure theorem. Lean uses only the graded presentation with equally many generators and relations. Input 7 includes the Koszul sign. Lean [eliminates that sign](Standard/Signed.lean) using fibre parity and [constructs the subsequent page identifications](Standard/Advance.lean) by induction. The proof requires no general collapse criterion as an external result.
 
 ## Reproduce the checks
 
@@ -111,6 +116,6 @@ lake env lean audit/Check.lean
 lake env python3 audit/verify26.py
 ```
 
-The last command also builds the auxiliary audit modules and runs four batches of axiom checks. On a memory-limited machine set `max_workers=1` in [verify26.py](audit/verify26.py). To check the downloaded files, run `sha256sum --check SHA256SUMS` before rebuilding.
+The last command also builds the auxiliary audit modules, runs four batches of axiom checks and verifies [ten convention tests](audit/SerreConvention.lean) separately. The [test output](audit/results/SerreConvention.txt) includes the definition and the axiom dependencies. On a memory-limited machine set `max_workers=1` in [verify26.py](audit/verify26.py). To check the downloaded files, run `sha256sum --check SHA256SUMS` before rebuilding.
 
-The audit covers 191 project modules and [852 named theorems](audit/results/Names.txt), including intermediate and historical results. The independent tests in [Check.lean](audit/Check.lean) test collapse and the explicit Frobenius bound. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.
+The audit covers 192 project modules and [862 named theorems](audit/results/Names.txt), including intermediate and historical results. The independent tests in [Check.lean](audit/Check.lean) test collapse and the explicit Frobenius bound. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.

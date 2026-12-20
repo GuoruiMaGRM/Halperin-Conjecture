@@ -1,10 +1,10 @@
 import Standard.SingularRing
+import Standard.SerreLifting
 noncomputable section
 namespace Standard
 namespace Singular
 open Ordinary
 variable (t : CartanSerre) {X : TopCat.{0}}
-
 theorem finiteTransfer (c : Comparison) (el : elliptic X) : finiteEll X :=
   ⟨el.1,transferFinite (c.e X) el.2.1,el.2.2⟩
 theorem chiTransfer (c : Comparison) (X : TopCat.{0}) : euler X = chi X := by
@@ -63,4 +63,20 @@ theorem halperinLiterature (h : Ordinary.Associative) (cw : CWApprox)
   obtain ⟨t⟩ := cs
   exact halperin26 h cw (weakTransfer wi t.toComparison) (nnTransfer t.toComparison nn)
     (quotientTransfer h t pos) ss
+
+open R6.SerreSpaces
+
+/-- Version of input 7 restricted to surjective maps satisfying Serre's
+finite-polyhedron lifting condition (Chapter II, §2, p. 443). -/
+def Serre1951 (h : Ordinary.Associative) : Prop :=
+  ∀ (f : Fibration) (x : fibre f), SerreLifting.ConditionR f.p →
+    SimplyConnectedSpace f.base → SimplyConnectedSpace (fibre f) →
+    finiteFamily (H (fibre f)) → Nonempty (Vertex.Second h f x)
+
+/-- Neither a new lifting hypothesis on the fibration nor a comparison
+between different filtered complexes is required from the caller. -/
+theorem halperin1951 (h : Ordinary.Associative) (cw : CWApprox)
+    (wi : Hatcher) (cs : Nonempty CartanSerre) (nn : EulerLaw)
+    (pos : StructureLaw) (ss : Serre1951 h) : Conjecture :=
+  halperinLiterature h cw wi cs nn pos (fun f x => ss f x (SerreLifting.conditionR f))
 end Standard

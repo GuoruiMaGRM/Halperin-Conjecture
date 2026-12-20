@@ -1,0 +1,12 @@
+def Standard.degenerate : {X : TopCat} → {n : ℕ} → Cube X n → Prop :=
+fun {X} {n} u => ∃ i, (∀ (j : Fin n), j ≤ i) ∧ ∀ (t s : Box n), (∀ (j : Fin n), j ≠ i → t j = s j) → u t = u s
+'SerreConvention.noZeroCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerreConvention.lastCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerreConvention.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerreConvention.filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerreConvention.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerreConvention.ignoresFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerreConvention.variesLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerreConvention.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerreConvention.swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerreConvention.detected' depends on axioms: [propext, Classical.choice, Quot.sound]

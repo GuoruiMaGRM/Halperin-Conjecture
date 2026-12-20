@@ -15,10 +15,15 @@ theorem sideBased (hu : based x u) {a : unitInterval} (ha : a = 0 ∨ a = 1) :
   · simpa only [side,ContinuousMap.coe_mk,dif_pos hi] using ht ((s.orderIsoOfFin h).symm ⟨i,hi⟩)
   · simpa only [side,ContinuousMap.coe_mk,dif_neg hi] using ha
 
-theorem sideDegenerate (i : Fin n) (hi : i ∈ s)
+/-- The final coordinate remains final on the face that retains it. -/
+theorem sideDegenerate (i : Fin n) (hi : i ∈ s) (top : ∀ j, j ≤ i)
     (d : ∀ t v : Box n, (∀ j, j ≠ i → t j = v j) → u t = u v)
     (a : unitInterval) : degenerate (u.comp (side s h a)) := by
-  refine ⟨(s.orderIsoOfFin h).symm ⟨i,hi⟩,?_⟩
+  refine ⟨(s.orderIsoOfFin h).symm ⟨i,hi⟩,?_,?_⟩
+  · intro j
+    apply (s.orderIsoOfFin h).le_iff_le.mp
+    rw [OrderIso.apply_symm_apply]
+    exact top _
   intro t v e
   apply d
   intro j hj
@@ -80,12 +85,12 @@ theorem cupVanish
 
 theorem cupNormalized (ha : a ∈ normalized X m) (hb : b ∈ normalized X n) :
     cup a b ∈ normalized X (m+n) := by
-  rintro v ⟨i,d⟩
+  rintro v ⟨i,top,d⟩
   apply cupVanish
   intro t ht hc
   by_cases hi : i ∈ t
-  · exact .inl (ha _ (sideDegenerate ht i hi d 0))
-  · exact .inr (hb _ (sideDegenerate hc i (Finset.mem_compl.mpr hi) d 1))
+  · exact .inl (ha _ (sideDegenerate ht i hi top d 0))
+  · exact .inr (hb _ (sideDegenerate hc i (Finset.mem_compl.mpr hi) top d 1))
 
 theorem cupFiltered {i j : ℤ} (ha : a ∈ F p x i m) (hb : b ∈ F p x j n) :
     cup a b ∈ F p x (i+j) (m+n) := by
@@ -94,10 +99,10 @@ theorem cupFiltered {i j : ℤ} (ha : a ∈ F p x i m) (hb : b ∈ F p x j n) :
   intro t ht hc
   have l := ha _ (sideBased ht hv (a := 0) (.inl rfl))
   have r := hb _ (sideBased hc hv (a := 1) (.inr rfl))
-  rcases h with ⟨q,d⟩|⟨k,hk,e⟩
+  rcases h with ⟨q,top,d⟩|⟨k,hk,e⟩
   · by_cases hq : q ∈ t
-    · exact .inl (l (.inl (sideDegenerate ht q hq d 0)))
-    · exact .inr (r (.inl (sideDegenerate hc q (Finset.mem_compl.mpr hq) d 1)))
+    · exact .inl (l (.inl (sideDegenerate ht q hq top d 0)))
+    · exact .inr (r (.inl (sideDegenerate hc q (Finset.mem_compl.mpr hq) top d 1)))
   · have bnd := initialBound t k
     by_cases lt : ((initial t k).card : ℤ) < i
     · exact .inl (l (.inr ⟨_,lt,sideFirst ht e 0⟩))

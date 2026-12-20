@@ -68,7 +68,7 @@ theorem deltaSquared (z : Raw X n) : delta X (n+1) (delta X n z) = 0 := by
 theorem deltaDegenerate {u : Cube X (n+1)} {z : Raw X n}
     (hz : ∀ i a, a = 0 ∨ a = 1 → degenerate (u.comp (face i a)) → z (u.comp (face i a)) = 0)
     (hu : degenerate u) : delta X n z u = 0 := by
-  obtain ⟨j,hj⟩ := hu
+  obtain ⟨j,top,hj⟩ := hu
   simp only [delta,LinearMap.coe_mk,AddHom.coe_mk]
   apply Finset.sum_eq_zero
   intro i _
@@ -83,7 +83,8 @@ theorem deltaDegenerate {u : Cube X (n+1)} {z : Raw X n}
     rw [e,sub_self,mul_zero]
   obtain ⟨l,rfl⟩ := Fin.exists_succAbove_eq h
   have d (a : unitInterval) : degenerate (u.comp (face i a)) := by
-    refine ⟨l,?_⟩
+    -- Deleting an earlier coordinate leaves the final one final.
+    refine ⟨l,fun k => Fin.succAbove_le_succAbove_iff.mp (top (i.succAbove k)),?_⟩
     intro s t e
     apply hj
     intro k hk
