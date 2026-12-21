@@ -44,7 +44,7 @@ def main (args : List String) : IO Unit := do
     if !ci.isUnsafe && !ci.isPartial then
       unless (checked.toKernelEnv.find? name).isSome do throw <| IO.userError s!"absent {name}"
   IO.println s!"Previously present entries with identical types: {duplicates}"
-  for n in [`Standard.collapseFromSources, `Standard.halperinSources, `R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperin1951, `Standard.halperinLiterature, `Standard.halperin26,
+  for n in [`Standard.collapseFHT, `Standard.halperinFHT, `Standard.Singular.canonicalProduct, `Standard.collapseFromSources, `Standard.halperinSources, `R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperin1951, `Standard.halperinLiterature, `Standard.halperin26,
             `Standard.Filtration.stable, `Standard.deltaNormalized, `Standard.cupNormalized, `Standard.finalCollapse, `Standard.finalHalperin, `Standard.finalDifferentials, `Standard.finalSurjective, `Standard.leibniz, `Standard.Filtration.pageRule, `Standard.Filtration.backMul,
             `R6.Statements.mainA, `R6.Statements.mainB, `R6.HalperinConditional.halperin,
             `R6.HalperinConditional.restriction, `R6.CochainMeier.fibreRestriction,
@@ -91,6 +91,33 @@ def main (args : List String) : IO Unit := do
       unless st.visited.contains `Standard.sideDegenerate do
         throw <| IO.userError s!"missing final-coordinate calculation for {n}"
       IO.println "  reaches Standard.sideDegenerate"
+    if n == `Standard.Singular.canonicalProduct then
+      for dep in [`Standard.ProductUniqueness.uniqueSingular, `Standard.Singular.formula] do
+        unless st.visited.contains dep do throw <| IO.userError s!"missing {dep}"
+        IO.println s!"  reaches {dep}"
+    if n == `Standard.collapseFHT then
+      for dep in [`Standard.halperinFHT,
+          `Standard.halperinSources,
+          `Standard.Singular.eulerLawIff,
+          `Standard.Singular.presentationIff,
+          `Standard.Singular.ellipticity,
+          `Standard.Singular.eulerEquality,
+          `Standard.Singular.finiteTotal,
+          `Standard.Singular.finiteDegree,
+          `Standard.Singular.zeroDegree,
+          `Standard.Singular.equalRanks,
+          `Standard.Singular.duality,
+          `Standard.Singular.kernel,
+          `Standard.Singular.ontoDual,
+          `Standard.Singular.annihilator,
+          `Standard.Singular.adjoint,
+          `Standard.Singular.square,
+          `Standard.Based.productIff,
+          `Standard.ProductUniqueness.testOne,
+          `Standard.ProductUniqueness.uniqueCup,
+          `Standard.ProductUniqueness.tensorGenerators] do
+        unless st.visited.contains dep do throw <| IO.userError s!"missing {dep}"
+        IO.println s!"  reaches {dep}"
     if n == `Standard.collapseFromSources then
       unless !st.visited.contains `Standard.Ordinary.CochainAssociative do
         throw <| IO.userError "unexpected use of cochain associativity"
@@ -193,7 +220,7 @@ def main (args : List String) : IO Unit := do
                   `Standard.Positive, `Standard.SerreTheorem, `Standard.SerreWithEdge] do
         if st.visited.contains dep then throw <| IO.userError s!"conditional test depends on {dep}"
   let names := (← IO.FS.lines "audit/results/Names.txt").map String.toName
-  unless names.size == 946 do throw <| IO.userError "unexpected theorem count"
+  unless names.size == 973 do throw <| IO.userError "unexpected theorem count"
   let mut accum : Lean.CollectAxioms.State := {}
   for n in names do
     unless (checked.toKernelEnv.find? n).any (fun ci => ci.isTheorem) do

@@ -1,4 +1,4 @@
-Modules 208, external imports 57, declarations 18138, unsafe/partial entries 14147
+Modules 214, external imports 58, declarations 18240, unsafe/partial entries 14148
 External environment contains no project module
 REPLAY Division: 14
 REPLAY Bounds: 5
@@ -212,7 +212,38 @@ REPLAY Standard.SingularAlgebra: 20
 REPLAY Standard.Presentation: 10
 REPLAY Standard.Associativity: 11
 REPLAY Standard.Literature: 2
+REPLAY Standard.SingularChains: 27
+REPLAY Standard.SingularDuality: 25
+REPLAY Standard.ProductUniqueness: 6
+REPLAY Standard.FHT: 24
+REPLAY Standard.OneProduct: 18
+REPLAY Standard.Sources: 2
 Previously present entries with identical types: 4
+Standard.collapseFHT: #[Quot.sound, propext, Classical.choice]
+  reaches Standard.halperinFHT
+  reaches Standard.halperinSources
+  reaches Standard.Singular.eulerLawIff
+  reaches Standard.Singular.presentationIff
+  reaches Standard.Singular.ellipticity
+  reaches Standard.Singular.eulerEquality
+  reaches Standard.Singular.finiteTotal
+  reaches Standard.Singular.finiteDegree
+  reaches Standard.Singular.zeroDegree
+  reaches Standard.Singular.equalRanks
+  reaches Standard.Singular.duality
+  reaches Standard.Singular.kernel
+  reaches Standard.Singular.ontoDual
+  reaches Standard.Singular.annihilator
+  reaches Standard.Singular.adjoint
+  reaches Standard.Singular.square
+  reaches Standard.Based.productIff
+  reaches Standard.ProductUniqueness.testOne
+  reaches Standard.ProductUniqueness.uniqueCup
+  reaches Standard.ProductUniqueness.tensorGenerators
+Standard.halperinFHT: #[Quot.sound, propext, Classical.choice]
+Standard.Singular.canonicalProduct: #[propext, Quot.sound, Classical.choice]
+  reaches Standard.ProductUniqueness.uniqueSingular
+  reaches Standard.Singular.formula
 Standard.collapseFromSources: #[Quot.sound, propext, Classical.choice]
   reaches Standard.halperinSources
   reaches Standard.halperin1951
@@ -520,5 +551,5 @@ Standard.cupFiltered: #[propext, Quot.sound, Classical.choice]
   reaches Standard.sideDegenerate
 Standard.Filtration.pageSquared: #[propext, Quot.sound, Classical.choice]
 Standard.Filtration.liftCriterion: #[propext, Quot.sound, Classical.choice]
-PASS union of dependencies for 946 named theorems: #[propext, Classical.choice, Quot.sound]
+PASS union of dependencies for 973 named theorems: #[propext, Classical.choice, Quot.sound]
 PASS kernel replay and dependency checks

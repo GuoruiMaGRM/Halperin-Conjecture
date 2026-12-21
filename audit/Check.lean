@@ -1,5 +1,5 @@
 import C7
-import Standard.Literature
+import Standard.Sources
 import Statements
 import BranchTheorem
 
@@ -227,3 +227,66 @@ example (cw : CWApprox)
 #check Singular.formula
 #check Singular.classAssoc
 #check Singular.AW.associative
+
+-- Check the paper-facing result using exactly the two homology-based
+-- statements from FHT and one fixed second-page multiplication.
+open Standard.Singular.Theta in
+example (cw : CWApprox)
+    (wi : Singular.Hatcher) (iso : Isomorphism chain) (nn : Singular.homEulerLaw)
+    (pos : Singular.homPresentation iso) (s : Based.Homology) (ss : Based.serreProduct iso s)
+    (f : Fibration) (x : fibre f)
+    (ke : kSpace f.total) (kb : kSpace f.base) (kf : kSpace (fibre f))
+    (se : SimplyConnectedSpace f.total) (sb : SimplyConnectedSpace f.base)
+    (sf : SimplyConnectedSpace (fibre f))
+    (hc : finiteFamily (Singular.S (fibre f)))
+    (hp : ∀ y : fibre f, finiteFamily (ratPi (fibre f) y))
+    (ne : Singular.chi (fibre f) ≠ 0) :
+    ∀ r a b (hr : 2 ≤ r), d (canonical f.p x.val) r a (a+b) hr = 0 :=
+  collapseFHT cw wi iso nn pos s ss f x ke kb kf se sb sf hc hp ne
+
+#check halperinFHT
+#check collapseFHT
+#print axioms halperinFHT
+#print axioms collapseFHT
+#print Singular.Chains
+#print Singular.boundary
+#print Singular.Homology
+#check Singular.duality
+#check Singular.finiteTotal
+#check Singular.eulerEquality
+#print Singular.homEll
+#print Singular.homEulerLaw
+#print Singular.homPresentation
+#print Based.serreProduct
+#print Based.SingleProduct
+#check ProductUniqueness.testOne
+#check ProductUniqueness.uniqueSingular
+#check Singular.canonicalProduct
+
+-- The singular comparison does not require any of the seven inputs.
+namespace DualityAudit
+open Standard.Singular
+variable (X : TopCat.{0})
+
+example (n : ℕ) (u : C(simplex (n+1),X)) :
+    boundary X n (Finsupp.single u 1) =
+      ∑ i : Fin (n+2), (-1:ℚ)^i.val • Finsupp.single (u.comp (Standard.Singular.face i)) (1:ℚ) :=
+  boundaryGen u
+
+example : cyclesC X 0 = ⊤ := rfl
+example (n : ℕ) : cyclesC X (n+1) = LinearMap.ker (boundary X n) := rfl
+
+example (n : ℕ) : Nonempty (S X n ≃ₗ[ℚ] Module.Dual ℚ (Standard.Singular.Homology X n)) :=
+  ⟨duality X n⟩
+
+example :
+    ((∀ n, Module.Finite ℚ (S X n)) ∧ ∃ N, ∀ n, N ≤ n → Subsingleton (S X n)) ↔
+    ((∀ n, Module.Finite ℚ (Standard.Singular.Homology X n)) ∧
+      ∃ N, ∀ n, N ≤ n → Subsingleton (Standard.Singular.Homology X n)) := finiteTotal X
+
+example : chi X = ∑ᶠ n : ℕ, (-1:ℤ)^n * (Module.finrank ℚ (Standard.Singular.Homology X n) : ℤ) :=
+  eulerEquality X
+#print axioms Standard.Singular.duality
+#print axioms Standard.Singular.finiteTotal
+#print axioms Standard.Singular.eulerEquality
+end DualityAudit

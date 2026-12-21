@@ -944,6 +944,145 @@
 'Standard.Singular.classAssoc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.halperinSources' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.collapseFromSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.onGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.genExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.boundaryGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.onClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.ontoDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.finiteDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.zeroDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.finiteTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.equalRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ProductUniqueness.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ProductUniqueness.tensorGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ProductUniqueness.uniqueCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ProductUniqueness.testOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ProductUniqueness.singularGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.ProductUniqueness.uniqueSingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.ellipticity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.eulerEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.eulerLawIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.presentationIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Singular.canonicalProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.productIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.halperinFHT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.collapseFHT' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Standard.halperinFHT : Standard.CWApprox →
+  Standard.Singular.Hatcher →
+    ∀ (iso : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain),
+      Standard.Singular.homEulerLaw →
+        Standard.Singular.homPresentation iso →
+          ∀ (s : Standard.Based.Homology), Standard.Based.serreProduct iso s → Standard.Conjecture :=
+fun cw wi iso nn pos s ss =>
+  Standard.halperinSources cw wi iso (Standard.Singular.eulerLawIff.mp nn)
+    ((Standard.Singular.presentationIff iso).mp pos) s ((Standard.Based.productIff iso s).mp ss)
+theorem Standard.collapseFHT : Standard.CWApprox →
+  Standard.Singular.Hatcher →
+    ∀ (iso : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain),
+      Standard.Singular.homEulerLaw →
+        Standard.Singular.homPresentation iso →
+          ∀ (s : Standard.Based.Homology),
+            Standard.Based.serreProduct iso s →
+              ∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
+                Standard.kSpace f.total →
+                  Standard.kSpace f.base →
+                    Standard.kSpace (R6.SerreSpaces.fibre f) →
+                      SimplyConnectedSpace ↑f.total →
+                        SimplyConnectedSpace ↑f.base →
+                          SimplyConnectedSpace ↑(R6.SerreSpaces.fibre f) →
+                            Standard.finiteFamily (Standard.Singular.S (R6.SerreSpaces.fibre f)) →
+                              (∀ (y : ↑(R6.SerreSpaces.fibre f)),
+                                  Standard.finiteFamily (Standard.ratPi (R6.SerreSpaces.fibre f) y)) →
+                                Standard.Singular.chi (R6.SerreSpaces.fibre f) ≠ 0 →
+                                  ∀ (r a b : ℕ) (hr : 2 ≤ r), Standard.Filtration.d ⋯ r a (a + b) hr = 0 :=
+fun cw wi iso nn pos s ss f x ke kb kf se sb sf hc hp ne =>
+  let c := Standard.Singular.Theta.cartan Standard.Singular.Theta.chain Standard.Singular.Theta.multiplicative iso;
+  let_fun hf := Standard.transferFinite (fun i => (c.e (R6.SerreSpaces.fibre f) i).symm) hc;
+  let_fun nz :=
+    Eq.mpr (id (congrArg (fun _a => _a ≠ 0) (Standard.Singular.chiTransfer c.toComparison (R6.SerreSpaces.fibre f))))
+      ne;
+  let_fun result := Standard.halperinFHT cw wi iso nn pos s ss f x ke kb kf se sb ⟨sf, ⟨hf, hp⟩⟩ nz;
+  fun r a b hr => (Standard.Filtration.criterion (Standard.Filtration.canonical f.p ↑x)).mp result r a (a + b) hr
+@[reducible] def Standard.Singular.Chains : TopCat → ℕ → Type :=
+fun X n => C(Standard.Singular.simplex n, ↑X) →₀ ℚ
+def Standard.Singular.boundary : (X : TopCat) →
+  (n : ℕ) → Standard.Singular.Chains X (n + 1) →ₗ[ℚ] Standard.Singular.Chains X n :=
+fun X n =>
+  Finsupp.linearCombination ℚ fun u => ∑ i, (-1) ^ ↑i • Standard.Singular.gen (u.comp (Standard.Singular.face i))
+@[reducible] def Standard.Singular.Homology : TopCat → ℕ → Type :=
+fun X n => ↥(Standard.Singular.cyclesC X n) ⧸ Standard.Singular.relationsC X n
+def Standard.Singular.homEll : TopCat → Prop :=
+fun X =>
+  SimplyConnectedSpace ↑X ∧
+    Standard.finiteFamily (Standard.Singular.Homology X) ∧ ∀ (x : ↑X), Standard.finiteFamily (Standard.ratPi X x)
+def Standard.Singular.homEulerLaw : Prop :=
+∀ (X : TopCat), Standard.cellular X → Standard.Singular.homEll X → 0 ≤ Standard.Singular.homEuler X
+def Standard.Singular.homPresentation : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain → Prop :=
+fun iso =>
+  ∀ (X : TopCat),
+    Standard.cellular X →
+      Standard.Singular.homEll X →
+        0 < Standard.Singular.homEuler X →
+          ∃ k w d f,
+            (∀ (i : Fin k), 0 < w i) ∧
+              (∀ (i : Fin k), Even (w i)) ∧
+                (∀ (i : Fin k), 0 < d i) ∧
+                  (∀ (i : Fin k), MvPolynomial.IsWeightedHomogeneous w (f i) (d i)) ∧
+                    ∃ e,
+                      ∀ (n : ℕ),
+                        Submodule.map e.toLinearMap (R6.HilbertPiece.piece w (Ideal.span (Set.range f)) ↑n) =
+                          LinearMap.range (Standard.Singular.incS X n)
+def Standard.Based.serreProduct : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain →
+  Standard.Based.Homology → Prop :=
+fun cmp s =>
+  ∀ (g : R6.SerreSpaces.Fibration) (y : ↑(R6.SerreSpaces.fibre g)) (p : PathConnectedSpace ↑(R6.SerreSpaces.fibre g)),
+    Standard.SerreLifting.ConditionR g.p →
+      Standard.Based.ConstantSystems g.base →
+        (∀ (j : ℕ), Module.Finite ℚ (Standard.Based.HV y j)) → Nonempty (Standard.Based.SingleProduct cmp s g y p)
+structure Standard.Based.SingleProduct (cmp : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain)
+  (s : Standard.Based.Homology) (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f))
+  (c : PathConnectedSpace ↑(R6.SerreSpaces.fibre f)) : Type
+number of parameters: 5
+fields:
+  Standard.Based.SingleProduct.iso : TensorProduct ℚ (Standard.Based.Gr (Standard.Based.basePoint f))
+        (Standard.Based.Gr (Standard.Based.fibrePoint f x c)) ≃ₗ[ℚ]
+      Standard.Vertex.sumV f.p (↑x) 2
+  Standard.Based.SingleProduct.bigraded : ∀ (i n : ℕ),
+      Submodule.map (↑self.iso) (Standard.Based.bi (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c) i n) =
+        LinearMap.range (Standard.Vertex.put f.p (↑x) 2 i n)
+  Standard.Based.SingleProduct.cup : ∀ (i j m n : ℕ) (a : Standard.Vertex.page f.p (↑x) 2 i m)
+      (b : Standard.Vertex.page f.p (↑x) 2 j n),
+      self.iso
+          ((-1) ^ ((m - i) * j) •
+            ((Standard.Based.bilinear ⋯ s (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c))
+                (self.iso.symm ((Standard.Vertex.put f.p (↑x) 2 i m) a)))
+              (self.iso.symm ((Standard.Vertex.put f.p (↑x) 2 j n) b))) =
+        (Standard.Vertex.put f.p (↑x) 2 (i + j) (m + n)) (Standard.Vertex.product f.p (↑x) 2 i j m n a b)
+constructor:
+  Standard.Based.SingleProduct.mk {cmp : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain}
+    {s : Standard.Based.Homology} {f : R6.SerreSpaces.Fibration} {x : ↑(R6.SerreSpaces.fibre f)}
+    {c : PathConnectedSpace ↑(R6.SerreSpaces.fibre f)}
+    (iso :
+      TensorProduct ℚ (Standard.Based.Gr (Standard.Based.basePoint f))
+          (Standard.Based.Gr (Standard.Based.fibrePoint f x c)) ≃ₗ[ℚ]
+        Standard.Vertex.sumV f.p (↑x) 2)
+    (bigraded :
+      ∀ (i n : ℕ),
+        Submodule.map (↑iso) (Standard.Based.bi (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c) i n) =
+          LinearMap.range (Standard.Vertex.put f.p (↑x) 2 i n))
+    (cup :
+      ∀ (i j m n : ℕ) (a : Standard.Vertex.page f.p (↑x) 2 i m) (b : Standard.Vertex.page f.p (↑x) 2 j n),
+        iso
+            ((-1) ^ ((m - i) * j) •
+              ((Standard.Based.bilinear ⋯ s (Standard.Based.basePoint f) (Standard.Based.fibrePoint f x c))
+                  (iso.symm ((Standard.Vertex.put f.p (↑x) 2 i m) a)))
+                (iso.symm ((Standard.Vertex.put f.p (↑x) 2 j n) b))) =
+          (Standard.Vertex.put f.p (↑x) 2 (i + j) (m + n)) (Standard.Vertex.product f.p (↑x) 2 i j m n a b)) :
+    Standard.Based.SingleProduct cmp s f x c
 theorem Standard.halperinSources : Standard.CWApprox →
   Standard.Singular.Hatcher →
     ∀ (iso : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain),

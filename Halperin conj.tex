@@ -1036,7 +1036,7 @@ with all $\deg y_i$ positive and even and $g_1,\ldots,g_m$ a homogeneous regular
 \end{enumerate}
 \end{theorem}
 
-{For the inequalities and the equivalence of \textup{(i)} and \textup{(ii)}, see \cite[Theorem~2.75(2),(5), p.~85]{FOT}. For \textup{(i)} implying \textup{(iii)}, see \cite[Section~1, immediately before (1.1)]{Amann}, \cite[Remark~4.5, p.~2286]{AK} and \cite[Definition~2.1 and Example~2.3]{KW}. The last two references point to \cite[Proposition~32.10, p.~444]{FHT} for the algebraic structure result. Conversely, \textup{(iii)} makes the cohomology purely even, so $\chi(X)=\dim_{\Q} H^*(X)>0$.}
+{For the inequalities and the equivalence of \textup{(i)} and \textup{(ii)}, see \cite[Theorem~2.75(2),(5), p.~85]{FOT}. For \textup{(i)} implying \textup{(iii)}, see \cite[Section~1, immediately before (1.1)]{Amann}, \cite[Remark~4.5, p.~2286]{AK} and \cite[Definition~2.1 and Example~2.3]{KW}. See also \cite[Proposition~32.16, pp.~447--448]{FHT} for spaces and \cite[Proposition~32.10, p.~444]{FHT} for Sullivan algebras. Conversely, \textup{(iii)} makes the cohomology purely even, so $\chi(X)=\dim_{\Q} H^*(X)>0$.}
 
 A first nonzero differential in the Serre spectral sequence would give a negative-degree derivation of the cohomology of the fibre. We make this step explicit for the purely even algebras in \eqref{cohom}, following \cite[Lemma~(2.5)(a), pp.~332--333]{Meier}. This will let us apply Main Theorem~A without a finite type assumption on the base.\leadinto
 \begin{lemma}\label{meierlemma}
@@ -1759,7 +1759,7 @@ Main Theorem A &
 Main Theorem B &
 \href{https://github.com/GuoruiMaGRM/Halperin-Conjecture/blob/main/Statements.lean\#L56-L62}{\texttt{R6.Statements.mainB}}\\
 Halperin conjecture &
-\href{https://github.com/GuoruiMaGRM/Halperin-Conjecture/blob/main/Standard/Literature.lean\#L11-L16}{\texttt{Standard.halperinSources}}
+\href{https://github.com/GuoruiMaGRM/Halperin-Conjecture/blob/main/Standard/Sources.lean\#L11-L16}{\texttt{Standard.halperinFHT}}
 \end{tabular}
 
 \smallskip\noindent
@@ -1773,9 +1773,9 @@ The Lean sources and verification records are available at
 
 \smallskip\noindent
 \textit{Halperin conjecture.} The proof of collapse at $E_2$ for simply connected compactly generated Hausdorff spaces is formalized in Lean modulo the seven classical topological results below. The theorem
-\href{https://github.com/GuoruiMaGRM/Halperin-Conjecture/blob/main/Standard/Literature.lean\#L20-L38}{\texttt{Standard.collapseFromSources}}
+\href{https://github.com/GuoruiMaGRM/Halperin-Conjecture/blob/main/Standard/Sources.lean\#L19-L37}{\texttt{Standard.collapseFHT}}
 states explicitly that $d_r^{a,b}=0$ for all $r\ge2$ and $a,b\ge0$.
-We list the hypotheses of \texttt{Standard.halperinSources} in order, omitting the prefix \texttt{Standard.} Coefficients are rational throughout.
+We list the hypotheses of \texttt{Standard.halperinFHT} in order, omitting the prefix \texttt{Standard.} Coefficients are rational throughout.
 
 \begin{enumerate}
 \item \emph{CW approximation} (\texttt{CWApprox}).
@@ -1787,22 +1787,23 @@ A weak homotopy equivalence between path-connected spaces induces an isomorphism
 \item \emph{Cubical comparison} (\texttt{Singular.Theta.Isomorphism}).
 The map from cubical to ordinary singular cohomology induced by precomposing singular simplices with Serre's maps $\theta_n\colon [0,1]^n\to\Delta^n$ is bijective in each degree. Serre states this without proof in the unnumbered comparison paragraph \cite[Chap.~II, Section~1, p.~442]{Serre}. For a related comparison of normalized chains see Kaufmann and Medina-Mardones \cite[Corollary~17]{KMM}. Here we use all singular simplices and Serre's last-coordinate convention for cubical degeneracies. Lean proves naturality and compatibility with the coboundary and cup product, and deduces associativity on cohomology from the Alexander--Whitney formula.
 
-\item \emph{Nonnegativity of the Euler characteristic} (\texttt{Singular.EulerLaw}).
+\item \emph{Nonnegativity of the Euler characteristic} (\texttt{Singular.homEulerLaw}).
 A simply connected rationally elliptic CW complex $X$ satisfies $\chi(X)\ge0$.
-See F\'elix, Oprea and Tanr\'e \cite[Definition~2.73 and Theorem~2.75(2), pp.~84--85]{FOT}.
+See F\'elix, Halperin and Thomas \cite[Proposition~32.16, pp.~447--448]{FHT} and F\'elix, Oprea and Tanr\'e \cite[Theorem~2.75(2), p.~85]{FOT}.
+In items~4 and~5 we use the finite-dimensional rational homology convention of \cite[Section~32(e)]{FHT}. Lean proves $H^n(X;\Q)\cong H_n(X;\Q)^*$ by evaluation on singular chains and deduces the equivalence of the two finiteness conditions and equality of the Euler characteristics.
 
-\item \emph{Structure in positive Euler characteristic} (\texttt{Singular.Presentation}).
-If $X$ is as in item~4 and $\chi(X)>0$, then $H^*(X;\Q)$ has a graded algebra presentation with $m$ generators of positive even degrees and $m$ homogeneous relations of positive degrees. This is the part of Theorem~\ref{structure}, \textup{(i)} $\Rightarrow$ \textup{(iii)}, used here. See Amann and Kennard \cite[Remark~4.5]{AK}, Amann \cite[Section~1, immediately before (1.1)]{Amann} and Kennard and Wu \cite[Definition~2.1 and Example~2.3]{KW} for the space-level statement, and F\'elix, Halperin and Thomas \cite[Proposition~32.10, p.~444]{FHT} for the underlying algebraic result. Lean proves that the product is independent of the cocycle representatives and derives regularity from the presentation and finite dimensionality.
+\item \emph{Structure in positive Euler characteristic} (\texttt{Singular.homPresentation}).
+If $X$ is as in item~4 and $\chi(X)>0$, then $H^*(X;\Q)$ has a graded algebra presentation with $m$ generators of positive even degrees and $m$ homogeneous relations of positive degrees. We use \cite[Proposition~32.16, \textup{(i)}$\Rightarrow$\textup{(ii)}, pp.~447--448]{FHT}, the space-level form of \cite[Proposition~32.10, p.~444]{FHT}. Lean proves that the Alexander--Whitney formula determines the product uniquely and derives regularity from the presentation and finite dimensionality.
 
 \item \emph{Fixed vertices} (\texttt{Based.Homology}).
 For a path-connected space with a chosen point, inclusion of the subcomplex of singular cubical chains generated by cubes with all vertices at that point induces an isomorphism on homology. See Serre \cite[Chap.~II, Section~3, p.~444, opening paragraphs]{Serre}, an unnumbered assertion. Lean proves the corresponding cohomology isomorphism and its compatibility with cup products.
 
-\item \emph{The multiplicative second page} (\texttt{Based.prop8}).
-For a fibration satisfying Serre's condition~(R) with path-connected base $B$ and fibre $X$, suppose that the local coefficient systems are trivial and that each $H^b(X;\Q)$ is finite dimensional. In the fixed-vertex convention of Serre \cite[Chap.~II, Sections~3--4, pp.~444--446]{Serre}, there is a bigraded algebra isomorphism
+\item \emph{The multiplicative second page} (\texttt{Based.serreProduct}).
+For a fibration satisfying Serre's condition~(R) with path-connected base $B$ and fibre $X$, suppose that every local system on $B$ is trivial and that each $H^b(X;\Q)$ is finite dimensional. In the fixed-vertex convention of Serre \cite[Chap.~II, Sections~3--4, pp.~444--446]{Serre}, there is a bigraded algebra isomorphism
 \[
  H^a(B;\Q)\otimes_{\Q}H^b(X;\Q)\cong E_2^{a,b},
 \]
-with sign $(-1)^{ba'}$ in multiplication by a class of bidegree $(a',b')$. See Serre \cite[Chap.~II, Section~8, Proposition~6, formula~(5), Lemma~6 and Theorem~3, pp.~454--456]{Serre} for the product with local coefficients and \cite[Chap.~II, Section~10(b), Proposition~8, pp.~458--459]{Serre} for the tensor product description. Lean verifies condition~(R), proves triviality of the local systems from simple connectivity of $B$ and transfers the bigrading and product to the ordinary cohomology of the base and fibre.
+with sign $(-1)^{ba'}$ in multiplication by a class of bidegree $(a',b')$. See Serre \cite[Chap.~II, Section~8, Proposition~6, formula~(5), Lemma~6 and Theorem~3, pp.~454--456]{Serre} for the product with local coefficients and \cite[Chap.~II, Section~10(b), Proposition~8, pp.~458--459]{Serre} for the tensor product description. Lean verifies condition~(R), proves triviality of the local systems from simple connectivity of $B$ and transfers the bigrading and product to ordinary cohomology. It also proves that the products of homogeneous pure tensors determine the bilinear multiplication uniquely.
 \end{enumerate}
 
 \bigskip\noindent
