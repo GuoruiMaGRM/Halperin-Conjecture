@@ -1,0 +1,11 @@
+PrintedOrder.collapseOrder (cw : CWApprox) (wi : Singular.Hatcher)
+  (iso : Singular.Theta.Isomorphism Singular.Theta.chain) (nn : Singular.homEulerLaw)
+  (pos : Singular.homPresentation iso) (sv : FreeCubes.fixedVertices) (ss : SerreEight.source) (f : Fibration)
+  (x : ↑(fibre f)) (ke : kSpace f.total) (kb : kSpace f.base) (se : SimplyConnectedSpace ↑f.total)
+  (sb : SimplyConnectedSpace ↑f.base) (sf : SimplyConnectedSpace ↑(fibre f))
+  (hc : Module.Finite ℚ (DirectSum ℕ (Singular.S (fibre f))))
+  (hp : Module.Finite ℚ (DirectSum ℕ (PrintedOrder.RightPi (fibre f) x))) (ne : Singular.chi (fibre f) ≠ 0) (r a b : ℕ)
+  (hr : 2 ≤ r) : d ⋯ r a (a + b) hr = 0
+'PrintedOrder.pureOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrintedOrder.ellipticOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrintedOrder.collapseOrder' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,15 +4,17 @@
 
 [Read the paper](Halperin%20conj.pdf) · [LaTeX source](Halperin%20conj.tex) · [Reverse audit](AUDIT.md)
 
-Let $X \to E \to B$ be a Serre fibration of simply connected spaces. If $X$ is rationally elliptic and $\chi(X) \ne 0$, the rational cohomology Serre spectral sequence collapses at $E_2$.
+Let $X \to E \to B$ be a Serre fibration of simply connected compactly generated Hausdorff spaces. If $X$ is rationally elliptic and $\chi(X) \ne 0$, the rational cohomology Serre spectral sequence collapses at $E_2$.
 
-The forward proof of collapse is **formalized in Lean modulo explicitly stated classical topological results**. The [source-level theorem](Standard/Sources.lean) takes seven explicit propositions. Two of them are consequences of the same proposition of Félix, Halperin and Thomas. Lean proves the passage between finite rational homology and finite rational cohomology. The vanishing theorems for weighted Artinian complete intersections are proved independently of these topological inputs.
+The forward proof of collapse is **formalized in Lean modulo explicitly stated classical topological results**. The [source-level theorem](Standard/Paper.lean) takes seven explicit propositions. Two of them are consequences of the same proposition of Félix, Halperin and Thomas. Lean proves the passage between finite rational homology and finite rational cohomology. The vanishing theorems for weighted Artinian complete intersections are proved independently of these topological inputs.
 
 | Paper | Lean declaration |
 | --- | --- |
 | Main Theorem A | [R6.Statements.mainA](Statements.lean#L52-L54) |
 | Main Theorem B | [R6.Statements.mainB](Statements.lean#L56-L62) |
-| Halperin conjecture | [Standard.halperinFHT and Standard.collapseFHT](Standard/Sources.lean) |
+| Halperin conjecture | [Standard.halperinPaper and Standard.collapsePaper](Standard/Paper.lean) |
+
+The [printed-order test](audit/PrintedOrder.lean) uses the tensor factors in the order of (A.2) and checks the rational homotopy hypothesis at a single basepoint. See the [Lean output](audit/results/PrintedOrder.txt).
 
 [Independent statement checks](audit/Check.lean#L143) use the integer grading, the dimension threshold and ordinary singular cohomology of the fibre. The last check proves vanishing in column $a$ and total degree $a+b$ for every $a,b$ and every $r$ from 2 onward.
 
@@ -27,7 +29,8 @@ flowchart TD
   H --> R["The fibre has no<br/>negative derivations"]
   M --> T["Identify page 2 and<br/>remove the tensor sign"]
   M --> P["Descend the cup product and<br/>advance across zero differentials"]
-  T --> S["7 · Multiplicative Serre theorem"]
+  T --> N["Split the local coefficient complex<br/>and distribute tensor products over sums"]
+  N --> S["7 · Serre II §8<br/>Proposition 6 and Theorem 3"]
   T --> J["Fixed-vertex restriction<br/>and tensor products"]
   J --> K["6 · Fixed-vertex homology"]
   T --> W["Trivialize local systems"]
@@ -86,13 +89,13 @@ See the [reverse audit](AUDIT.md) for the quantifiers, cochain conventions and v
 | Main Theorem A | [`R6.Statements.mainA`](Statements.lean) | A derivation of strictly negative weight vanishes in characteristic zero. |
 | Main Theorem B | [`R6.Statements.mainB`](Statements.lean) | The same conclusion holds in characteristic $p$ above the ratio of the products of relation degrees and variable weights. [The length formula](LengthFormula.lean) identifies that ratio with the dimension. |
 | Ramification criterion | [`R6.BranchTheorem.tame`](BranchTheorem.lean) | A separate sufficient condition using an admissible order of the equations. |
-| Collapse | [`Standard.halperinFHT`](Standard/Sources.lean) | The seven inputs imply [`Standard.Conjecture`](Standard/Serre.lean). [Check.lean](audit/Check.lean) spells out the hypotheses and asks Lean for the actual zero maps. |
+| Collapse | [`Standard.halperinPaper`](Standard/Paper.lean) | The seven inputs imply [`Standard.Conjecture`](Standard/Serre.lean). [Check.lean](audit/Check.lean) spells out the hypotheses and asks Lean for the actual zero maps. |
 
 The topological statement uses small compactly generated Hausdorff spaces, with [cube lifting and the actual fibre](SerreSpaces.lean). Rational ellipticity means finite total rational cohomology and finite total rational homotopy in degrees at least two. No finite-type assumption is imposed on the base. In [the filtration](Standard/Filtration.lean), column $i$ and total degree $n$ index bidegree $(i,n-i)$. The conclusion concerns every $r \ge 2$. It asserts neither a splitting of the cohomology ring of the total space nor the converse implication in Appendix A. The separate historical endpoint for surjectivity of restriction has additional hypotheses.
 
 ## The seven external results
 
-The numbering agrees with the paper and the first seven arguments of [`Standard.collapseFHT`](Standard/Sources.lean#L19-L37). The two unnumbered assertions in Serre are identified by section and page. The [original paper](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre.pdf) also specifies the filtration, signs and product used in the last row.
+The numbering agrees with the paper and the first seven arguments of [`Standard.collapsePaper`](Standard/Paper.lean#L28-L48). The two unnumbered assertions in Serre are identified by section and page. The [original paper](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre.pdf) also specifies the filtration, signs and product used in the last row.
 
 | No. | Exact input | Mathematical content and source |
 | --- | --- | --- |
@@ -101,13 +104,16 @@ The numbering agrees with the paper and the first seven arguments of [`Standard.
 | 3 | [`Singular.Theta.Isomorphism chain`](Standard/Theta.lean) | Bijectivity of the map on cohomology induced by the explicit cube-to-simplex map. Serre, Ch. II, §1, p. 442, comparison paragraph. Serre states bijectivity there without giving its proof. |
 | 4 | [`Singular.homEulerLaw`](Standard/FHT.lean) | Nonnegative Euler characteristic of a simply connected elliptic CW complex. [Félix–Halperin–Thomas, Rational Homotopy Theory](https://link.springer.com/book/10.1007/978-1-4613-0105-9), §32(e), Proposition 32.16, pp. 447–448, first inequality. See also [Félix–Oprea–Tanré](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/tanre.pdf), Definition 2.73 and Theorem 2.75(2), pp. 84–85. |
 | 5 | [`Singular.homPresentation iso`](Standard/FHT.lean) | For such a space with positive Euler characteristic, use the graded presentation on positive even generators with equally many homogeneous relations from Félix–Halperin–Thomas, Proposition 32.16 (i) ⇒ (ii), pp. 447–448. Proposition 32.10, p. 444, concerns Sullivan algebras. |
-| 6 | [`Based.Homology`](Standard/VertexChains.lean) | For a path-connected space, inclusion of cubes with all vertices fixed induces an isomorphism on homology. Serre, Ch. II, §3, p. 444, unnumbered assertion, used over the rationals. |
-| 7 | [`Based.serreProduct iso s`](Standard/OneProduct.lean) | The multiplicative bigraded second page with fixed vertices. Serre, Ch. II, §§3–4, pp. 444–446, §8, Proposition 6, equation (5) and Theorem 3, pp. 454–456, §10(b), Proposition 8, pp. 458–459, field case with degreewise finite fibre cohomology. |
+| 6 | [`FreeCubes.fixedVertices`](Standard/FreeBoundary.lean) | Inclusion of the fixed-vertex subcomplex induces a homology isomorphism. Serre, II §3, p. 444, unnumbered assertion. The chains here are free on cubes modulo degeneracies. |
+| 7 | [`SerreEight.source`](Standard/SerreEight.lean) | For simply connected base and path-connected fibre use the fibre cohomology systems of Serre II §3, Proposition 2 and the subsequent cohomology observation (pp. 444–445), the filtration of §4, and the same identification in §8, Proposition 6 and Theorem 3 (formula (5) and Lemma 6, pp. 454–456). This is the local coefficient statement. The tensor product conclusion of §10(b), Proposition 8, pp. 458–459, is derived for the rational case needed here. |
 
 ### How the statements are connected
 
 * [Singular chains](Standard/SingularChains.lean) are finite rational combinations of simplices. [Evaluation](Standard/SingularDuality.lean) identifies cohomology with the dual of homology in each degree, including degree zero. Lean derives finite dimensionality in both directions, eventual vanishing and equality of the Euler sums. [FHT](Standard/FHT.lean) uses these results for inputs 4 and 5.
-* Input 7 refers to one [fixed product](Standard/OneProduct.lean). [Uniqueness on pure tensors](Standard/ProductUniqueness.lean) proves the version quantified over all products with that formula. Independently, `Singular.canonicalProduct` proves that the Alexander–Whitney formula specifies a unique multiplication on the singular direct sum.
+* [Change of basepoint](Standard/Change.lean) uses [a cubical collar](Standard/Collar.lean) and [homotopies with moving boundary](Standard/Moving.lean). [Total finiteness](Standard/TotalFinite.lean) is equivalent to degreewise finiteness and eventual vanishing. The [public theorem](Standard/Paper.lean) tests homotopy at one point and derives compact generation of the fibre.
+* [FreeCubes](Standard/FreeCubes.lean) and [FreeBoundary](Standard/FreeBoundary.lean) identify free cubical chains modulo degeneracy with finite sums of evaluations. The identification preserves the boundary, fixed vertices and the filtration.
+* [Local systems](Standard/Monodromy.lean) are represented at the fixed vertex by the action of the fundamental group on each actual fibre cohomology group. [Cocycles](Standard/Coefficient.lean) and [coboundaries](Standard/CoeffRel.lean) split into scalar coordinates for finite coefficients. [Identification](Standard/Identification.lean) descends the map on cocycles. [LocalProduct](Standard/LocalProduct.lean) computes the local cup on simple coefficients.
+* [Assemble](Standard/Assemble.lean) and [Shift](Standard/Shift.lean) recover the two gradings. [FromSerre](Standard/FromSerre.lean) extends the product calculation by linearity. [ProductUniqueness](Standard/ProductUniqueness.lean) connects it to the earlier interface. The separate check `Singular.canonicalProduct` proves uniqueness of the singular multiplication.
 
 * The [comparison](Standard/Theta.lean) uses all singular simplices and Serre’s [last-coordinate normalization](Standard/Cubes.lean). Lean proves [the differential formula](Standard/ThetaBoundary.lean) and [the cup formula](Standard/ThetaCup.lean). Naturality follows by composition. [Associativity](Standard/Associativity.lean) on cubical cohomology follows by injectivity from the Alexander–Whitney formula. Cochain associativity for arbitrary cubes is no longer needed.
 * The singular [Leibniz rule](Standard/AWRule.lean) and [independence of representatives](Standard/AWProduct.lean) give the cup formula for arbitrary cohomology representatives in [Presentation](Standard/Presentation.lean). The external presentation is a graded algebra isomorphism. It has no field specifying a product on representatives.
@@ -124,9 +130,10 @@ lake update
 lake exe cache get
 lake build
 lake env lean audit/Check.lean
+lake env lean audit/PrintedOrder.lean
 lake env python3 audit/verify26.py
 ```
 
 The last command also builds the auxiliary audit modules, runs four batches of axiom checks and verifies [ten convention tests](audit/SerreConvention.lean) separately. The [test output](audit/results/SerreConvention.txt) includes the definition and the axiom dependencies. On a memory-limited machine set `max_workers=1` in [verify26.py](audit/verify26.py). To check the downloaded files, run `sha256sum --check SHA256SUMS` before rebuilding.
 
-The audit covers 214 project modules and [973 named theorems](audit/results/Names.txt), including intermediate and historical results. The independent tests in [Check.lean](audit/Check.lean) test collapse and the explicit Frobenius bound. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.
+The audit covers 231 project modules and [1041 named theorems](audit/results/Names.txt), including intermediate and historical results. The independent tests in [Check.lean](audit/Check.lean) test collapse and the explicit Frobenius bound. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.

@@ -461,3 +461,64 @@ Standard.Singular.canonicalProduct (iso : Singular.Theta.Isomorphism Singular.Th
 'Standard.Singular.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Singular.finiteTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.Singular.eulerEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard.collapsePaper (cw : CWApprox) (wi : Singular.Hatcher) (iso : Singular.Theta.Isomorphism Singular.Theta.chain)
+  (nn : Singular.homEulerLaw) (pos : Singular.homPresentation iso) (sv : FreeCubes.fixedVertices)
+  (ss : SerreEight.source) (f : Fibration) (x : ↑(fibre f)) (ke : kSpace f.total) (kb : kSpace f.base)
+  (se : SimplyConnectedSpace ↑f.total) (sb : SimplyConnectedSpace ↑f.base) (sf : SimplyConnectedSpace ↑(fibre f))
+  (hc : Module.Finite ℚ (DirectSum ℕ (Singular.S (fibre f)))) (hp : Module.Finite ℚ (DirectSum ℕ (ratPi (fibre f) x)))
+  (ne : Singular.chi (fibre f) ≠ 0) (r a b : ℕ) (hr : 2 ≤ r) : d ⋯ r a (a + b) hr = 0
+'Standard.collapsePaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Standard.FreeCubes.fixedVertices : Prop :=
+∀ (X : TopCat) (x : ↑X),
+  PathConnectedSpace ↑X →
+    ∀ (n : ℕ),
+      (∀ c ∈ FreeCubes.closed X n,
+          ∃ b ∈ FreeCubes.sub (based x), b ∈ FreeCubes.closed X n ∧ c - b ∈ LinearMap.range (FreeCubes.boundary X n)) ∧
+        ∀ b ∈ FreeCubes.sub (based x),
+          b ∈ LinearMap.range (FreeCubes.boundary X n) →
+            b ∈ Submodule.map (FreeCubes.boundary X n) (FreeCubes.sub (based x))
+def Standard.SerreEight.source : Prop :=
+∀ (g : Fibration) (y : ↑(fibre g)),
+  PathConnectedSpace ↑(fibre g) →
+    SerreLifting.ConditionR g.p → SimplyConnectedSpace ↑g.base → ∃ T A, SerreEight.TheoremThree g y T A
+def Standard.SerreEight.TheoremThree : (f : Fibration) →
+  (x : ↑(fibre f)) → (T : SerreEight.Systems f x) → SerreEight.PropositionSix f x T → Prop :=
+fun f x T A =>
+  ∀ (i q j t : ℕ) (a : ↥(Coeff.localCycles (T q) i)) (d : ↥(Coeff.localCycles (T t) j))
+    (c : ↥(Coeff.localCycles (T (q + t)) (i + j))),
+    Coeff.localCup (T t) ↑a ↑d ↑c →
+      (Vertex.put f.p (↑x) 2 (i + j) (i + q + (j + t)))
+          (Vertex.product f.p (↑x) 2 i j (i + q) (j + t) ((A i q).send a) ((A j t).send d)) =
+        (-1) ^ (q * j) • (Vertex.put f.p (↑x) 2 (i + j) (i + j + (q + t))) ((A (i + j) (q + t)).send c)
+structure Standard.Coeff.Identification {B : TopCat} {b : ↑B} {M : Type} [AddCommGroup M] [Module ℚ M]
+  (T : Coeff.System b M) (i : ℕ) (E : Type) [AddCommGroup E] [Module ℚ E] : Type
+number of parameters: 10
+fields:
+  Standard.Coeff.Identification.send : ↥(Coeff.localCycles T i) →ₗ[ℚ] E
+  Standard.Coeff.Identification.onto : Function.Surjective ⇑self.send
+  Standard.Coeff.Identification.kernel : ∀ (a : ↥(Coeff.localCycles T i)), self.send a = 0 ↔ Coeff.localExact T i ↑a
+constructor:
+  Standard.Coeff.Identification.mk {B : TopCat} {b : ↑B} {M : Type} [AddCommGroup M] [Module ℚ M] {T : Coeff.System b M}
+    {i : ℕ} {E : Type} [AddCommGroup E] [Module ℚ E] (send : ↥(Coeff.localCycles T i) →ₗ[ℚ] E)
+    (onto : Function.Surjective ⇑send)
+    (kernel : ∀ (a : ↥(Coeff.localCycles T i)), send a = 0 ↔ Coeff.localExact T i ↑a) : Coeff.Identification T i E
+Standard.Coeff.relation {B : TopCat} (b : ↑B) (M : Type) [AddCommGroup M] [Module ℚ M] [Module.Finite ℚ M] (i : ℕ)
+  (a : ↥(Coeff.cycles b M i)) : a ∈ LinearMap.ker (Coeff.classes b M i) ↔ Coeff.exactV b M i ↑a
+Standard.Coeff.unique {B : TopCat} {b : ↑B} {M : Type} [AddCommGroup M] [Module ℚ M] (h : SimplyConnectedSpace ↑B)
+  (T U : Coeff.System b M) : T = U
+Standard.Coeff.simpleCup {B X : TopCat} {b : ↑B} {x : ↑X} {i j q t : ℕ} (h : SimplyConnectedSpace ↑B)
+  (T : Coeff.System b (Based.HV x t)) (a : ↥(Based.ZV b i)) (d : ↥(Based.ZV b j)) (c : ↥(Based.ZV b (i + j)))
+  (hc : ↑c = cup ↑a ↑d) (v : ↥(Based.ZV x q)) (w : ↥(Based.ZV x t)) (z : ↥(Based.ZV x (q + t))) (hz : ↑z = cup ↑v ↑w) :
+  Coeff.localCup T (fun u => ↑a u • (Based.RV x q).mkQ v) (fun u => ↑d u • (Based.RV x t).mkQ w) fun u =>
+    ↑c u • (Based.RV x (q + t)).mkQ z
+Standard.FreeCubes.equiv (X : TopCat) (n : ℕ) : FreeCubes.Cb X n ≃ₗ[ℚ] ↥(Based.allC X n)
+Standard.FreeCubes.filtered {X B : TopCat} {n : ℕ} (p : C(↑X, ↑B)) (x : ↑X) (k : ℕ) (c : FreeCubes.Cb X n) :
+  ((FreeCubes.realize X n) c ∈ Based.chains fun u => based x u ∧ first p u k) ↔
+    c ∈ FreeCubes.sub fun u => based x u ∧ first p u k
+Standard.FreeCubes.chain {X : TopCat} {n : ℕ} (c : FreeCubes.Cb X (n + 1)) :
+  (FreeCubes.realize X n) ((FreeCubes.boundary X n) c) = (Based.bd X n) ((FreeCubes.realize X (n + 1)) c)
+Standard.Collar.changeRat {X : TopCat} {x y : ↑X} (p : Path x y) (i : ℕ) : ratPi X x i ≃ₗ[ℚ] ratPi X y i
+Standard.finiteDirect (V : ℕ → Type) [(n : ℕ) → AddCommGroup (V n)] [(n : ℕ) → Module ℚ (V n)] :
+  Module.Finite ℚ (DirectSum ℕ V) ↔ finiteFamily V
+Standard.SerreEight.propositionEight (law : SerreEight.source) (cmp : Singular.Theta.Isomorphism Singular.Theta.chain)
+  (s : Based.Homology) : Based.serreProduct cmp s

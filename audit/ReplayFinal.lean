@@ -44,7 +44,7 @@ def main (args : List String) : IO Unit := do
     if !ci.isUnsafe && !ci.isPartial then
       unless (checked.toKernelEnv.find? name).isSome do throw <| IO.userError s!"absent {name}"
   IO.println s!"Previously present entries with identical types: {duplicates}"
-  for n in [`Standard.collapseFHT, `Standard.halperinFHT, `Standard.Singular.canonicalProduct, `Standard.collapseFromSources, `Standard.halperinSources, `R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperin1951, `Standard.halperinLiterature, `Standard.halperin26,
+  for n in [`Standard.collapsePaper, `Standard.halperinPaper, `Standard.FreeCubes.filtered, `Standard.Coeff.unique, `Standard.collapseFHT, `Standard.halperinFHT, `Standard.Singular.canonicalProduct, `Standard.collapseFromSources, `Standard.halperinSources, `R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperin1951, `Standard.halperinLiterature, `Standard.halperin26,
             `Standard.Filtration.stable, `Standard.deltaNormalized, `Standard.cupNormalized, `Standard.finalCollapse, `Standard.finalHalperin, `Standard.finalDifferentials, `Standard.finalSurjective, `Standard.leibniz, `Standard.Filtration.pageRule, `Standard.Filtration.backMul,
             `R6.Statements.mainA, `R6.Statements.mainB, `R6.HalperinConditional.halperin,
             `R6.HalperinConditional.restriction, `R6.CochainMeier.fibreRestriction,
@@ -91,6 +91,57 @@ def main (args : List String) : IO Unit := do
       unless st.visited.contains `Standard.sideDegenerate do
         throw <| IO.userError s!"missing final-coordinate calculation for {n}"
       IO.println "  reaches Standard.sideDegenerate"
+    if n == `Standard.collapsePaper then
+      for dep in [`Standard.halperinPaper,
+          `Standard.halperinFHT,
+          `Standard.finiteDirect,
+          `Standard.atEveryPoint,
+          `Standard.Collar.changeRat,
+          `Standard.Collar.changeGroup,
+          `Standard.Collar.Moves.join,
+          `Standard.Collar.Moves.endpoints,
+          `Standard.fibreCompactlyGenerated,
+          `Standard.FreeCubes.transport,
+          `Standard.FreeCubes.chain,
+          `Standard.FreeCubes.inject,
+          `Standard.FreeCubes.bounds,
+          `Standard.FreeCubes.cyclesEq,
+          `Standard.FreeCubes.image,
+          `Standard.FreeCubes.facesEval,
+          `Standard.SerreEight.source,
+          `Standard.SerreEight.propositionEight,
+          `Standard.SerreEight.multiplicative,
+          `Standard.SerreEight.graded,
+          `Standard.SerreEight.simple,
+          `Standard.SerreEight.generate,
+          `Standard.SerreEight.negative,
+          `Standard.Shift.onto,
+          `Standard.Shift.inject,
+          `Standard.Coeff.blockPure,
+          `Standard.Coeff.coordinateD,
+          `Standard.Coeff.relation,
+          `Standard.Coeff.cyclesIff,
+          `Standard.Coeff.untwist,
+          `Standard.Coeff.trivial,
+          `Standard.Coeff.simpleCup,
+          `Standard.Coeff.scaled,
+          `Standard.Coeff.pureTensor,
+          `Standard.Coeff.onto,
+          `Standard.Based.detects,
+          `Standard.Based.trivialize,
+          `Standard.Based.productIff,
+          `Standard.ProductUniqueness.uniqueCup,
+          `Standard.Singular.finiteTotal,
+          `Standard.Singular.duality,
+          `Standard.Singular.eulerEquality,
+          `Standard.Singular.presentationIff,
+          `Standard.Singular.Theta.chain,
+          `Standard.Singular.Theta.multiplicative,
+          `Standard.SerreLifting.conditionR,
+          `Standard.Filtration.canonical,
+          `R6.MainA.vanish] do
+        unless st.visited.contains dep do throw <| IO.userError s!"missing {dep}"
+        IO.println s!"  reaches {dep}"
     if n == `Standard.Singular.canonicalProduct then
       for dep in [`Standard.ProductUniqueness.uniqueSingular, `Standard.Singular.formula] do
         unless st.visited.contains dep do throw <| IO.userError s!"missing {dep}"
@@ -220,7 +271,7 @@ def main (args : List String) : IO Unit := do
                   `Standard.Positive, `Standard.SerreTheorem, `Standard.SerreWithEdge] do
         if st.visited.contains dep then throw <| IO.userError s!"conditional test depends on {dep}"
   let names := (← IO.FS.lines "audit/results/Names.txt").map String.toName
-  unless names.size == 973 do throw <| IO.userError "unexpected theorem count"
+  unless names.size == 1041 do throw <| IO.userError "unexpected theorem count"
   let mut accum : Lean.CollectAxioms.State := {}
   for n in names do
     unless (checked.toKernelEnv.find? n).any (fun ci => ci.isTheorem) do

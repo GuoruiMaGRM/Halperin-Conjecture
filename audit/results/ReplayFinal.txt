@@ -1,4 +1,4 @@
-Modules 214, external imports 58, declarations 18240, unsafe/partial entries 14148
+Modules 231, external imports 58, declarations 18888, unsafe/partial entries 14483
 External environment contains no project module
 REPLAY Division: 14
 REPLAY Bounds: 5
@@ -218,7 +218,76 @@ REPLAY Standard.ProductUniqueness: 6
 REPLAY Standard.FHT: 24
 REPLAY Standard.OneProduct: 18
 REPLAY Standard.Sources: 2
+REPLAY Standard.Collar: 70
+REPLAY Standard.Moving: 68
+REPLAY Standard.Change: 59
+REPLAY Standard.TotalFinite: 1
+REPLAY Standard.FreeCubes: 30
+REPLAY Standard.FreeBoundary: 34
+REPLAY Standard.Coefficient: 108
+REPLAY Standard.CoeffRel: 21
+REPLAY Standard.Monodromy: 42
+REPLAY Standard.Identification: 45
+REPLAY Standard.LocalProduct: 14
+REPLAY Standard.Shift: 126
+REPLAY Standard.DetectLoops: 4
+REPLAY Standard.SerreEight: 10
+REPLAY Standard.Assemble: 11
+REPLAY Standard.FromSerre: 2
+REPLAY Standard.Paper: 3
 Previously present entries with identical types: 4
+Standard.collapsePaper: #[Quot.sound, propext, Classical.choice]
+  reaches Standard.halperinPaper
+  reaches Standard.halperinFHT
+  reaches Standard.finiteDirect
+  reaches Standard.atEveryPoint
+  reaches Standard.Collar.changeRat
+  reaches Standard.Collar.changeGroup
+  reaches Standard.Collar.Moves.join
+  reaches Standard.Collar.Moves.endpoints
+  reaches Standard.fibreCompactlyGenerated
+  reaches Standard.FreeCubes.transport
+  reaches Standard.FreeCubes.chain
+  reaches Standard.FreeCubes.inject
+  reaches Standard.FreeCubes.bounds
+  reaches Standard.FreeCubes.cyclesEq
+  reaches Standard.FreeCubes.image
+  reaches Standard.FreeCubes.facesEval
+  reaches Standard.SerreEight.source
+  reaches Standard.SerreEight.propositionEight
+  reaches Standard.SerreEight.multiplicative
+  reaches Standard.SerreEight.graded
+  reaches Standard.SerreEight.simple
+  reaches Standard.SerreEight.generate
+  reaches Standard.SerreEight.negative
+  reaches Standard.Shift.onto
+  reaches Standard.Shift.inject
+  reaches Standard.Coeff.blockPure
+  reaches Standard.Coeff.coordinateD
+  reaches Standard.Coeff.relation
+  reaches Standard.Coeff.cyclesIff
+  reaches Standard.Coeff.untwist
+  reaches Standard.Coeff.trivial
+  reaches Standard.Coeff.simpleCup
+  reaches Standard.Coeff.scaled
+  reaches Standard.Coeff.pureTensor
+  reaches Standard.Coeff.onto
+  reaches Standard.Based.detects
+  reaches Standard.Based.trivialize
+  reaches Standard.Based.productIff
+  reaches Standard.ProductUniqueness.uniqueCup
+  reaches Standard.Singular.finiteTotal
+  reaches Standard.Singular.duality
+  reaches Standard.Singular.eulerEquality
+  reaches Standard.Singular.presentationIff
+  reaches Standard.Singular.Theta.chain
+  reaches Standard.Singular.Theta.multiplicative
+  reaches Standard.SerreLifting.conditionR
+  reaches Standard.Filtration.canonical
+  reaches R6.MainA.vanish
+Standard.halperinPaper: #[Quot.sound, propext, Classical.choice]
+Standard.FreeCubes.filtered: #[propext, Quot.sound, Classical.choice]
+Standard.Coeff.unique: #[propext, Classical.choice, Quot.sound]
 Standard.collapseFHT: #[Quot.sound, propext, Classical.choice]
   reaches Standard.halperinFHT
   reaches Standard.halperinSources
@@ -551,5 +620,5 @@ Standard.cupFiltered: #[propext, Quot.sound, Classical.choice]
   reaches Standard.sideDegenerate
 Standard.Filtration.pageSquared: #[propext, Quot.sound, Classical.choice]
 Standard.Filtration.liftCriterion: #[propext, Quot.sound, Classical.choice]
-PASS union of dependencies for 973 named theorems: #[propext, Classical.choice, Quot.sound]
+PASS union of dependencies for 1041 named theorems: #[propext, Classical.choice, Quot.sound]
 PASS kernel replay and dependency checks

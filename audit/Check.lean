@@ -1,5 +1,5 @@
 import C7
-import Standard.Sources
+import Standard.Paper
 import Statements
 import BranchTheorem
 
@@ -290,3 +290,34 @@ example : chi X = ∑ᶠ n : ℕ, (-1:ℤ)^n * (Module.finrank ℚ (Standard.Sin
 #print axioms Standard.Singular.finiteTotal
 #print axioms Standard.Singular.eulerEquality
 end DualityAudit
+
+-- An independent consumer at one point, with no k-space hypothesis on the fibre.
+open Standard.Singular.Theta in
+example (cw : CWApprox) (wi : Singular.Hatcher)
+    (iso : Isomorphism chain) (nn : Singular.homEulerLaw)
+    (pos : Singular.homPresentation iso) (sv : FreeCubes.fixedVertices)
+    (ss : SerreEight.source) (f : Fibration) (x : fibre f)
+    (ke : kSpace f.total) (kb : kSpace f.base)
+    (se : SimplyConnectedSpace f.total) (sb : SimplyConnectedSpace f.base)
+    (sf : SimplyConnectedSpace (fibre f))
+    (hc : Module.Finite ℚ (DirectSum ℕ (Singular.S (fibre f))))
+    (hp : Module.Finite ℚ (DirectSum ℕ (fun i => TensorProduct ℤ ℚ
+      (Additive (HomotopyGroup.Pi (i+2) (fibre f) x)))))
+    (ne : Singular.chi (fibre f) ≠ 0) :
+    ∀ r a b (hr : 2 ≤ r), d (canonical f.p x.val) r a (a+b) hr = 0 :=
+  collapsePaper cw wi iso nn pos sv ss f x ke kb se sb sf hc hp ne
+#check Standard.collapsePaper
+#print axioms Standard.collapsePaper
+#print Standard.FreeCubes.fixedVertices
+#print Standard.SerreEight.source
+#print Standard.SerreEight.TheoremThree
+#print Standard.Coeff.Identification
+#check Standard.Coeff.relation
+#check Standard.Coeff.unique
+#check Standard.Coeff.simpleCup
+#check Standard.FreeCubes.equiv
+#check Standard.FreeCubes.filtered
+#check Standard.FreeCubes.chain
+#check Standard.Collar.changeRat
+#check Standard.finiteDirect
+#check Standard.SerreEight.propositionEight

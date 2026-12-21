@@ -971,6 +971,204 @@
 'Standard.Based.productIff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.halperinFHT' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.collapseFHT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.cc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.cr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.rb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.onSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.padSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.padZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.Moves.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Collar.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.finiteDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.onGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.freeExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.realizeCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.facesEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.onCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.cyclesEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.allBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.FreeCubes.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.coordinateD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.cyclesIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.pureTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.scalarExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.untwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.exactIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.blockPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.simpleCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shift.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shift.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shift.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Shift.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Based.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreEight.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreEight.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreEight.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreEight.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreEight.graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreEight.multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreEight.propositionEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.atEveryPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.halperinPaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.collapsePaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Standard.collapsePaper : Standard.CWApprox →
+  Standard.Singular.Hatcher →
+    ∀ (iso : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain),
+      Standard.Singular.homEulerLaw →
+        Standard.Singular.homPresentation iso →
+          Standard.FreeCubes.fixedVertices →
+            Standard.SerreEight.source →
+              ∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
+                Standard.kSpace f.total →
+                  Standard.kSpace f.base →
+                    SimplyConnectedSpace ↑f.total →
+                      SimplyConnectedSpace ↑f.base →
+                        SimplyConnectedSpace ↑(R6.SerreSpaces.fibre f) →
+                          Module.Finite ℚ (DirectSum ℕ (Standard.Singular.S (R6.SerreSpaces.fibre f))) →
+                            Module.Finite ℚ (DirectSum ℕ (Standard.ratPi (R6.SerreSpaces.fibre f) x)) →
+                              Standard.Singular.chi (R6.SerreSpaces.fibre f) ≠ 0 →
+                                ∀ (r a b : ℕ) (hr : 2 ≤ r), Standard.Filtration.d ⋯ r a (a + b) hr = 0 :=
+fun cw wi iso nn pos sv ss f x ke kb se sb sf hc hp ne =>
+  let_fun kf := Standard.fibreCompactlyGenerated f ke kb.left;
+  let c := Standard.Singular.Theta.cartan Standard.Singular.Theta.chain Standard.Singular.Theta.multiplicative iso;
+  let_fun hf :=
+    Standard.transferFinite (fun i => (c.e (R6.SerreSpaces.fibre f) i).symm)
+      ((Standard.finiteDirect (Standard.Singular.S (R6.SerreSpaces.fibre f))).mp hc);
+  let_fun nz :=
+    Eq.mpr (id (congrArg (fun _a => _a ≠ 0) (Standard.Singular.chiTransfer c.toComparison (R6.SerreSpaces.fibre f))))
+      ne;
+  let_fun result :=
+    Standard.halperinPaper cw wi iso nn pos sv ss f x ke kb kf se sb
+      ⟨sf, ⟨hf, Standard.atEveryPoint inferInstance x hp⟩⟩ nz;
+  fun r a b hr => (Standard.Filtration.criterion (Standard.Filtration.canonical f.p ↑x)).mp result r a (a + b) hr
+theorem Standard.halperinPaper : Standard.CWApprox →
+  Standard.Singular.Hatcher →
+    ∀ (iso : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain),
+      Standard.Singular.homEulerLaw →
+        Standard.Singular.homPresentation iso →
+          Standard.FreeCubes.fixedVertices → Standard.SerreEight.source → Standard.Conjecture :=
+fun cw wi iso nn pos sv ss =>
+  Standard.halperinFHT cw wi iso nn pos (Standard.FreeCubes.transport sv)
+    (Standard.SerreEight.propositionEight ss iso (Standard.FreeCubes.transport sv))
+def Standard.FreeCubes.fixedVertices : Prop :=
+∀ (X : TopCat) (x : ↑X),
+  PathConnectedSpace ↑X →
+    ∀ (n : ℕ),
+      (∀ c ∈ Standard.FreeCubes.closed X n,
+          ∃ b ∈ Standard.FreeCubes.sub (Standard.Filtration.based x),
+            b ∈ Standard.FreeCubes.closed X n ∧ c - b ∈ LinearMap.range (Standard.FreeCubes.boundary X n)) ∧
+        ∀ b ∈ Standard.FreeCubes.sub (Standard.Filtration.based x),
+          b ∈ LinearMap.range (Standard.FreeCubes.boundary X n) →
+            b ∈ Submodule.map (Standard.FreeCubes.boundary X n) (Standard.FreeCubes.sub (Standard.Filtration.based x))
+@[reducible] def Standard.FreeCubes.Cb : TopCat → ℕ → Type :=
+fun X n => Standard.FreeCubes.Free X n ⧸ Standard.FreeCubes.deg X n
+def Standard.FreeCubes.boundary : (X : TopCat) →
+  (n : ℕ) → Standard.FreeCubes.Cb X (n + 1) →ₗ[ℚ] Standard.FreeCubes.Cb X n :=
+fun X n => (Standard.FreeCubes.deg X (n + 1)).liftQ (Finsupp.linearCombination ℚ Standard.FreeCubes.facesSum) ⋯
+def Standard.SerreEight.source : Prop :=
+∀ (g : R6.SerreSpaces.Fibration) (y : ↑(R6.SerreSpaces.fibre g)),
+  PathConnectedSpace ↑(R6.SerreSpaces.fibre g) →
+    Standard.SerreLifting.ConditionR g.p →
+      SimplyConnectedSpace ↑g.base → ∃ T A, Standard.SerreEight.TheoremThree g y T A
+@[reducible] def Standard.SerreEight.PropositionSix : (f : R6.SerreSpaces.Fibration) →
+  (x : ↑(R6.SerreSpaces.fibre f)) → Standard.SerreEight.Systems f x → Type :=
+fun f x T => (i q : ℕ) → Standard.Coeff.Identification (T q) i (Standard.SerreEight.Page f x i (i + q))
+def Standard.SerreEight.TheoremThree : (f : R6.SerreSpaces.Fibration) →
+  (x : ↑(R6.SerreSpaces.fibre f)) →
+    (T : Standard.SerreEight.Systems f x) → Standard.SerreEight.PropositionSix f x T → Prop :=
+fun f x T A =>
+  ∀ (i q j t : ℕ) (a : ↥(Standard.Coeff.localCycles (T q) i)) (d : ↥(Standard.Coeff.localCycles (T t) j))
+    (c : ↥(Standard.Coeff.localCycles (T (q + t)) (i + j))),
+    Standard.Coeff.localCup (T t) ↑a ↑d ↑c →
+      (Standard.Vertex.put f.p (↑x) 2 (i + j) (i + q + (j + t)))
+          (Standard.Vertex.product f.p (↑x) 2 i j (i + q) (j + t) ((A i q).send a) ((A j t).send d)) =
+        (-1) ^ (q * j) • (Standard.Vertex.put f.p (↑x) 2 (i + j) (i + j + (q + t))) ((A (i + j) (q + t)).send c)
+structure Standard.Coeff.Identification {B : TopCat} {b : ↑B} {M : Type} [AddCommGroup M] [Module ℚ M]
+  (T : Standard.Coeff.System b M) (i : ℕ) (E : Type) [AddCommGroup E] [Module ℚ E] : Type
+number of parameters: 10
+fields:
+  Standard.Coeff.Identification.send : ↥(Standard.Coeff.localCycles T i) →ₗ[ℚ] E
+  Standard.Coeff.Identification.onto : Function.Surjective ⇑self.send
+  Standard.Coeff.Identification.kernel : ∀ (a : ↥(Standard.Coeff.localCycles T i)),
+      self.send a = 0 ↔ Standard.Coeff.localExact T i ↑a
+constructor:
+  Standard.Coeff.Identification.mk {B : TopCat} {b : ↑B} {M : Type} [AddCommGroup M] [Module ℚ M]
+    {T : Standard.Coeff.System b M} {i : ℕ} {E : Type} [AddCommGroup E] [Module ℚ E]
+    (send : ↥(Standard.Coeff.localCycles T i) →ₗ[ℚ] E) (onto : Function.Surjective ⇑send)
+    (kernel : ∀ (a : ↥(Standard.Coeff.localCycles T i)), send a = 0 ↔ Standard.Coeff.localExact T i ↑a) :
+    Standard.Coeff.Identification T i E
+def Standard.Coeff.localCycles : {B : TopCat} →
+  {b : ↑B} →
+    {M : Type} →
+      [inst : AddCommGroup M] →
+        [inst_1 : Module ℚ M] → Standard.Coeff.System b M → (i : ℕ) → Submodule ℚ (Standard.Cube B i → M) :=
+fun {B} {b} {M} [AddCommGroup M] [Module ℚ M] T i =>
+  {
+    carrier :=
+      {a |
+        (∀ (u : Standard.Cube B i), Standard.degenerate u → a u = 0) ∧
+          ∀ (u : Standard.Cube B (i + 1)) (hu : Standard.Filtration.based b u), Standard.Coeff.twist T i a u hu = 0},
+    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def Standard.Coeff.localExact : {B : TopCat} →
+  {b : ↑B} →
+    {M : Type} →
+      [inst : AddCommGroup M] →
+        [inst_1 : Module ℚ M] → Standard.Coeff.System b M → (n : ℕ) → (Standard.Cube B n → M) → Prop :=
+fun {B} {b} {M} [AddCommGroup M] [Module ℚ M] T x x_1 =>
+  match x, x_1 with
+  | 0, a => ∀ (u : Standard.Cube B 0), Standard.Filtration.based b u → a u = 0
+  | n.succ, a =>
+    ∃ g,
+      (∀ (u : Standard.Cube B n), Standard.degenerate u → g u = 0) ∧
+        ∀ (u : Standard.Cube B (n + 1)) (hu : Standard.Filtration.based b u), Standard.Coeff.twist T n g u hu = a u
+def Standard.Coeff.localCup : {B X : TopCat} →
+  {b : ↑B} →
+    {x : ↑X} →
+      {i j q t : ℕ} →
+        Standard.Coeff.System b (Standard.Based.HV x t) →
+          (Standard.Cube B i → Standard.Based.HV x q) →
+            (Standard.Cube B j → Standard.Based.HV x t) →
+              (Standard.Cube B (i + j) → Standard.Based.HV x (q + t)) → Prop :=
+fun {B X} {b} {x} {i j q t} T a d c =>
+  ∀ (u : Standard.Cube B (i + j)) (hu : Standard.Filtration.based b u),
+    ∃ v,
+      (∀ (S : Finset (Fin (i + j))) (hs : S.card = i) (ht : Sᶜ.card = j),
+          Standard.Coeff.fibreCup (a (ContinuousMap.comp u (Standard.side S hs 0)))
+            ((T (FundamentalGroup.fromPath ⟦Standard.Coeff.diagonal u hu S⟧)).symm
+              (d (ContinuousMap.comp u (Standard.side Sᶜ ht 1))))
+            (v S)) ∧
+        c u = ∑ S, if S.card = i then (-1) ^ Standard.crossings S • v S else 0
+@[reducible] def Standard.Coeff.System : {B : TopCat} →
+  ↑B → (M : Type) → [inst : AddCommGroup M] → [inst : Module ℚ M] → Type :=
+fun {B} b M [AddCommGroup M] [Module ℚ M] => FundamentalGroup (↑B) b →* M ≃ₗ[ℚ] M
 theorem Standard.halperinFHT : Standard.CWApprox →
   Standard.Singular.Hatcher →
     ∀ (iso : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain),
