@@ -296,7 +296,7 @@ open Standard.Singular.Theta in
 example (cw : CWApprox) (wi : Singular.Hatcher)
     (iso : Isomorphism chain) (nn : Singular.homEulerLaw)
     (pos : Singular.homPresentation iso) (sv : FreeCubes.fixedVertices)
-    (ss : SerreEight.source) (f : Fibration) (x : fibre f)
+    (ss : SerreQuotient.source) (f : Fibration) (x : fibre f)
     (ke : kSpace f.total) (kb : kSpace f.base)
     (se : SimplyConnectedSpace f.total) (sb : SimplyConnectedSpace f.base)
     (sf : SimplyConnectedSpace (fibre f))
@@ -309,8 +309,13 @@ example (cw : CWApprox) (wi : Singular.Hatcher)
 #check Standard.collapsePaper
 #print axioms Standard.collapsePaper
 #print Standard.FreeCubes.fixedVertices
-#print Standard.SerreEight.source
-#print Standard.SerreEight.TheoremThree
+#print Standard.SerreQuotient.source
+#print Standard.SerreQuotient.PropositionSix
+#print Standard.SerreQuotient.TheoremThree
+#print Standard.Coeff.LocalH
+#check Standard.Coeff.uniqueClass
+#check Standard.Coeff.value
+#check Standard.SerreQuotient.toCycles
 #print Standard.Coeff.Identification
 #check Standard.Coeff.relation
 #check Standard.Coeff.unique

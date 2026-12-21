@@ -1,0 +1,14 @@
+def QuotientCheck.printed : Prop :=
+∀ (f : Fibration) (x : ↑(fibre f)),
+  PathConnectedSpace ↑(fibre f) →
+    SerreLifting.ConditionR f.p →
+      ∀ (h : SimplyConnectedSpace ↑f.base),
+        ∃ S e,
+          ∀ (p q r s : ℕ) (u : Vertex.page f.p (↑x) 2 p (p + q)) (v : Vertex.page f.p (↑x) 2 r (r + s)),
+            (e (p + r) (q + s)) (SerreQuotient.shift f x ⋯ (Vertex.product f.p (↑x) 2 p r (p + q) (r + s) u v)) =
+              (-1) ^ (q * r) • ((localMul h S p q r s) ((e p q) u)) ((e r s) v)
+'QuotientCheck.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientCheck.conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientCheck.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.uniqueClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.globalRule' depends on axioms: [propext, Classical.choice, Quot.sound]

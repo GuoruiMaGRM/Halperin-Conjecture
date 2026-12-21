@@ -31,7 +31,7 @@ open Standard.Singular.Theta in
 theorem collapseOrder (cw : CWApprox) (wi : Singular.Hatcher)
     (iso : Isomorphism chain) (nn : Singular.homEulerLaw)
     (pos : Singular.homPresentation iso) (sv : FreeCubes.fixedVertices)
-    (ss : SerreEight.source) (f : Fibration) (x : fibre f)
+    (ss : SerreQuotient.source) (f : Fibration) (x : fibre f)
     (ke : kSpace f.total) (kb : kSpace f.base)
     (se : SimplyConnectedSpace f.total) (sb : SimplyConnectedSpace f.base)
     (sf : SimplyConnectedSpace (fibre f))

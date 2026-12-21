@@ -44,7 +44,7 @@ def main (args : List String) : IO Unit := do
     if !ci.isUnsafe && !ci.isPartial then
       unless (checked.toKernelEnv.find? name).isSome do throw <| IO.userError s!"absent {name}"
   IO.println s!"Previously present entries with identical types: {duplicates}"
-  for n in [`Standard.collapsePaper, `Standard.halperinPaper, `Standard.FreeCubes.filtered, `Standard.Coeff.unique, `Standard.collapseFHT, `Standard.halperinFHT, `Standard.Singular.canonicalProduct, `Standard.collapseFromSources, `Standard.halperinSources, `R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperin1951, `Standard.halperinLiterature, `Standard.halperin26,
+  for n in [`Standard.SerreQuotient.equivalent, `Standard.Coeff.uniqueClass, `Standard.collapsePaper, `Standard.halperinPaper, `Standard.FreeCubes.filtered, `Standard.Coeff.unique, `Standard.collapseFHT, `Standard.halperinFHT, `Standard.Singular.canonicalProduct, `Standard.collapseFromSources, `Standard.halperinSources, `R6.C7.propositionC7Sharp, `R6.C7.simultaneousSharp, `R6.C7.propositionC7, `R6.C7.simultaneous, `R6.C7.normal, `R6.C7.short, `Standard.halperin1951, `Standard.halperinLiterature, `Standard.halperin26,
             `Standard.Filtration.stable, `Standard.deltaNormalized, `Standard.cupNormalized, `Standard.finalCollapse, `Standard.finalHalperin, `Standard.finalDifferentials, `Standard.finalSurjective, `Standard.leibniz, `Standard.Filtration.pageRule, `Standard.Filtration.backMul,
             `R6.Statements.mainA, `R6.Statements.mainB, `R6.HalperinConditional.halperin,
             `R6.HalperinConditional.restriction, `R6.CochainMeier.fibreRestriction,
@@ -108,6 +108,30 @@ def main (args : List String) : IO Unit := do
           `Standard.FreeCubes.cyclesEq,
           `Standard.FreeCubes.image,
           `Standard.FreeCubes.facesEval,
+          `Standard.SerreQuotient.source,
+          `Standard.SerreQuotient.PropositionSix,
+          `Standard.SerreQuotient.TheoremThree,
+          `Standard.SerreQuotient.toCycles,
+          `Standard.SerreQuotient.putShift,
+          `Standard.Coeff.cob,
+          `Standard.Coeff.LocalH,
+          `Standard.Coeff.descent,
+          `Standard.Coeff.descentClass,
+          `Standard.Coeff.reverse,
+          `Standard.Coeff.unbased,
+          `Standard.Coeff.localMul,
+          `Standard.Coeff.fibreMul,
+          `Standard.Coeff.fibreGraph,
+          `Standard.Coeff.scalarFormula,
+          `Standard.Coeff.graph,
+          `Standard.Coeff.value,
+          `Standard.VectorCup.product,
+          `Standard.VectorCup.exactLeft,
+          `Standard.VectorCup.exactRight,
+          `Standard.VectorCup.closed,
+          `Standard.VectorCup.normal,
+          `Standard.VectorCup.globalRule,
+          `Standard.VectorCup.localRule,
           `Standard.SerreEight.source,
           `Standard.SerreEight.propositionEight,
           `Standard.SerreEight.multiplicative,
@@ -271,7 +295,7 @@ def main (args : List String) : IO Unit := do
                   `Standard.Positive, `Standard.SerreTheorem, `Standard.SerreWithEdge] do
         if st.visited.contains dep then throw <| IO.userError s!"conditional test depends on {dep}"
   let names := (← IO.FS.lines "audit/results/Names.txt").map String.toName
-  unless names.size == 1041 do throw <| IO.userError "unexpected theorem count"
+  unless names.size == 1072 do throw <| IO.userError "unexpected theorem count"
   let mut accum : Lean.CollectAxioms.State := {}
   for n in names do
     unless (checked.toKernelEnv.find? n).any (fun ci => ci.isTheorem) do

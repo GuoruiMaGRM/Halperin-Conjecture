@@ -1,4 +1,4 @@
-Modules 231, external imports 58, declarations 18888, unsafe/partial entries 14483
+Modules 238, external imports 58, declarations 19521, unsafe/partial entries 14985
 External environment contains no project module
 REPLAY Division: 14
 REPLAY Bounds: 5
@@ -234,8 +234,17 @@ REPLAY Standard.DetectLoops: 4
 REPLAY Standard.SerreEight: 10
 REPLAY Standard.Assemble: 11
 REPLAY Standard.FromSerre: 2
+REPLAY Standard.LocalQuotient: 57
+REPLAY Standard.VectorRule: 126
+REPLAY Standard.VectorDescent: 14
+REPLAY Standard.CupQuotient: 142
+REPLAY Standard.LocalClasses: 270
+REPLAY Standard.SerreQuotient: 14
+REPLAY Standard.SerreEquivalence: 10
 REPLAY Standard.Paper: 3
 Previously present entries with identical types: 4
+Standard.SerreQuotient.equivalent: #[propext, Quot.sound, Classical.choice]
+Standard.Coeff.uniqueClass: #[propext, Quot.sound, Classical.choice]
 Standard.collapsePaper: #[Quot.sound, propext, Classical.choice]
   reaches Standard.halperinPaper
   reaches Standard.halperinFHT
@@ -253,6 +262,30 @@ Standard.collapsePaper: #[Quot.sound, propext, Classical.choice]
   reaches Standard.FreeCubes.cyclesEq
   reaches Standard.FreeCubes.image
   reaches Standard.FreeCubes.facesEval
+  reaches Standard.SerreQuotient.source
+  reaches Standard.SerreQuotient.PropositionSix
+  reaches Standard.SerreQuotient.TheoremThree
+  reaches Standard.SerreQuotient.toCycles
+  reaches Standard.SerreQuotient.putShift
+  reaches Standard.Coeff.cob
+  reaches Standard.Coeff.LocalH
+  reaches Standard.Coeff.descent
+  reaches Standard.Coeff.descentClass
+  reaches Standard.Coeff.reverse
+  reaches Standard.Coeff.unbased
+  reaches Standard.Coeff.localMul
+  reaches Standard.Coeff.fibreMul
+  reaches Standard.Coeff.fibreGraph
+  reaches Standard.Coeff.scalarFormula
+  reaches Standard.Coeff.graph
+  reaches Standard.Coeff.value
+  reaches Standard.VectorCup.product
+  reaches Standard.VectorCup.exactLeft
+  reaches Standard.VectorCup.exactRight
+  reaches Standard.VectorCup.closed
+  reaches Standard.VectorCup.normal
+  reaches Standard.VectorCup.globalRule
+  reaches Standard.VectorCup.localRule
   reaches Standard.SerreEight.source
   reaches Standard.SerreEight.propositionEight
   reaches Standard.SerreEight.multiplicative
@@ -620,5 +653,5 @@ Standard.cupFiltered: #[propext, Quot.sound, Classical.choice]
   reaches Standard.sideDegenerate
 Standard.Filtration.pageSquared: #[propext, Quot.sound, Classical.choice]
 Standard.Filtration.liftCriterion: #[propext, Quot.sound, Classical.choice]
-PASS union of dependencies for 1041 named theorems: #[propext, Classical.choice, Quot.sound]
+PASS union of dependencies for 1072 named theorems: #[propext, Classical.choice, Quot.sound]
 PASS kernel replay and dependency checks

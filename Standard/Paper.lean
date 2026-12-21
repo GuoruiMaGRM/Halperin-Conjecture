@@ -3,7 +3,7 @@ import Standard.Change
 import Standard.TotalFinite
 import Standard.FreeBoundary
 import Standard.FromSerre
-
+import Standard.SerreQuotient
 noncomputable section
 namespace Standard
 open R6.SerreSpaces Singular.Theta Filtration
@@ -19,16 +19,16 @@ FHT 32.16. The last two use free cubes and local coefficients. -/
 theorem halperinPaper (cw : CWApprox)
     (wi : Singular.Hatcher) (iso : Isomorphism chain) (nn : Singular.homEulerLaw)
     (pos : Singular.homPresentation iso) (sv : FreeCubes.fixedVertices)
-    (ss : SerreEight.source) : Conjecture :=
+    (ss : SerreQuotient.source) : Conjecture :=
   halperinFHT cw wi iso nn pos (FreeCubes.transport sv)
-    (SerreEight.propositionEight ss iso (FreeCubes.transport sv))
+    (SerreEight.propositionEight (SerreQuotient.toCycles ss) iso (FreeCubes.transport sv))
 
 /-- The fibre is the actual inverse image. Total dimensions are taken on
 direct sums, and rational homotopy is tested at just the indicated point. -/
 theorem collapsePaper (cw : CWApprox)
     (wi : Singular.Hatcher) (iso : Isomorphism chain) (nn : Singular.homEulerLaw)
     (pos : Singular.homPresentation iso) (sv : FreeCubes.fixedVertices)
-    (ss : SerreEight.source) (f : Fibration) (x : fibre f)
+    (ss : SerreQuotient.source) (f : Fibration) (x : fibre f)
     (ke : kSpace f.total) (kb : kSpace f.base)
     (se : SimplyConnectedSpace f.total) (sb : SimplyConnectedSpace f.base)
     (sf : SimplyConnectedSpace (fibre f))

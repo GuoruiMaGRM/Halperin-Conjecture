@@ -1036,6 +1036,37 @@
 'Standard.SerreEight.graded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.SerreEight.multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.SerreEight.propositionEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.unbased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.descentClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.diffSkip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.evSkip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.diffTake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.splitVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.localRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.globalRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.leftZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.rightZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.subLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.subRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.exactLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.exactRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.VectorCup.onClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.scalarFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.fibreGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.Coeff.uniqueClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreQuotient.putShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreQuotient.toCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreQuotient.forwardClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreQuotient.putInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreQuotient.fromCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Standard.SerreQuotient.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.atEveryPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.halperinPaper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Standard.collapsePaper' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1045,7 +1076,7 @@ theorem Standard.collapsePaper : Standard.CWApprox →
       Standard.Singular.homEulerLaw →
         Standard.Singular.homPresentation iso →
           Standard.FreeCubes.fixedVertices →
-            Standard.SerreEight.source →
+            Standard.SerreQuotient.source →
               ∀ (f : R6.SerreSpaces.Fibration) (x : ↑(R6.SerreSpaces.fibre f)),
                 Standard.kSpace f.total →
                   Standard.kSpace f.base →
@@ -1074,10 +1105,10 @@ theorem Standard.halperinPaper : Standard.CWApprox →
     ∀ (iso : Standard.Singular.Theta.Isomorphism Standard.Singular.Theta.chain),
       Standard.Singular.homEulerLaw →
         Standard.Singular.homPresentation iso →
-          Standard.FreeCubes.fixedVertices → Standard.SerreEight.source → Standard.Conjecture :=
+          Standard.FreeCubes.fixedVertices → Standard.SerreQuotient.source → Standard.Conjecture :=
 fun cw wi iso nn pos sv ss =>
   Standard.halperinFHT cw wi iso nn pos (Standard.FreeCubes.transport sv)
-    (Standard.SerreEight.propositionEight ss iso (Standard.FreeCubes.transport sv))
+    (Standard.SerreEight.propositionEight (Standard.SerreQuotient.toCycles ss) iso (Standard.FreeCubes.transport sv))
 def Standard.FreeCubes.fixedVertices : Prop :=
 ∀ (X : TopCat) (x : ↑X),
   PathConnectedSpace ↑X →
@@ -1093,6 +1124,44 @@ fun X n => Standard.FreeCubes.Free X n ⧸ Standard.FreeCubes.deg X n
 def Standard.FreeCubes.boundary : (X : TopCat) →
   (n : ℕ) → Standard.FreeCubes.Cb X (n + 1) →ₗ[ℚ] Standard.FreeCubes.Cb X n :=
 fun X n => (Standard.FreeCubes.deg X (n + 1)).liftQ (Finsupp.linearCombination ℚ Standard.FreeCubes.facesSum) ⋯
+def Standard.SerreQuotient.source : Prop :=
+∀ (g : R6.SerreSpaces.Fibration) (y : ↑(R6.SerreSpaces.fibre g)),
+  PathConnectedSpace ↑(R6.SerreSpaces.fibre g) →
+    Standard.SerreLifting.ConditionR g.p →
+      ∀ (h : SimplyConnectedSpace ↑g.base), ∃ T e, Standard.SerreQuotient.TheoremThree g y h T e
+@[reducible] def Standard.SerreQuotient.PropositionSix : (f : R6.SerreSpaces.Fibration) →
+  (x : ↑(R6.SerreSpaces.fibre f)) → Standard.SerreEight.Systems f x → Type :=
+fun f x T => (i q : ℕ) → Standard.SerreQuotient.E f x i q ≃ₗ[ℚ] Standard.Coeff.LocalH (T q) i
+def Standard.SerreQuotient.TheoremThree : (f : R6.SerreSpaces.Fibration) →
+  (x : ↑(R6.SerreSpaces.fibre f)) →
+    SimplyConnectedSpace ↑f.base →
+      (T : Standard.SerreEight.Systems f x) → Standard.SerreQuotient.PropositionSix f x T → Prop :=
+fun f x h T e =>
+  ∀ (i q j t : ℕ) (a : Standard.SerreQuotient.E f x i q) (d : Standard.SerreQuotient.E f x j t),
+    (e (i + j) (q + t)) (Standard.SerreQuotient.mul f x i q j t a d) =
+      (-1) ^ (q * j) • ((Standard.Coeff.localMul h T i q j t) ((e i q) a)) ((e j t) d)
+@[reducible] def Standard.Coeff.LocalH : {B : TopCat} →
+  {b : ↑B} → {M : Type} → [inst : AddCommGroup M] → [inst_1 : Module ℚ M] → Standard.Coeff.System b M → ℕ → Type :=
+fun {B} {b} {M} [AddCommGroup M] [Module ℚ M] T i => ↥(Standard.Coeff.localCycles T i) ⧸ Standard.Coeff.cob T i
+def Standard.Coeff.cob : {B : TopCat} →
+  {b : ↑B} →
+    {M : Type} →
+      [inst : AddCommGroup M] →
+        [inst_1 : Module ℚ M] →
+          (T : Standard.Coeff.System b M) → (i : ℕ) → Submodule ℚ ↥(Standard.Coeff.localCycles T i) :=
+fun {B} {b} {M} [AddCommGroup M] [Module ℚ M] T i =>
+  { carrier := {a | Standard.Coeff.localExact T i ↑a}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def Standard.Coeff.localMul : {X B : TopCat} →
+  {x : ↑X} →
+    {b : ↑B} →
+      SimplyConnectedSpace ↑B →
+        (T : (r : ℕ) → Standard.Coeff.System b (Standard.Based.HV x r)) →
+          (i q j t : ℕ) →
+            Standard.Coeff.LocalH (T q) i →ₗ[ℚ]
+              Standard.Coeff.LocalH (T t) j →ₗ[ℚ] Standard.Coeff.LocalH (T (q + t)) (i + j) :=
+fun {X B} {x} {b} h T i q j t =>
+  Standard.VectorCup.product (Standard.Coeff.fibreMul x q t) (Standard.VectorCup.system h (T q) i)
+    (Standard.VectorCup.system h (T t) j) (Standard.VectorCup.system h (T (q + t)) (i + j))
 def Standard.SerreEight.source : Prop :=
 ∀ (g : R6.SerreSpaces.Fibration) (y : ↑(R6.SerreSpaces.fibre g)),
   PathConnectedSpace ↑(R6.SerreSpaces.fibre g) →

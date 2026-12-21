@@ -30,7 +30,9 @@ flowchart TD
   M --> T["Identify page 2 and<br/>remove the tensor sign"]
   M --> P["Descend the cup product and<br/>advance across zero differentials"]
   T --> N["Split the local coefficient complex<br/>and distribute tensor products over sums"]
-  N --> S["7 · Serre II §8<br/>Proposition 6 and Theorem 3"]
+  N --> Q["Pass from the quotient isomorphism<br/>to cocycle representatives"]
+  Q --> Z["Bilinear cubical Leibniz rule<br/>and descent in both factors"]
+  Q --> S["7 · Serre II §8<br/>Proposition 6 and Theorem 3"]
   T --> J["Fixed-vertex restriction<br/>and tensor products"]
   J --> K["6 · Fixed-vertex homology"]
   T --> W["Trivialize local systems"]
@@ -105,7 +107,17 @@ The numbering agrees with the paper and the first seven arguments of [`Standard.
 | 4 | [`Singular.homEulerLaw`](Standard/FHT.lean) | Nonnegative Euler characteristic of a simply connected elliptic CW complex. [Félix–Halperin–Thomas, Rational Homotopy Theory](https://link.springer.com/book/10.1007/978-1-4613-0105-9), §32(e), Proposition 32.16, pp. 447–448, first inequality. See also [Félix–Oprea–Tanré](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/tanre.pdf), Definition 2.73 and Theorem 2.75(2), pp. 84–85. |
 | 5 | [`Singular.homPresentation iso`](Standard/FHT.lean) | For such a space with positive Euler characteristic, use the graded presentation on positive even generators with equally many homogeneous relations from Félix–Halperin–Thomas, Proposition 32.16 (i) ⇒ (ii), pp. 447–448. Proposition 32.10, p. 444, concerns Sullivan algebras. |
 | 6 | [`FreeCubes.fixedVertices`](Standard/FreeBoundary.lean) | Inclusion of the fixed-vertex subcomplex induces a homology isomorphism. Serre, II §3, p. 444, unnumbered assertion. The chains here are free on cubes modulo degeneracies. |
-| 7 | [`SerreEight.source`](Standard/SerreEight.lean) | For simply connected base and path-connected fibre use the fibre cohomology systems of Serre II §3, Proposition 2 and the subsequent cohomology observation (pp. 444–445), the filtration of §4, and the same identification in §8, Proposition 6 and Theorem 3 (formula (5) and Lemma 6, pp. 454–456). This is the local coefficient statement. The tensor product conclusion of §10(b), Proposition 8, pp. 458–459, is derived for the rational case needed here. |
+| 7 | [`SerreQuotient.source`](Standard/SerreQuotient.lean) | For simply connected base and path-connected fibre use the fibre cohomology systems of Serre II §3, Proposition 2 and the subsequent cohomology observation (pp. 444–445), the filtration of §4, and the same identification in §8, Proposition 6 and Theorem 3 (formula (5) and Lemma 6, pp. 454–456). This is the local coefficient statement. The tensor product conclusion of §10(b), Proposition 8, pp. 458–459, is derived for the rational case needed here. |
+
+### Input 7 on cohomology classes
+
+[Proposition 6 and Theorem 3](Standard/SerreQuotient.lean) use one family of isomorphisms
+$e_{p,q}\colon E_2^{p,q}\to Z^p(B;\mathcal H^q)/B^p(B;\mathcal H^q)$.
+For $u$ of bidegree $(p,q)$ and $v$ of bidegree $(r,s)$ the identity is
+
+$$e_{p+r,q+s}(uv)=(-1)^{qr}e_{p,q}(u)\smile e_{r,s}(v).$$
+
+Lean constructs the product on the right. The [bilinear Leibniz rule](Standard/VectorRule.lean) and [exactness in both arguments](Standard/VectorDescent.lean) let the product [descend twice](Standard/CupQuotient.lean). [The representative formula](Standard/LocalClasses.lean) gives a unique **class** for any pair of input classes. This step needs no finite-dimensionality hypothesis. The [equivalence theorem](Standard/SerreEquivalence.lean) proves both directions between the quotient and cocycle statements. The [independent test](audit/QuotientCheck.lean) expands the quotient, degrees and sign and uses the resulting statement in the collapse proof. See the [output](audit/results/QuotientCheck.txt).
 
 ### How the statements are connected
 
@@ -131,9 +143,10 @@ lake exe cache get
 lake build
 lake env lean audit/Check.lean
 lake env lean audit/PrintedOrder.lean
+lake env lean audit/QuotientCheck.lean
 lake env python3 audit/verify26.py
 ```
 
 The last command also builds the auxiliary audit modules, runs four batches of axiom checks and verifies [ten convention tests](audit/SerreConvention.lean) separately. The [test output](audit/results/SerreConvention.txt) includes the definition and the axiom dependencies. On a memory-limited machine set `max_workers=1` in [verify26.py](audit/verify26.py). To check the downloaded files, run `sha256sum --check SHA256SUMS` before rebuilding.
 
-The audit covers 231 project modules and [1041 named theorems](audit/results/Names.txt), including intermediate and historical results. The independent tests in [Check.lean](audit/Check.lean) test collapse and the explicit Frobenius bound. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.
+The audit covers 238 project modules and [1072 named theorems](audit/results/Names.txt), including intermediate and historical results. The independent tests in [Check.lean](audit/Check.lean) test collapse and the explicit Frobenius bound. The [axiom report](audit/results/Axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound` in the union. Explicit theorem arguments do not appear in that list. Inspect the theorem type as well. The [replay](audit/ReplayFinal.lean) uses Lean's own kernel. Matching a mathematical reference to a Lean proposition remains a human review task.
